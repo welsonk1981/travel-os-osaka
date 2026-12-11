@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f7fa8"><title>Travel OS</title><style>
+:root{
+  --bg:#f7f6f2;
+  --card:#ffffff;
+  --text:#243746;
+  --sub:#66717a;
+  --line:#e7e9e8;
+  --blue:#4f7fa8;
+  --blue-soft:#eaf2f8;
+  --green:#5b8b71;
+  --green-soft:#e9f2ec;
+  --amber:#a9783f;
+  --amber-soft:#f6eee2;
+  --gray-soft:#f1f3f5;
+  --shadow:0 10px 28px rgba(44,57,72,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+button,a{font:inherit}
+.app{max-width:820px;margin:0 auto;padding:16px 14px 118px}
+.hero{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--sub)}
+h1{margin:4px 0 4px;font-size:30px}
+.sub{font-size:15px;color:var(--sub)}
+.version-meta{margin-top:5px;font-size:12px;color:var(--sub)}
+.countdown{
+  min-width:106px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:16px;
+  padding:10px 13px;
+  text-align:right;
+}
+.countdown strong{display:block;font-size:24px}
+.countdown span{font-size:12px}
+.weather{
+  margin-top:14px;
+  border:1px solid var(--line);
+  background:#fafcff;
+  border-radius:16px;
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+}
+.weather-main{display:flex;align-items:center;gap:10px}
+.weather-icon{font-size:30px}
+.weather-temp{font-size:24px;font-weight:800}
+.weather-meta{text-align:right;font-size:13px;color:var(--sub)}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding:14px 0 8px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:linear-gradient(var(--bg) 78%,transparent);
+}
+.tab{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:999px;
+  padding:9px 14px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{display:none}
+.panel.active{display:block}
+.card,.day-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  margin:12px 0;
+  padding:17px;
+  box-shadow:var(--shadow);
+}
+.day-list{
+  display:grid;
+  gap:10px;
+}
+.day-preview{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:18px;
+  padding:15px;
+  cursor:pointer;
+}
+.day-preview:hover{border-color:#c8d7e4}
+.preview-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+}
+.preview-day{display:flex;align-items:baseline;gap:8px;line-height:1.2}
+.preview-day-label{font-size:14px;color:var(--blue);font-weight:800;letter-spacing:.02em}
+.preview-date{font-size:21px;color:var(--text);font-weight:900}
+.preview-route{font-size:21px;font-weight:850;margin-top:4px}
+.hotel-chip{
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.preview-points{
+  margin-top:10px;
+  color:#4f5760;
+  font-size:13px;
+}
+.day-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--line);
+}
+.day-label{font-size:12px;color:var(--sub)}
+.route{font-size:22px;font-weight:900;margin-top:2px}
+.stop{
+  display:grid;
+  grid-template-columns:108px minmax(0,1fr);
+  gap:16px;
+  padding:17px 0;
+  border-bottom:1px dashed var(--line);
+}
+.stop:last-child{border-bottom:none}
+.stop-top{
+  display:block;
+}
+.place-title{font-size:19px;font-weight:850}
+.place-title a{color:var(--text);text-decoration:none}
+.stop-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.stop-option{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:5px 8px;color:var(--text);background:var(--blue-soft);font-size:15px}
+.arrival{
+  grid-column:1;
+  grid-row:1;
+  font-size:15px;
+  color:#7c858f;
+  font-weight:750;
+  white-space:nowrap;
+  padding-top:1px;
+}
+.stop-content{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+}
+.secondary-stop{margin:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none}
+.secondary-stop::before{content:none}
+.secondary-stop summary{display:flex;align-items:center;gap:8px;min-height:24px;padding:0;cursor:pointer;list-style:none}
+.secondary-stop summary::-webkit-details-marker{display:none}
+.secondary-stop summary::after{content:"⌄";margin-left:auto;color:#8a949d;font-size:15px;font-weight:900}
+.secondary-stop[open] summary::after{content:"⌃"}
+.secondary-stop-label{display:inline-flex;flex:0 0 auto;padding:3px 7px;border-radius:999px;background:#e9eef2;color:#63737f;font-size:11px;font-weight:850}
+.secondary-stop .place-title{font-size:19px;color:var(--text)}
+.secondary-stop-body{margin-top:10px;padding:0;border-top:1px dashed var(--line)}
+.secondary-stop-body .place-note{margin-top:10px;line-height:1.65}
+.flow-list{display:grid;margin-top:10px;padding:2px 0}
+.flow-row{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:7px 0 7px 19px}
+.flow-row::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:#91a5b3;box-shadow:0 0 0 3px #f4f7f8}
+.flow-row::after{content:"";position:absolute;left:7px;top:24px;bottom:-7px;width:1px;background:#dce4e8}
+.flow-row:last-child::after{display:none}
+.flow-time{color:#788791;font-size:12px;font-weight:800;white-space:nowrap;text-align:left;line-height:1.65}
+.flow-text{color:#273640;font-size:16px;font-weight:750;line-height:1.5;min-width:0}
+.flow-number{display:inline-block;font-size:17px;font-weight:900;line-height:1;vertical-align:-.02em}
+.flow-text a{color:inherit;text-decoration:none}
+.flow-text a:hover{color:#1769aa}
+.flow-text a::after{content:" ↗";color:#8a9aa5;font-size:11px;font-weight:700}
+.flow-text a .external-arrow{display:none}
+.place-note{font-size:15px;color:var(--sub);margin-top:3px}
+.metrics{
+  display:flex;
+  gap:0;
+  flex-wrap:wrap;
+  margin-top:7px;
+  color:#8a929b;
+  font-size:12px;
+}
+.metric{
+  font-size:12px;
+  font-weight:500;
+  padding:0;
+  border-radius:0;
+  background:transparent!important;
+  color:#8a929b!important;
+}
+.metric + .metric::before{
+  content:"｜";
+  color:#c1c6cc;
+  margin:0 7px;
+}
+.area-list{margin-top:14px}
+.compact-options{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.compact-options-title{
+  margin-bottom:2px;
+  color:var(--text);
+  font-size:17px;
+  font-weight:850;
+}
+.compact-option-row{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:14px;
+  padding:11px 0;
+  border-bottom:1px dashed var(--line);
+}
+.compact-option-row:last-child{border-bottom:0}
+.compact-option-label{color:var(--sub);font-size:14px;font-weight:750}
+.compact-option-links{font-size:15px;line-height:1.65}
+.compact-option-links a{color:var(--text);font-weight:800;text-decoration:none}
+.compact-option-separator{margin:0 7px;color:#b0b6bb}
+.area-card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+  margin-top:9px;
+}
+.area-card.group-meal{border-left:5px solid #c78945;background:#fffaf3}
+.area-card.group-pharmacy{border-left:5px solid #5b82b2;background:#f7faff}
+.area-card.group-convenience{border-left:5px solid #5b8b71;background:#f7fbf8}
+.area-card.group-shopping{border-left:5px solid #8469aa;background:#faf8fd}
+.area-card.group-dessert{border-left:5px solid #c9798c;background:#fff8fa}
+.area-card.group-essentials{border-left:5px solid #567b9e;background:#f7fafc}
+.area-card.group-essentials .shop{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px;
+  margin-top:11px;
+}
+.shop-type{
+  display:inline-flex;
+  align-items:center;
+  color:#4f6273;
+  background:#edf2f6;
+  border-radius:999px;
+  padding:4px 9px;
+  margin-bottom:7px;
+  font-size:13px;
+  font-weight:850;
+}
+.area-card summary{
+  cursor:pointer;
+  font-weight:800;
+}
+.area-subhead{
+  margin:16px 0 3px;
+  padding-left:9px;
+  border-left:3px solid #7893a6;
+  color:#334b5d;
+  font-size:14px;
+  font-weight:900;
+}
+.area-subhead:first-child{margin-top:12px}
+.area-subnote{margin:0 0 6px 12px;color:var(--sub);font-size:12px}
+.area-note{font-size:12px;color:var(--sub);margin-top:3px}
+.place-guide{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.place-guide-title{margin-bottom:4px;color:#16232d;font-size:18px;font-weight:900}
+.place-guide-item{border:1px solid #dce4ea;border-left:5px solid #8469aa;border-radius:15px;background:#fff;overflow:hidden}
+.place-guide-item summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none}
+.place-guide-item summary::-webkit-details-marker{display:none}
+.place-guide-item summary::after{content:"⌄";color:#617b8d;font-size:15px;font-weight:900}
+.place-guide-item[open] summary::after{content:"⌃"}
+.place-guide-number{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#405f75;color:#fff;font-size:14px;font-weight:900}
+.place-guide-heading{min-width:0}
+.place-guide-name{display:block;color:#1769aa;font-size:17px;font-weight:900;line-height:1.35}
+.place-guide-name-row{display:flex;align-items:center;gap:7px;min-width:0}
+.place-guide-name-row .place-guide-name{min-width:0}
+.place-guide-direct{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:13px 14px}
+.place-guide-direct-note{margin-top:5px;color:#66717b;font-size:13px;font-weight:800}
+.place-guide-time{display:block;margin-top:3px;color:#4e5862;font-size:13px;font-weight:850;white-space:nowrap}
+.place-guide-body{padding:14px 14px 14px 18px;border-top:1px dashed #dce4ea;color:#596570;font-size:14px}
+.place-guide-info{padding:10px 12px;border-radius:12px;background:#f7fafc;color:#4f5963;line-height:1.65}
+.place-guide-info+.place-guide-info{margin-top:9px}
+.place-guide-map-row{display:flex;align-items:center;margin-top:9px}
+.place-guide-link{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #b9cad7;border-radius:10px;background:#f5f9fc;color:#1769aa;text-decoration:none;font-size:17px;line-height:1}
+.place-guide-link:hover{background:#eaf3f9;border-color:#8eafc5}
+.place-guide-drive{display:flex;align-items:center;justify-content:center;padding:9px;color:#75818b;font-size:14px;font-weight:850}
+.walk-guide{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.walk-guide-title{color:#16232d;font-size:18px;font-weight:900}
+.walk-guide-note{margin:4px 0 12px;color:var(--sub);font-size:13px}
+.walk-shop{margin-top:10px;padding:13px 14px;border:1px solid #dce4ea;border-radius:15px;background:#fff}
+.walk-shop:first-of-type{margin-top:0}
+.walk-shop-name{display:flex;align-items:center;gap:7px;color:#1769aa;font-size:17px;font-weight:900;line-height:1.4}
+.walk-shop-inline-link{color:#1769aa;text-decoration:none;font-size:17px;font-weight:900;line-height:1.4}
+.walk-shop-inline-link:hover{text-decoration:underline}
+.walk-shop-desc{display:flex;align-items:flex-start;gap:7px;margin-top:6px;color:#596570;font-size:14px;line-height:1.55}
+.walk-shop-desc-text{min-width:0}
+.walk-shop-meta{margin-top:7px}
+.walk-shop-tag{display:inline-flex;flex:0 0 auto;padding:2px 7px;border-radius:999px;background:#edf2f6;color:#5d6c78;font-size:11px;font-weight:850}
+.walk-shop-hours{color:#6d7780;font-size:13px;font-weight:700}
+.walk-shop-map{display:inline-grid;flex:0 0 auto;place-items:center;width:25px;height:25px;border:1px solid #b9cad7;border-radius:8px;background:#f5f9fc;text-decoration:none;font-size:14px;line-height:1}
+.walk-shop-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.walk-shop-parking{display:inline-grid;flex:0 0 auto;place-items:center;width:25px;height:25px;border:1px solid #c8b98c;border-radius:8px;background:#fffaf0;text-decoration:none;font-size:14px;line-height:1}
+.compact-place-card{margin-top:10px;padding:14px 15px;border:1px solid #dce4ea;border-left:4px solid #8469aa;border-radius:15px;background:#fff}
+.compact-place-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.compact-place-name{color:#1769aa;font-size:17px;font-weight:900;line-height:1.35}
+.compact-place-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;color:#5f6972;font-size:13px;font-weight:800}
+.compact-place-hours{color:#66717a;font-weight:700}
+.hierarchy-area{border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:9px}
+.hierarchy-area>summary{cursor:pointer;font-weight:800}
+.hierarchy-list{padding-top:6px}
+.hierarchy-group{padding:15px 0;border-bottom:1px solid #edf0f2}
+.hierarchy-group:last-child{border-bottom:0;padding-bottom:2px}
+.hierarchy-category{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#edf2f6;color:#677580;font-size:11px;font-weight:850}
+.hierarchy-place{margin-top:7px}
+.hierarchy-name-row{display:flex;align-items:center;gap:10px}
+.hierarchy-name{color:#1769aa;text-decoration:none;font-size:17px;font-weight:900;line-height:1.35}
+.hierarchy-map{display:inline-grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border:1px solid #b9cad7;border-radius:8px;background:#f5f9fc;text-decoration:none;font-size:14px}
+.hierarchy-summary{margin-top:4px;color:#68737d;font-size:14px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hierarchy-hours{margin-top:6px;color:#505a65;font-size:13px;font-weight:750}
+.hierarchy-choice-title{margin-top:7px;color:#334b5d;font-size:16px;font-weight:900}
+.hierarchy-choice{padding:11px 0;border-top:1px dashed #e1e5e8}
+.hierarchy-choice:first-of-type{border-top:0;padding-top:8px}
+.hierarchy-badge{display:inline-flex;padding:3px 8px;border-radius:999px;background:#f0edf7;color:#705791;font-size:11px;font-weight:850;margin-bottom:5px}
+.numbered-area{counter-reset:area-place}
+.numbered-area .shop{position:relative;padding-left:38px}
+.numbered-area .shop::before{counter-increment:area-place;content:counter(area-place);position:absolute;left:0;top:11px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900}
+.coffee-guide{margin-top:11px;padding:11px 12px;border-radius:12px;background:#fff8fa}
+.coffee-guide-title{color:#66737d;font-size:14px;font-weight:900}
+.coffee-list{padding-top:4px}
+.coffee-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #dfe5e9}
+.coffee-item:first-child{border-top:0}
+.coffee-item a{color:#1769aa;text-decoration:none;font-size:15px;font-weight:850}
+.coffee-hours{color:#7b858d;font-size:13px;text-align:right}
+.shop{
+  padding:11px 0;
+  border-bottom:1px dashed var(--line);
+}
+.shop:last-child{border-bottom:0}
+.shop a{color:#1769aa;text-decoration:none;font-weight:850;font-size:17px}
+.shop-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.shop-location{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#edf2f6;color:#5d6c78;font-size:12px;font-weight:850;line-height:1.35}
+.reservation-note{display:inline-flex;align-items:center;margin-left:7px;color:#8a929b;font-size:12px;font-weight:700;vertical-align:2px}
+.shop p{margin:4px 0;color:var(--sub);font-size:15px}
+.shop-hours{font-size:14px;color:#505a65;margin-top:4px;font-weight:700}
+.burger-options{display:grid;gap:9px;margin-top:7px}
+.burger-option{padding:9px 0;border-top:1px dashed var(--line)}
+.burger-option:first-child{border-top:0;padding-top:0}
+.burger-option a{display:inline-block}
+.burger-option p{margin:3px 0 0}
+.shop-alert{font-size:12px;color:#955f45;background:#f8eee9;border-radius:9px;padding:7px 9px;margin-top:7px}
+.field-guide{
+  margin-top:10px;
+  border:1px solid #dce6ee;
+  border-radius:12px;
+  background:#f7fafc;
+  overflow:hidden;
+}
+.field-guide summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  color:#46677f;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+  list-style:none;
+}
+.field-guide summary::-webkit-details-marker{display:none}
+.field-guide summary::after{content:"⌄";font-size:16px;transition:transform .2s ease}
+.field-guide[open] summary::after{transform:rotate(180deg)}
+.guide-body{padding:0 12px 11px;border-top:1px dashed #dce6ee}
+.guide-note{margin:9px 0 0;color:var(--sub);font-size:12px}
+.guide-list{margin:8px 0 0;padding-left:19px;color:#4f5963;font-size:13px}
+.guide-list li{margin:6px 0}
+.guide-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}
+.guide-table th,.guide-table td{padding:7px 5px;border-bottom:1px solid #e5ebf0;text-align:left;vertical-align:top}
+.guide-table th{color:#526574;background:#eef4f7}
+.route-area{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.route-area-head{font-size:18px;font-weight:900}
+.route-area-note{font-size:12px;color:var(--sub);margin-top:3px}
+.route-strip{display:flex;align-items:center;gap:8px;margin:13px 0;padding:10px 12px;border-radius:12px;background:#edf4f8;color:#45677e;font-size:13px;font-weight:850}
+.route-strip .arrow{color:#8ca1b0}
+.route-stop-card{border:1px solid #dce4ea;border-radius:15px;background:#fff;overflow:hidden}
+.route-stop-card.primary{border-left:5px solid #8469aa}
+.route-stop-card.shoes{border-left:5px solid #567b9e}
+.route-stop-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;list-style:none}
+.route-stop-summary::-webkit-details-marker{display:none}
+.route-stop-summary::after{content:"⌄";flex:0 0 auto;color:#617b8d;font-size:15px;font-weight:900}
+.route-stop-card[open]>.route-stop-summary::after{content:"⌃"}
+.route-stop-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.route-stop-number{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:#405f75;color:#fff;font-weight:900}
+.route-stop-title{font-size:17px;font-weight:900;line-height:1.35}
+.route-stop-title a{color:#1769aa;text-decoration:none}
+.route-stop-badge{display:inline-block;margin-top:4px;padding:3px 7px;border-radius:999px;background:#f0edf7;color:#705791;font-size:11px;font-weight:850}
+.route-stop-time{margin-top:3px;font-size:13px;font-weight:850;color:#4e5862}
+.route-stop-body{padding:0 14px 14px;border-top:1px dashed #dce4ea}
+.route-stop-desc{margin-top:4px;color:var(--sub);font-size:15px}
+.route-stop-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;color:#66717b;font-size:13px}
+.route-quick-guide{margin-top:11px;padding:10px 11px;border-radius:12px;background:#f7fafc;color:#4f5963;font-size:15px}
+.route-map-link{display:block;margin-top:10px;padding:10px 11px;border:1px solid #dce6ee;border-radius:12px;background:#f7fafc;color:#46677f;text-decoration:none;font-size:15px;font-weight:900}
+.route-quick-guide b{display:block;color:#46677f;margin-bottom:5px}
+.route-quick-guide ul{margin:0;padding-left:19px}
+.route-quick-guide li{margin:5px 0}
+.inside-list{margin-top:11px;padding:10px 11px;border-radius:12px;background:#fff8fa}
+.inside-title{font-size:14px;font-weight:900;color:#9a6170;margin-bottom:7px}
+.inside-item{font-size:15px;color:#555f68;padding:4px 0}
+.route-drive{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;color:#75818b;font-size:14px;font-weight:800}
+.district-label{margin-top:12px;padding:6px 9px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900}
+.tag{
+  display:inline-block;
+  border-radius:999px;
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:800;
+  margin-right:6px;
+}
+.tag.must{background:var(--green-soft);color:var(--green)}
+.tag.rec{background:var(--amber-soft);color:var(--amber)}
+.tag.opt{background:var(--gray-soft);color:#69717a}
+.tag.time{background:#f5e5df;color:#9b654f}
+.back-btn{
+  border:0;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:800;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+.flight{
+  padding:0;
+  overflow:hidden;
+}
+.flight-head{
+  background:var(--blue);
+  color:#fff;
+  padding:11px 15px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+}
+.flight-body{padding:17px}
+.airports{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:center;
+}
+.code{font-size:38px;font-weight:900;line-height:1}
+.clock{font-size:20px;font-weight:800;margin-top:6px}
+.plane{color:var(--sub)}
+.meta{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+.meta div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}
+.meta span{color:var(--sub)}
+.hotel-row{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin-top:12px;
+  color:var(--text);
+  text-decoration:none;
+  background:#fff;
+}
+.hotel-row:active{background:#f8fbfd}
+.hotel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hotel-date{font-size:18px;color:var(--blue);font-weight:900}
+.hotel-map{font-size:14px;color:#1769aa;font-weight:800}
+.hotel-city{font-size:22px;font-weight:900;margin-top:8px}
+.hotel-city a{color:#1769aa;text-decoration:none;font-weight:900}
+.hotel-platform{
+  display:inline-block;
+  margin-left:9px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--gray-soft);
+  color:var(--sub);
+  font-size:12px;
+  font-weight:700;
+  vertical-align:3px;
+}
+.hotel-parking{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px;font-weight:750;color:#505862}
+.hotel-parking.pending{color:#9a6b3f}
+.note-row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.note-row:last-child{border-bottom:0}
+.note-row b{display:block}
+.note-row span{font-size:13px;color:var(--sub)}
+.footer{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:20;
+  width:min(780px,calc(100vw - 20px));
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(44,57,72,.15);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:3px;
+  padding:7px;
+  backdrop-filter:blur(12px);
+}
+.footer button{
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:var(--sub);
+  padding:7px 3px;
+  cursor:pointer;
+}
+.footer button.active{color:var(--blue);font-weight:900;background:var(--blue-soft)}
+.footer span{display:block;font-size:22px;line-height:1.1}
+.footer small{display:block;font-size:12px;margin-top:4px;white-space:nowrap}
+@media(max-width:560px){
+  .hero-top{align-items:flex-start}
+  .stop{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .arrival{font-size:14px}
+  .route-strip{align-items:flex-start;flex-wrap:wrap}
+  .route-strip .arrow{width:100%;padding-left:3px}
+  .route-stop-summary{align-items:flex-start}
+  .route-stop-summary::after{content:"⌄"}
+  .route-stop-card[open]>.route-stop-summary::after{content:"⌃"}
+  .place-guide-item summary{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .place-guide-time{font-size:12px}
+  .place-guide-item summary::after{grid-column:auto;grid-row:auto}
+  .place-guide-body{padding:12px}
+  .coffee-item{align-items:flex-start}
+  .flow-row{grid-template-columns:88px minmax(0,1fr);gap:9px}
+  .flow-time{font-size:12px}
+}
+
+.rental-card{padding:0;overflow:hidden}
+.rental-head{background:var(--blue);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px}
+.rental-body{padding:17px}
+.rental-title{font-size:21px;font-weight:900}
+.rental-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rental-links a{color:#1769aa;text-decoration:none;font-weight:800;background:var(--blue-soft);padding:7px 10px;border-radius:10px}
+.rental-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rental-box{border:1px solid var(--line);border-radius:14px;padding:12px}
+.rental-box span{display:block;color:var(--sub);font-size:12px}
+.rental-box b{display:block;font-size:16px;margin-top:2px}
+.rental-more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.rental-more summary{cursor:pointer;font-weight:800}
+@media(max-width:560px){.rental-grid{grid-template-columns:1fr}}
+
+
+.must-do{margin:14px 0 4px;padding:13px;border-radius:15px;background:var(--green-soft)}
+.must-do-title{font-size:15px;font-weight:900;color:var(--green);margin-bottom:8px}
+.must-do .mission-list{display:grid;gap:8px}
+.must-do .mission-item{font-size:15px;font-weight:750}
+.quick-rates{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;cursor:pointer}
+.plan-label{
+  display:inline-block;
+  margin:16px 0 0;
+  padding:5px 9px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-size:12px;
+  font-weight:900;
+}
+@media(max-width:560px){.plan-btn{padding:10px 6px;font-size:13px}}
+
+
+.audit-box{
+  margin:12px 0;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid #ead9bd;
+  background:#fff9ef;
+  color:#795b31;
+  font-size:13px;
+}
+.audit-status{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  vertical-align:2px;
+}
+.audit-status.confirmed{background:#e9f2ec;color:#4e7e64}
+.audit-status.estimate{background:#f6eee2;color:#96703c}
+.audit-status.pending{background:#f1f3f5;color:#6f7782}
+.fixed-event{
+  border-left:4px solid var(--blue);
+  padding-left:12px;
+}
+
+
+.day-brief{
+  margin:14px 0 2px;
+  display:grid;
+  gap:9px;
+}
+.brief-block{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px 13px;
+  background:#fbfcfd;
+}
+.brief-title{
+  font-size:12px;
+  color:var(--sub);
+  font-weight:900;
+  margin-bottom:7px;
+}
+.brief-tags{display:flex;gap:6px;flex-wrap:wrap}
+.brief-tag{
+  display:inline-block;
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:11px;
+  background:var(--gray-soft);
+  color:#59616a;
+}
+.mission-list{display:grid;gap:5px}
+.mission-item{display:flex;gap:8px;align-items:center;font-size:13px}
+.mission-item input{width:17px;height:17px;accent-color:var(--green)}
+.mission-item input:checked + span{text-decoration:line-through;color:#9ca3aa}
+.area-guide-link{
+  display:inline-block;
+  margin-top:8px;
+  padding:8px 11px;
+  border-radius:10px;
+  background:var(--blue);
+  color:#fff!important;
+  font-size:12px;
+  font-weight:900;
+}
+.plan-card-note{
+  margin:8px 0 0;
+  padding:8px 10px;
+  border-radius:10px;
+  background:var(--amber-soft);
+  color:#805a31;
+  font-size:12px;
+}
+
+
+.currency-grid{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:12px;
+  align-items:end;
+  margin-top:14px;
+}
+.currency-field label{display:block;font-size:12px;color:var(--sub);font-weight:800;margin-bottom:6px}
+.currency-field input{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 13px;
+  background:#fff;
+  color:var(--text);
+  font-size:18px;
+  font-weight:800;
+}
+.currency-swap{
+  border:0;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  width:42px;
+  height:42px;
+  cursor:pointer;
+  font-weight:900;
+}
+.rate-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.rate-row input{
+  width:120px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  font-weight:800;
+}
+.rate-btn{
+  border:0;
+  background:var(--blue);
+  color:#fff;
+  border-radius:10px;
+  padding:9px 12px;
+  cursor:pointer;
+  font-weight:800;
+}
+.rate-status{font-size:12px;color:var(--sub);margin-top:8px}
+@media(max-width:560px){
+  .currency-grid{grid-template-columns:1fr}
+  .currency-swap{transform:rotate(90deg);justify-self:center}
+  .compact-option-row{grid-template-columns:1fr;gap:4px}
+  .compact-option-links{display:flex;flex-direction:column;gap:4px}
+  .compact-option-separator{display:none}
+}
+
+
+/* ===== Travel OS 3.2 presentation-only overrides =====
+   店家保留明確區隔，但避免回到多層厚重框線。 */
+.area-card{
+  padding:12px 13px;
+  background:#fff;
+}
+.area-card>summary{
+  padding:2px 1px 7px;
+}
+.district-label{
+  margin:15px 0 7px;
+  padding:4px 0;
+  border-radius:0;
+  background:transparent;
+  color:#56758d;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+
+/* 一般店家：每店一個輕量區塊 */
+.shop{
+  margin:8px 0;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.shop:last-child{border-bottom:1px solid #e8edf0}
+.shop-type{
+  margin-bottom:6px;
+  padding:2px 7px;
+  font-size:11px;
+  background:#eef3f6;
+}
+.shop-name-row{gap:6px}
+.shop p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.shop-hours{margin-top:6px;font-size:13px}
+.shop-location{padding:2px 7px;font-size:11px}
+
+/* Walking guide：保留外層，店家各自獨立 */
+.walk-guide{
+  margin-top:7px;
+  padding:8px 0 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.walk-guide-note{margin:0 0 8px}
+.walk-shop{
+  margin:8px 0 0;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.walk-shop:first-of-type{margin-top:0}
+.walk-shop-desc{margin-top:4px}
+.walk-shop-meta{margin-top:6px}
+
+/* 小樽 hierarchy：分類做標題，店家仍各自成塊 */
+.hierarchy-area{
+  padding:12px 13px;
+  background:#fff;
+}
+.hierarchy-area>summary{padding:2px 1px 7px}
+.hierarchy-list{padding-top:0}
+.hierarchy-group{
+  padding:13px 0 4px;
+  border-bottom:0;
+}
+.hierarchy-group + .hierarchy-group{
+  margin-top:7px;
+  padding-top:15px;
+  border-top:1px solid #eef1f3;
+}
+.hierarchy-category{
+  padding:2px 0;
+  border-radius:0;
+  background:transparent;
+  color:#637886;
+  font-size:12px;
+  letter-spacing:.02em;
+}
+.hierarchy-place{
+  margin-top:7px;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.hierarchy-choice-title{margin-top:4px;font-size:16px}
+.hierarchy-choice{
+  margin-top:8px;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.hierarchy-choice:first-of-type{
+  margin-top:8px;
+  padding-top:12px;
+  border-top:1px solid #e8edf0;
+}
+.hierarchy-badge{
+  margin-bottom:5px;
+  padding:2px 7px;
+  font-size:11px;
+}
+
+/* 洞爺湖編號維持，但編號與店家卡片綁在一起 */
+.numbered-area .shop{padding-left:45px}
+.numbered-area .shop::before{left:12px;top:12px}
+
+/* 單點卡片也改為同一種輕量視覺 */
+.compact-place-card{
+  border:1px solid #e8edf0;
+  border-left:3px solid #8469aa;
+  background:#fbfcfd;
+  box-shadow:none;
+}
+
+@media(max-width:560px){
+  .area-card,.hierarchy-area{padding:11px}
+  .shop,.walk-shop,.hierarchy-place,.hierarchy-choice{padding:11px 12px}
+  .numbered-area .shop{padding-left:43px}
+  .numbered-area .shop::before{left:11px;top:11px}
+}
+
+
+/* ===== Travel OS 3.3 walking-list refinement =====
+   每家店有清楚區隔，但不回到一店一大卡片。 */
+.walking-list .walk-guide{
+  margin-top:6px;
+  padding:4px 2px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.walking-list .walk-guide-note{
+  margin:0 0 7px;
+  padding:0 2px 7px;
+  color:#7b858d;
+  font-size:12px;
+}
+.walking-list .walk-shop{
+  margin:0;
+  padding:13px 2px 12px;
+  border:0;
+  border-bottom:1px solid #e8edf0;
+  border-radius:0;
+  background:transparent;
+}
+.walking-list .walk-shop:last-child{
+  border-bottom:0;
+  padding-bottom:5px;
+}
+.walking-list .walk-shop-name{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  line-height:1.45;
+}
+.walking-list .walk-shop-marker{
+  flex:0 0 auto;
+  min-width:15px;
+  color:#1769aa;
+  font-size:15px;
+  font-weight:900;
+  padding-top:2px;
+}
+.walking-list .walk-shop-title-link{
+  color:#1769aa;
+  text-decoration:none;
+  font-size:17px;
+  font-weight:900;
+}
+.walking-list .walk-shop-tag{
+  display:inline-block;
+  margin:5px 0 0 23px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#7b858d;
+  font-size:11px;
+  font-weight:800;
+}
+.walking-list .walk-shop-desc{
+  margin:4px 0 0 23px;
+  color:#66717a;
+  font-size:14px;
+  line-height:1.5;
+}
+.walking-list .walk-shop-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:6px 0 0 23px;
+}
+.walking-list .walk-shop-hours{
+  color:#68727b;
+  font-size:13px;
+  font-weight:750;
+}
+.walking-list .walk-shop-parking-text{
+  color:#8a6b2f;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:850;
+}
+
+</style><script type="application/json" id="travel-data">{"databaseVersion":"2.0","updatedAt":"2026-12-11T15:00:00+08:00","projects":{"2026-osaka":{"places":{"OSK-128":{"id":"OSK-128","name":"關西國際機場","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-078":{"id":"OSK-078","name":"りんくうプレミアム・アウトレット","mapUrl":"https://www.google.com/maps/place/%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000b7fecaf2d427:0xc43f6413a1b0f082!8m2!3d34.4064643!4d135.2954403!16s%2Fg%2F120lwv5b","description":"","hours":"","address":"3-28 Rinkuoraiminami, Izumisano, Osaka 598-8508日本"},"OSK-050":{"id":"OSK-050","name":"2 Chome-7-22 Nishishinsaibashi","mapUrl":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339","description":"","hours":"","address":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"},"OSK-052":{"id":"OSK-052","name":"Lululemon Midosuji","mapUrl":"https://www.google.com/maps/place/Lululemon+Midosuji/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7acfb61a49f:0xbef9cac6fc07a1f9!8m2!3d34.6706425!4d135.5007282!16s%2Fg%2F11y7kp1qlb","description":"","hours":"","address":"2 Chome-7-12 Shinsaibashisuji, Chuo Ward, Osaka-shi Osaka 542-0085日本"},"OSK-104":{"id":"OSK-104","name":"America-mura","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=America-mura%20America-mura%2C%201%20Chome%20Higashishinsaibashi%2C%20Chuo%20Ward%2C%20Osaka%2C%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":"America-mura, 1 Chome Higashishinsaibashi, Chuo Ward, Osaka, 日本"},"OSK-012":{"id":"OSK-012","name":"グラバー邸","mapUrl":"https://www.google.com/maps/place/%E3%82%B0%E3%83%A9%E3%83%90%E3%83%BC%E9%82%B8/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e730b8625b41:0xec65a031e2c1ef93!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e730b88b61c1:0xaea2991082e1aabe!8m2!3d34.6787506!4d135.5168781!16s%2Fg%2F1wk6znfn","description":"12/31跨年爵士吧，唯一一場","hours":"","address":"日本〒540-0012 Osaka, Chuo Ward, Tanimachi, 5 Chome−7−3 タニマチビルディング 9F"},"OSK-033":{"id":"OSK-033","name":"Cafe Martis","mapUrl":"https://www.google.com/maps/place/Cafe+Martis/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7731d0cf271:0xe00e52764322357a!8m2!3d34.6617796!4d135.4943508!16s%2Fg%2F12qhcxdnj","description":"","hours":"07:00–18:00","address":"2 Chome-12-24 Motomachi, Naniwa Ward, Osaka, 556-0016日本"},"OSK-036":{"id":"OSK-036","name":"Coffee Boat CABIN","mapUrl":"https://www.google.com/maps/place/Coffee+Boat+CABIN/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e70f1a01d2db:0x75e6e8b392386cb1!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e70e1cc81053:0x480dcae6d4904a0c!8m2!3d34.6693478!4d135.4966432!16s%2Fg%2F1tjl5t1z","description":"","hours":"09:00–18:00","address":"1 Chome-4-10 Minamihorie, Nishi Ward, Osaka, 550-0015日本"},"OSK-034":{"id":"OSK-034","name":"American","mapUrl":"https://www.google.com/maps/place/American/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e714eafa5555:0xeaaf0de573758d95!8m2!3d34.668381!4d135.5030413!16s%2Fg%2F1tdkgjr6","description":"","hours":"10:00–22:00","address":"1 Chome-7-4 Dotonbori, Chuo Ward, Osaka, 542-0071日本"},"OSK-003":{"id":"OSK-003","name":"勝尾寺","mapUrl":"https://www.google.com/maps/place/%E5%8B%9D%E5%B0%BE%E5%AF%BA/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000f979e7347fb5:0xd5ec671c17a3d34!8m2!3d34.8657752!4d135.491087!16s%2Fm%2F02609fz","description":"","hours":"","address":"2914-1 Aomatani, Minoh, Osaka 562-8508日本"},"OSK-146":{"id":"OSK-146","name":"箕面大瀑布","mapUrl":"https://www.google.com/maps/place/%E7%AE%95%E9%9D%A2%E5%A4%A7%E7%80%91%E5%B8%83/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000f98c6d0ac613:0x4cd7b8ae9c8328a0!8m2!3d34.8538281!4d135.4719911!16s%2Fg%2F120lqnk1","description":"","hours":"","address":"2-2 Minookoen, Minoh, Osaka 562-0002日本"},"OSK-063":{"id":"OSK-063","name":"唐吉訶德 道頓堀店","mapUrl":"https://www.google.com/maps/place/%E5%94%90%E5%90%89%E8%A8%B6%E5%BE%B7+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e714601f6ea3:0x2b9b5e0eed6e0609!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e714602937cd:0x26b149a204023d46!8m2!3d34.6692979!4d135.5026443!16s%2Fg%2F1tdqtf4t","description":"","hours":"","address":"7-13 Souemoncho, Chuo Ward, Osaka, 542-0084日本"},"OSK-071":{"id":"OSK-071","name":"Os Drug","mapUrl":"https://www.google.com/maps/place/Os+Drug/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e76ca95488ad:0x5aafd33e872e8af5!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e76caeaa346b:0xeec3adb1fd1fbf93!8m2!3d34.6661649!4d135.5013599!16s%2Fg%2F11b8tbm7j9","description":"","hours":"","address":"3 Chome-7-2 Namba, Chuo Ward, Osaka, 542-0076日本"},"OSK-072":{"id":"OSK-072","name":"Os drug","mapUrl":"https://www.google.com/maps/place/Os+drug/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e70976e6fa13:0x9280d117c7dd3656!8m2!3d34.6660182!4d135.5067583!16s%2Fg%2F11gy9zp18h","description":"","hours":"","address":"1 Chome-21-3 Nipponbashi, Chuo Ward, Osaka, 542-0073日本"},"OSK-070":{"id":"OSK-070","name":"Os Drug Shinsaibashi Branch","mapUrl":"https://www.google.com/maps/place/Os+Drug+Shinsaibashi+Branch/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e710b45f98ff:0x952888ee44676553!8m2!3d34.6744954!4d135.501474!16s%2Fg%2F1tf15s3y","description":"","hours":"","address":"1 Chome-2-15 Shinsaibashisuji, Chuo Ward, Osaka, 542-0085日本"},"OSK-077":{"id":"OSK-077","name":"teamLab 大阪植物園","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=teamLab%20%E5%A4%A7%E9%98%AA%E6%A4%8D%E7%89%A9%E5%9C%92%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-106":{"id":"OSK-106","name":"大阪中之島美術館","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E4%B8%AD%E4%B9%8B%E5%B3%B6%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-056":{"id":"OSK-056","name":"大阪市中央公會堂","mapUrl":"https://www.google.com/maps/place/%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E6%9C%83%E5%A0%82/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e6e7cca81681:0x35904a0741816399!8m2!3d34.6935485!4d135.5039123!16s%2Fg%2F122mqqpd","description":"","hours":"","address":"1 Chome-1-27 Nakanoshima, Kita Ward, Osaka, 530-0005日本"},"OSK-004":{"id":"OSK-004","name":"Embankment Coffee","mapUrl":"https://www.google.com/maps/place/Embankment+Coffee/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e6de75ef046f:0x42c5f2ce7e981d3!8m2!3d34.6915964!4d135.5077674!16s%2Fg%2F11fzf39611","description":"","hours":"","address":"1 Chome-1-23 Kitahama, Chuo Ward, Osaka, 541-0041日本"},"OSK-017":{"id":"OSK-017","name":"MOTO COFFEE","mapUrl":"https://www.google.com/maps/place/MOTO+COFFEE/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e6de27faef27:0x4cb17ee2d1288898!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e6ddf4e03c03:0x7b1107ced156661f!8m2!3d34.6920741!4d135.5064689!16s%2Fg%2F12qgms373","description":"","hours":"","address":"日本〒541-0041 Osaka, Chuo Ward, Kitahama, 2 Chome−1−1 ライオンビル"},"OSK-015":{"id":"OSK-015","name":"GLITCH COFFEE OSAKA","mapUrl":"https://www.google.com/maps/place/GLITCH+COFFEE+OSAKA/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e6f1b95eac55:0x9540378023841450!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e78bd885cc2d:0x5e7647f26e6d6e9c!8m2!3d34.6934048!4d135.4955867!16s%2Fg%2F11rvgcrtms","description":"手沖推","hours":"","address":"日本〒530-0005 Osaka, Kita Ward, Nakanoshima, 3 Chome−2−4 フェスティバルタワー・ウエスト 1階"},"OSK-055":{"id":"OSK-055","name":"GOKAN Kitahama Main Store","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=GOKAN%20Kitahama%20Main%20Store%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-124":{"id":"OSK-124","name":"Nakazaki","mapUrl":"https://www.google.com/maps/place/Nakazaki,+%E5%8C%97%E5%8D%80%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A7%E9%98%AA%E5%BA%9C+530-0016%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e695f11ae8e7:0xc4398540eb22df2c!8m2!3d34.709056!4d135.5057497!16s%2Fg%2F1pxybgzkn","description":"","hours":"","address":"Nakazaki, Kita Ward, Osaka, 日本"},"OSK-114":{"id":"OSK-114","name":"green pepe","mapUrl":"https://www.google.com/maps/place/green+pepe/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e695e68b5a9b:0x17eb4e660c497bbb!8m2!3d34.7078954!4d135.5053919!16s%2Fg%2F11b6v5lykq","description":"","hours":"","address":"3 Chome-1-12 Nakazaki, Kita Ward, Osaka, 530-0016日本"},"OSK-117":{"id":"OSK-117","name":"YAMASTORE","mapUrl":"https://www.google.com/maps/place/YAMASTORE/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e6be1c20f08f:0xd6f4cef42261eef7!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e6be6787e8c9:0xb7d6ac724ad66020!8m2!3d34.708045!4d135.5065486!16s%2Fg%2F12hk44x_m","description":"","hours":"","address":"第二中野ビル 1F, 2 Chome-2-2 Nakazaki, Kita Ward, Osaka, 530-0016日本"},"OSK-101":{"id":"OSK-101","name":"Cocoa","mapUrl":"https://www.google.com/maps/place/Cocoa/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e6944d8bffff:0x6540cd98ed31f36f!8m2!3d34.707791!4d135.5052755!16s%2Fg%2F11cp7f6q2_","description":"","hours":"","address":"3 Chome-1-9 Nakazaki, Kita Ward, Osaka, 530-0016日本"},"OSK-110":{"id":"OSK-110","name":"ONLY PLANET","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=ONLY%20PLANET%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-002":{"id":"OSK-002","name":"SIMON","mapUrl":"https://www.google.com/maps/place/SIMON/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e74732f7ad65:0xdc0d114e6f9d8243!8m2!3d34.7091608!4d135.5036034!16s%2Fg%2F11zddnhgqj","description":"","hours":"","address":"4 Chome-2-10 Nakazakinishi, Kita Ward, Osaka, 530-0015日本"},"OSK-109":{"id":"OSK-109","name":"路地裏3坪雑貨店 大阪中崎町店","mapUrl":"https://www.google.com/maps/place/%E8%B7%AF%E5%9C%B0%E8%A3%8F3%E5%9D%AA%E9%9B%91%E8%B2%A8%E5%BA%97+%E5%A4%A7%E9%98%AA%E4%B8%AD%E5%B4%8E%E7%94%BA%E5%BA%97/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e6968040b7f5:0x6faaf2d97b6ffc67!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7733f6f0f69:0x1a38fcb596aff544!8m2!3d34.707716!4d135.5038932!16s%2Fg%2F11jjm5rk99","description":"","hours":"","address":"日本〒530-0015 Osaka, Kita Ward, Nakazakinishi, 1 Chome−7−17 コア・ナカザキ 203号"},"OSK-116":{"id":"OSK-116","name":"Cedarwood","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=Cedarwood%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-111":{"id":"OSK-111","name":"RUJA+285BLUE (ルヤ プラス 285 ブルー)","mapUrl":"https://www.google.com/maps/place/RUJA%2B285BLUE+(%E3%83%AB%E3%83%A4+%E3%83%97%E3%83%A9%E3%82%B9+285+%E3%83%96%E3%83%AB%E3%83%BC)/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e79ecb2b6cd9:0x978f6acb0525edae!8m2!3d34.7087703!4d135.5069859!16s%2Fg%2F11vlmd76b0","description":"","hours":"","address":"2 Chome-5-1 Nakazaki, Kita Ward, Osaka, 530-0016日本"},"OSK-112":{"id":"OSK-112","name":"MOTHER SHOP 大阪店","mapUrl":"https://www.google.com/maps/place/MOTHER+SHOP+%E5%A4%A7%E9%98%AA%E5%BA%97/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e696fb25b4e3:0xaf03fb671691fdc!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7241a33c1d9:0xf9b9195191efaf50!8m2!3d34.7091959!4d135.5034762!16s%2Fg%2F11xzkd5ynq","description":"","hours":"","address":"日本〒530-0015 Osaka, Kita Ward, Nakazakinishi, 4 Chome−2−12 中崎町テラスハウス"},"OSK-113":{"id":"OSK-113","name":"nook 中崎町","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=nook%20%E4%B8%AD%E5%B4%8E%E7%94%BA%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-121":{"id":"OSK-121","name":"Salon de AManTo","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=Salon%20de%20AManTo%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-123":{"id":"OSK-123","name":"Taiyō No Tou Main Store","mapUrl":"https://www.google.com/maps/search/?api=1&amp;query=Taiy%C5%8D%20No%20Tou%20Main%20Store%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","description":"","hours":"","address":""},"OSK-107":{"id":"OSK-107","name":"Ourlog Coffee Roasters","mapUrl":"https://www.google.com/maps/place/Ourlog+Coffee+Roasters/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7c26f6a6f4b:0xdec4ae4e6346c172!8m2!3d34.711104!4d135.5068761!16s%2Fg%2F11sq939g24","description":"","hours":"","address":"1 Chome-24-7 Honjohigashi, Kita Ward, Osaka, 531-0074日本"}},"itineraries":{"day1":{"route":"Outlet 購物・心齋橋・爵士跨年","timeline":[{"type":"action","text":"抵達關西機場","time":{"display":"10:25"},"link":"https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"搭計程車前往臨空城","time":{"display":"11:30–11:45"},"link":"https://www.google.com/maps/place/%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000b7fecaf2d427:0xc43f6413a1b0f082!8m2!3d34.4064643!4d135.2954403!16s%2Fg%2F120lwv5b"},{"type":"action","text":"臨空城 Outlet 購物＋午餐","time":{"display":"11:45–15:45"},"link":"https://www.google.com/maps/place/%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000b7fecaf2d427:0xc43f6413a1b0f082!8m2!3d34.4064643!4d135.2954403!16s%2Fg%2F120lwv5b"},{"type":"action","text":"搭計程車前往住宿","time":{"display":"15:45–16:45"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"},{"type":"action","text":"Check-in","time":{"display":"16:45–17:00"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"},{"type":"action","text":"lululemon 御堂筋旗艦店、美國村、心齋橋逛街","time":{"display":"17:00–19:30"}},{"type":"action","text":"晚餐","time":{"display":"19:30–20:30"}},{"type":"action","text":"返回住宿休息","time":{"display":"20:30–22:30"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"},{"type":"action","text":"出發前往爵士酒吧","time":{"display":"22:30"},"link":"https://www.google.com/maps/place/%E3%82%B0%E3%83%A9%E3%83%90%E3%83%BC%E9%82%B8/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e730b8625b41:0xec65a031e2c1ef93!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e730b88b61c1:0xaea2991082e1aabe!8m2!3d34.6787506!4d135.5168781!16s%2Fg%2F1wk6znfn"},{"type":"action","text":"Jazz Live 爵士跨年 🎷(12/31唯一一場)","time":{"display":"23:00"},"link":"https://www.google.com/maps/place/%E3%82%B0%E3%83%A9%E3%83%90%E3%83%BC%E9%82%B8/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e730b8625b41:0xec65a031e2c1ef93!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e730b88b61c1:0xaea2991082e1aabe!8m2!3d34.6787506!4d135.5168781!16s%2Fg%2F1wk6znfn"}]},"day2":{"route":"新年初詣・山林瀑布・光影藝術","timeline":[{"type":"action","text":"住宿附近早餐","time":{"display":"09:30–10:00"}},{"type":"action","text":"勝尾寺新年初詣＋箕面瀑布（含午餐及交通）","time":{"display":"10:00–15:30"}},{"type":"action","text":"搭計程車返回大阪市區","time":{"display":"15:30–16:30"},"link":"https://www.google.com/maps/place/%E5%94%90%E5%90%89%E8%A8%B6%E5%BE%B7+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97/@32.1034535,46.1210023,2z/data=!3m1!5s0x6000e714601f6ea3:0x2b9b5e0eed6e0609!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e714602937cd:0x26b149a204023d46!8m2!3d34.6692979!4d135.5026443!16s%2Fg%2F1tdqtf4t","note":"建議下車點：唐吉訶德道頓堀店附近，實際下車點待確認"},{"type":"action","text":"唐吉訶德道頓堀店（有摩天輪）＋藥妝店購物","time":{"display":"16:30–18:00"}},{"type":"action","text":"晚餐","time":{"display":"18:00–19:00"}},{"type":"action","text":"前往長居植物園","time":{"display":"19:00–19:40"},"link":"https://www.google.com/maps/search/?api=1&amp;query=teamLab%20%E5%A4%A7%E9%98%AA%E6%A4%8D%E7%89%A9%E5%9C%92%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"teamLab Botanical Garden Osaka","time":{"display":"19:40–21:00"},"link":"https://www.google.com/maps/search/?api=1&amp;query=teamLab%20%E5%A4%A7%E9%98%AA%E6%A4%8D%E7%89%A9%E5%9C%92%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"返回住宿","time":{"display":"21:00–21:40"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"}]},"day3":{"route":"藝術展覽・河岸咖啡・昭和老街","timeline":[{"type":"action","text":"搭計程車前往美術館","time":{"display":"09:30–10:00"},"link":"https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E4%B8%AD%E4%B9%8B%E5%B3%B6%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"大阪中之島美術館・大英博物館江戶繪畫展＋dot to dot today 藝術選物","time":{"display":"10:00–11:30"},"link":"https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E4%B8%AD%E4%B9%8B%E5%B3%B6%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC","note":"dot to dot today 位於美術館2樓；尚無獨立景點ID，官網 https://dottodot.today/；一般10:00–18:00，2027年1月2日待確認。"},{"type":"action","text":"中之島河岸散步＋北濱景觀咖啡、早午餐","time":{"display":"11:30–13:00"}},{"type":"action","text":"搭計程車前往中崎町","time":{"display":"13:00–13:30"},"link":"https://www.google.com/maps/place/Nakazaki,+%E5%8C%97%E5%8D%80%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A7%E9%98%AA%E5%BA%9C+530-0016%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e695f11ae8e7:0xc4398540eb22df2c!8m2!3d34.709056!4d135.5057497!16s%2Fg%2F1pxybgzkn"},{"type":"action","text":"中崎町・昭和老屋、古物、藝術及設計選物","time":{"display":"13:30–17:00"},"note":"自由選訪，非全部必去；Cedarwood 定位待核；太陽之塔年末年始可能休息。"},{"type":"action","text":"搭計程車返回住宿","time":{"display":"17:00–17:30"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"},{"type":"action","text":"放置購物物品、休息","time":{"display":"17:30–18:00"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"},{"type":"action","text":"住宿附近晚餐","time":{"display":"18:00–19:00"}},{"type":"action","text":"美國村、心齋橋自由逛街","time":{"display":"19:00–21:00"},"link":"https://www.google.com/maps/search/?api=1&amp;query=America-mura%20America-mura%2C%201%20Chome%20Higashishinsaibashi%2C%20Chuo%20Ward%2C%20Osaka%2C%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"返回住宿、整理行李","time":{"display":"21:00"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339"}]},"day4":{"route":"預約專車・關西機場・返台","timeline":[{"type":"action","text":"住宿集合｜KKday 預約專車前往關西機場 T1","time":{"display":"07:45"},"link":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339","note":"已預訂・1輛｜現場出示憑證｜株式会社大寅 +81 90-3979-5688"},{"type":"action","text":"預計抵達關西機場 T1（時間暫估）","time":{"display":"09:00"},"link":"https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"台灣虎航 IT211 起飛","time":{"display":"11:30"},"link":"https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E5%A4%A7%E9%98%AA%20%E6%97%A5%E6%9C%AC"},{"type":"action","text":"抵達桃園國際機場（台灣時間）","time":{"display":"13:50"}}]}},"dayMeta":{"day1":{"label":"Day 1｜12/31（四）","hotel":"大阪住宿"},"day2":{"label":"Day 2｜1/1（五）","hotel":"大阪住宿"},"day3":{"label":"Day 3｜1/2（六）","hotel":"大阪住宿"},"day4":{"label":"Day 4｜1/3（日）","hotel":"返程"}},"displayGroups":{"day1":[{"title":"抵達關西機場","items":[{"kind":"place","placeId":"OSK-128","display":{"label":"","description":""}}]},{"title":"搭計程車前往臨空城","items":[{"kind":"place","placeId":"OSK-078","display":{"label":"","description":"3-28 Rinkuoraiminami, Izumisano, Osaka 598-8508日本"}}]},{"title":"臨空城 Outlet 購物＋午餐","items":[{"kind":"place","placeId":"OSK-078","display":{"label":"","description":"3-28 Rinkuoraiminami, Izumisano, Osaka 598-8508日本"}}]},{"title":"搭計程車前往住宿","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"Check-in","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"lululemon 御堂筋旗艦店、美國村、心齋橋逛街","items":[{"kind":"place","placeId":"OSK-052","display":{"label":"","description":"2 Chome-7-12 Shinsaibashisuji, Chuo Ward, Osaka-shi Osaka 542-0085日本"}},{"kind":"place","placeId":"OSK-104","display":{"label":"","description":"America-mura, 1 Chome Higashishinsaibashi, Chuo Ward, Osaka, 日本"}}]},{"title":"返回住宿休息","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"出發前往爵士酒吧","items":[{"kind":"place","placeId":"OSK-012","display":{"label":"","description":"日本〒540-0012 Osaka, Chuo Ward, Tanimachi, 5 Chome−7−3 タニマチビルディング 9F｜12/31跨年爵士吧，唯一一場"}}]},{"title":"Jazz Live 爵士跨年 🎷(12/31唯一一場)","items":[{"kind":"place","placeId":"OSK-012","display":{"label":"","description":"日本〒540-0012 Osaka, Chuo Ward, Tanimachi, 5 Chome−7−3 タニマチビルディング 9F｜12/31跨年爵士吧，唯一一場"}}]}],"day2":[{"title":"住宿附近早餐｜擇一","items":[{"kind":"place","placeId":"OSK-033","display":{"label":"候選","description":"2 Chome-12-24 Motomachi, Naniwa Ward, Osaka, 556-0016日本｜未取得元旦公告"}},{"kind":"place","placeId":"OSK-036","display":{"label":"候選","description":"1 Chome-4-10 Minamihorie, Nishi Ward, Osaka, 550-0015日本｜元旦為星期五；例行公休資訊待複核"}},{"kind":"place","placeId":"OSK-034","display":{"label":"候選","description":"1 Chome-7-4 Dotonbori, Chuo Ward, Osaka, 542-0071日本｜一般10點開門；年末年始暫停優惠套餐"}}]},{"title":"勝尾寺新年初詣＋箕面瀑布（含午餐及交通）","items":[{"kind":"place","placeId":"OSK-003","display":{"label":"","description":"2914-1 Aomatani, Minoh, Osaka 562-8508日本"}},{"kind":"place","placeId":"OSK-146","display":{"label":"","description":"2-2 Minookoen, Minoh, Osaka 562-0002日本"}}]},{"title":"搭計程車返回大阪市區","items":[{"kind":"place","placeId":"OSK-063","display":{"label":"","description":"7-13 Souemoncho, Chuo Ward, Osaka, 542-0084日本"}}]},{"title":"唐吉訶德道頓堀店（有摩天輪）＋藥妝店購物｜擇一","items":[{"kind":"place","placeId":"OSK-063","display":{"label":"","description":"7-13 Souemoncho, Chuo Ward, Osaka, 542-0084日本"}},{"kind":"place","placeId":"OSK-071","display":{"label":"候選","description":"3 Chome-7-2 Namba, Chuo Ward, Osaka, 542-0076日本"}},{"kind":"place","placeId":"OSK-072","display":{"label":"候選","description":"1 Chome-21-3 Nipponbashi, Chuo Ward, Osaka, 542-0073日本"}},{"kind":"place","placeId":"OSK-070","display":{"label":"候選","description":"1 Chome-2-15 Shinsaibashisuji, Chuo Ward, Osaka, 542-0085日本"}}]},{"title":"前往長居植物園","items":[{"kind":"place","placeId":"OSK-077","display":{"label":"","description":""}}]},{"title":"teamLab Botanical Garden Osaka","items":[{"kind":"place","placeId":"OSK-077","display":{"label":"","description":""}}]},{"title":"返回住宿","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]}],"day3":[{"title":"搭計程車前往美術館","items":[{"kind":"place","placeId":"OSK-106","display":{"label":"","description":"官方展期及休館表：1/2 10:00–17:00"}}]},{"title":"大阪中之島美術館・大英博物館江戶繪畫展＋dot to dot today 藝術選物","items":[{"kind":"place","placeId":"OSK-106","display":{"label":"","description":"官方展期及休館表：1/2 10:00–17:00"}}]},{"title":"中之島河岸散步＋北濱景觀咖啡、早午餐｜擇一","items":[{"kind":"place","placeId":"OSK-056","display":{"label":"","description":"1 Chome-1-27 Nakanoshima, Kita Ward, Osaka, 530-0005日本"}},{"kind":"place","placeId":"OSK-004","display":{"label":"候選","description":"1 Chome-1-23 Kitahama, Chuo Ward, Osaka, 541-0041日本｜官網有未標年份的1/2恢復營業公告，不能確認適用2027"}},{"kind":"place","placeId":"OSK-017","display":{"label":"候選","description":"日本〒541-0041 Osaka, Chuo Ward, Kitahama, 2 Chome−1−1 ライオンビル｜未取得當日營業公告；營業待查"}},{"kind":"place","placeId":"OSK-015","display":{"label":"候選","description":"日本〒530-0005 Osaka, Kita Ward, Nakanoshima, 3 Chome−2−4 フェスティバルタワー・ウエスト 1階｜手沖推｜未取得當日營業公告；營業待查"}},{"kind":"place","placeId":"OSK-055","display":{"label":"候選","description":"先前查詢正月三天公休，本次未重新核實"}}]},{"title":"搭計程車前往中崎町","items":[{"kind":"place","placeId":"OSK-124","display":{"label":"","description":"Nakazaki, Kita Ward, Osaka, 日本"}}]},{"title":"中崎町・昭和老屋、古物、藝術及設計選物｜自由選訪","items":[{"kind":"place","placeId":"OSK-124","display":{"label":"","description":"Nakazaki, Kita Ward, Osaka, 日本"}},{"kind":"place","placeId":"OSK-114","display":{"label":"候選","description":"3 Chome-1-12 Nakazaki, Kita Ward, Osaka, 530-0016日本｜一般週六12:00–19:00；正月待公告"}},{"kind":"place","placeId":"OSK-117","display":{"label":"候選","description":"第二中野ビル 1F, 2 Chome-2-2 Nakazaki, Kita Ward, Osaka, 530-0016日本｜一般週六12:00–20:00；正月待公告"}},{"kind":"place","placeId":"OSK-101","display":{"label":"候選","description":"3 Chome-1-9 Nakazaki, Kita Ward, Osaka, 530-0016日本｜一般週六11:30–19:00；正月待公告"}},{"kind":"place","placeId":"OSK-110","display":{"label":"候選","description":"一般11:00–18:00，不定休；正月待公告"}},{"kind":"place","placeId":"OSK-002","display":{"label":"候選","description":"4 Chome-2-10 Nakazakinishi, Kita Ward, Osaka, 530-0015日本｜未取得當日營業公告；營業待查"}},{"kind":"place","placeId":"OSK-109","display":{"label":"候選","description":"日本〒530-0015 Osaka, Kita Ward, Nakazakinishi, 1 Chome−7−17 コア・ナカザキ 203号｜未取得當日營業公告；營業待查"}},{"kind":"place","placeId":"OSK-116","display":{"label":"候選","description":"未取得當日營業公告；地點待核"}},{"kind":"place","placeId":"OSK-111","display":{"label":"候選","description":"2 Chome-5-1 Nakazaki, Kita Ward, Osaka, 530-0016日本｜一般11:00–18:00，不定休；正月待公告"}},{"kind":"place","placeId":"OSK-112","display":{"label":"候選","description":"日本〒530-0015 Osaka, Kita Ward, Nakazakinishi, 4 Chome−2−12 中崎町テラスハウス｜一般11:00–17:00；正月待公告"}},{"kind":"place","placeId":"OSK-113","display":{"label":"候選","description":"一般週六09:30–23:00；正月待公告"}},{"kind":"place","placeId":"OSK-121","display":{"label":"候選","description":"官網全年無休12:00–22:00；無當日專屬公告"}},{"kind":"place","placeId":"OSK-123","display":{"label":"候選","description":"先前查詢年末年始公休，本次未重新核實"}},{"kind":"place","placeId":"OSK-107","display":{"label":"候選","description":"1 Chome-24-7 Honjohigashi, Kita Ward, Osaka, 531-0074日本｜未取得當日營業公告；營業待查"}}]},{"title":"搭計程車返回住宿","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"放置購物物品、休息","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"美國村、心齋橋自由逛街","items":[{"kind":"place","placeId":"OSK-104","display":{"label":"","description":"America-mura, 1 Chome Higashishinsaibashi, Chuo Ward, Osaka, 日本"}}]},{"title":"返回住宿、整理行李","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]}],"day4":[{"title":"住宿集合｜KKday 預約專車前往關西機場 T1","items":[{"kind":"place","placeId":"OSK-050","display":{"label":"","description":"2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本"}}]},{"title":"預計抵達關西機場 T1（時間暫估）","items":[{"kind":"place","placeId":"OSK-128","display":{"label":"","description":""}}]},{"title":"台灣虎航 IT211 起飛","items":[{"kind":"place","placeId":"OSK-128","display":{"label":"","description":""}}]}]},"siteConfig":{"currency":{"defaultJpyToTwd":0.22,"liveRateUrl":"https://api.frankfurter.dev/v2/rate/JPY/TWD"},"heroTitle":"2026–2027 大阪","heroSubtitle":"12/31（四）– 1/3（日）｜四天三夜","weather":{"label":"大阪","latitude":34.6937,"longitude":135.5023,"timezone":"Asia/Tokyo"},"routes":["Outlet 購物・心齋橋・爵士跨年","新年初詣・山林瀑布・光影藝術","藝術展覽・河岸咖啡・昭和老街","預約專車・關西機場・返台"],"countdown":{"start":"2026-12-31T00:00:00+08:00","end":"2027-01-03T23:59:59+09:00"},"rentalStatus":"無租車","flights":[{"header":"台灣虎航 IT210｜去程","date":"2026/12/31（四）","fromCode":"TPE","fromTime":"07:00","toCode":"KIX","toTime":"10:25","meta":[{"label":"託運行李","value":"20 kg"},{"label":"座位","value":"6E"},{"label":"飛行時間","value":"2小時25分"}]},{"header":"台灣虎航 IT211｜回程","date":"2027/1/3（日）","fromCode":"KIX","fromTime":"11:30","toCode":"TPE","toTime":"13:50","meta":[{"label":"託運行李","value":"35 kg"},{"label":"座位","value":"7A"},{"label":"飛行時間","value":"3小時20分"}]}],"homePreviews":[{"dayKey":"day1","date":"12/31（四）","dayLabel":"Day 1","route":"Outlet 購物・心齋橋・爵士跨年"},{"dayKey":"day2","date":"1/1（五）","dayLabel":"Day 2","route":"新年初詣・山林瀑布・光影藝術"},{"dayKey":"day3","date":"1/2（六）","dayLabel":"Day 3","route":"藝術展覽・河岸咖啡・昭和老街"},{"dayKey":"day4","date":"1/3（日）","dayLabel":"Day 4","route":"預約專車・關西機場・返台"}],"rental":null,"lodging":[{"date":"12/31–1/3","name":"大阪住宿｜2 Chome-7-22 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, 日本","mapUrl":"https://www.google.com/maps/place/2-ch%C5%8Dme-7-22+Nishishinsaibashi,+Chuo+Ward,+Osaka,+542-0086%E6%97%A5%E6%9C%AC/@32.1034535,46.1210023,2z/data=!4m10!1m3!11m2!2soyd53hWTQce8FoHl4CkVDA!3e3!3m5!1s0x6000e7118a8cb197:0x82d421e29cbb0e44!8m2!3d34.6695577!4d135.4982009!16s%2Fg%2F12hlyg339","platform":"","parking":""}],"mustDoByDate":{}}}}}</script></head><body><main class="app">
+  <section class="hero"><div class="hero-top"><div><div class="eyebrow">TRAVEL OS</div><h1></h1><div class="sub"></div><div class="version-meta">讀取 Master Database…</div></div><div class="countdown" id="countdown"><strong>計算中</strong><span>距離出發</span></div></div><div class="weather" id="weather"><div class="weather-main"><div class="weather-icon" id="weatherIcon">⌛</div><div><div class="weather-temp" id="weatherTemp">讀取中</div><div class="sub" id="weatherText">今日天氣</div></div></div><div class="weather-meta" id="weatherMeta"></div></div></section>
+  <nav class="tabs"><button class="tab active" data-target="home">首頁</button><button class="tab" data-target="flights">航班</button><button class="tab" data-target="lodging">住宿</button><button class="tab" data-target="currency">匯率</button></nav>
+  <section id="home" class="panel active"></section><section id="dayDetail" class="panel"></section><section id="flights" class="panel"></section><section id="lodging" class="panel"></section>
+  <section id="currency" class="panel"><article class="card"><h2 style="margin:0">💴 日圓匯率工具</h2><div class="currency-grid"><div class="currency-field"><label for="jpyAmount">日圓 JPY</label><input id="jpyAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="例如 5000"></div><div class="currency-field"><label for="twdAmount">結果 TWD</label><input id="twdAmount" type="number" inputmode="decimal" readonly></div></div><div class="rate-row"><span>1 JPY =</span><input id="jpyRate" type="number" inputmode="decimal" min="0.001" step="0.0001" readonly><span>TWD</span><button class="rate-btn" id="refreshRate" type="button">更新</button></div><div class="quick-rates"><button type="button" data-jpy="1000">¥1,000</button><button type="button" data-jpy="3000">¥3,000</button><button type="button" data-jpy="5000">¥5,000</button><button type="button" data-jpy="10000">¥10,000</button></div><div class="rate-status" id="rateStatus" aria-live="polite"></div></article></section>
+</main>
+<nav class="footer" aria-label="主要導覽"><button class="active" data-target="home"><span>🗓️</span><small>行程總表</small></button><button data-target="flights"><span>✈️</span><small>航班</small></button><button data-target="lodging"><span>🏨</span><small>住宿</small></button><button data-target="currency"><span>¥</span><small>匯率</small></button></nav><script>
+let travelDB=null;
+let project=null;
+let places=null;
+let siteConfig=null;
+let dayData={};
+let mustDoByDate={};
+const safeStorage={
+  get(key){try{return localStorage.getItem(key)}catch(e){return null}},
+  set(key,value){try{localStorage.setItem(key,value)}catch(e){} }
+};
+
+const shortText=text=>(text||"").split(/[；。]/)[0].replace(/^(建議|主要|安排)/,"");
+function formatFlowText(text){ return String(text||"").replace(/^([①-⑳])/,`<span class="flow-number">$1</span>`); }
+function getPlace(id){ return places?.[id] || null; }
+function displayName(p){ return p?.displayName || p?.name || ""; }
+
+function itemToRow(item){
+  if(item.kind==="uiReference"){
+    const r=siteConfig.uiReferences?.[item.refId];
+    return {refId:item.refId,row:[r.label||"",r.name||"",r.description||"",r.usage||"",r.url||"",r.displayGroup||""]};
+  }
+  if(item.kind==="choiceGroup"){
+    const opts=item.choices.map(c=>{
+      const p=getPlace(c.placeId);
+      return [displayName(p),p?.description||"",p?.hours||"",p?.mapUrl||""];
+    });
+    return {row:["__BURGER__",item.title,opts]};
+  }
+  const p=getPlace(item.placeId);
+  const d=item.display||{};
+  const parking=p?.parkingId ? getPlace(p.parkingId) : null;
+  const label=d.label ?? (d.useRecommendation ? (p?.recommendation?.label||"") : "");
+  const description=d.description ?? (d.showShortFeature ? (p?.shortFeature||"") : (p?.description||""));
+  const guide=d.guide ?? (d.showParking ? (parking?.mapUrl||null) : null);
+  const name=d.nameOverride || displayName(p);
+  const row=[label,name,description,d.hoursOverride??p?.hours??"",p?.mapUrl||"",d.displayGroup||"",guide,d.locationLabel||""];
+  if(d.reservation) row.push(d.reservation);
+  return {placeId:item.placeId,row};
+}
+function placeDisplayName(place,item={}){
+  const style=item.display?.nameStyle;
+  if(style && place.displayNames?.[style]) return place.displayNames[style];
+  return place.displayName||place.name||place.id;
+}
+function roleLabel(item){
+  if(item.visitRole==="must") return "必去";
+  if(item.visitRole==="optional") return item.display?.optionalLabel||"可省略";
+  if(item.visitRole==="backup") return "備用";
+  return "";
+}
+function timelineItemText(item){
+  if(item.type==="action") return item.text||"";
+  if(item.type==="flight") return item.display?.text||"";
+  if(item.type==="lodging"){
+    const lodging=siteConfig.lodging.find(x=>x.date===item.lodgingDate);
+    const base=(lodging?.name||"住宿").replace(/^🏨\s*/,"");
+    return `${base}${item.display?.suffix||""}`;
+  }
+  if(item.type==="multiPlace"){
+    const names=(item.placeIds||[]).map(id=>placeDisplayName(places[id]||{id},{display:{}})).join("、");
+    return `${item.display?.prefix||""}${names}${item.display?.suffix||""}`;
+  }
+  if(item.type==="place"){
+    const p=places[item.placeId]||{id:item.placeId,name:item.placeId};
+    let text=`${item.display?.prefix||""}${placeDisplayName(p,item)}`;
+    if(item.display?.showHours && p.hours) text+=`｜${item.display?.hoursPrefix||""}${p.hours}`;
+    if(item.display?.showFeature && p.shortFeature) text+=`｜${p.shortFeature}`;
+    if(item.display?.suffix) text+=item.display.suffix;
+    const role=roleLabel(item);
+    if(role && item.display?.roleParenthetical) text+=`（${role}）`;
+    if(role && item.display?.roleSuffix) text+=`｜${role}`;
+    return text;
+  }
+  return "";
+}
+function timelineToStops(entries){
+  return (entries||[]).map(entry=>{
+    const stop={time:entry.time?.display||"",name:entry.type==="group"?(entry.title||""):timelineItemText(entry)};
+    if(entry.collapsible) stop.collapsible=true;
+    if(entry.note!==undefined) stop.note=entry.note;
+    if(entry.link) stop.link=entry.link;
+    if(entry.stay!==undefined) stop.stay=entry.stay;
+    if(entry.next!==undefined) stop.next=entry.next;
+    if(entry.reservation!==undefined) stop.reservation=entry.reservation;
+    if(entry.items) stop.steps=entry.items.map(item=>[item.time?.display||"",timelineItemText(item)]);
+    return stop;
+  });
+}
+function buildDayData(){
+  const result={};
+  Object.keys(project.itineraries).forEach(dayKey=>{
+    const meta=project.dayMeta?.[dayKey]||{};
+    const it=project.itineraries[dayKey];
+    const areas=(project.displayGroups?.[dayKey]||[]).map(a=>{
+      const out={...a}; delete out.items; delete out.id;
+      out.shops=(a.items||[]).map(itemToRow);
+      return out;
+    });
+    result[dayKey]={...meta,route:it.route||"",stops:timelineToStops(it.timeline||[]),areas};
+  });
+  return result;
+}
+
+function renderHome(){
+  const el=document.getElementById("home");
+  el.innerHTML=`<article class="card"><h2 style="margin:0 0 12px">大阪跨年旅行 ${siteConfig.homePreviews.length} 日</h2><div class="day-list">${siteConfig.homePreviews.map(x=>`<div class="day-preview" data-day="${x.dayKey}"><div class="preview-top"><div><div class="preview-day"><span class="preview-date">${x.date}</span><span class="preview-day-label">${x.dayLabel}</span></div><div class="preview-route">${x.route}</div></div></div></div>`).join("")}</div></article>`;
+  el.querySelectorAll(".day-preview").forEach(node=>node.addEventListener("click",()=>{ if(dayData[node.dataset.day]) renderDay(node.dataset.day); }));
+}
+function renderFlights(){
+  if(!siteConfig.flights.length){document.getElementById("flights").innerHTML=`<article class="card">航班詳細資料待補；12/31 10:25 抵達關西機場。</article>`;return;}
+  document.getElementById("flights").innerHTML=siteConfig.flights.map(f=>`<article class="card flight"><div class="flight-head"><span>${f.header}</span><span>${f.date}</span></div><div class="flight-body"><div class="airports"><div><div class="code">${f.fromCode}</div><div class="clock">${f.fromTime}</div></div><div class="plane">✈</div><div><div class="code">${f.toCode}</div><div class="clock">${f.toTime}</div></div></div><div class="meta">${f.meta.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div></div></article>`).join("");
+}
+function renderRental(){
+  if(!document.getElementById("rental"))return;
+  if(!siteConfig.rental){document.getElementById("rental").innerHTML=`<article class="card">${siteConfig.rentalStatus || "租車資料未提供"}</article>`;return;}
+  const r=siteConfig.rental;
+  document.getElementById("rental").innerHTML=`<article class="card rental-card"><div class="rental-head"><span>${r.company}</span><span>${r.status}</span></div><div class="rental-body"><div class="rental-title">${r.storeName}</div><div class="sub">${r.reservationLabel}</div><div class="rental-links"><a href="${r.mapUrl}" target="_blank">${r.storeName} ↗</a><a href="${r.phoneUrl}">${r.phoneLabel}</a></div><div class="rental-grid">${r.boxes.map(b=>`<div class="rental-box"><span>${b.label}</span><b>${b.value||""}</b><span>${b.sub||""}</span></div>`).join("")}</div><div class="meta">${r.meta.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div><details class="rental-more"><summary>更多預約與費用資訊</summary><div class="meta">${r.more.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div></details></div></article>`;
+}
+function renderLodging(){
+  document.getElementById("lodging").innerHTML=`<article class="card"><h2 style="margin:0">住宿</h2>${siteConfig.lodging.map(h=>`<div class="hotel-row"><div class="hotel-top"><span class="hotel-date">${h.date}</span></div><div class="hotel-city"><a href="${h.mapUrl}" target="_blank" rel="noopener">${h.name} ↗</a><span class="hotel-platform">${h.platform}</span></div>${h.parking?`<div class="hotel-parking">🅿️ ${h.parking}</div>`:""}</div>`).join("")}</article>`;
+}
+
+function stopMarkup(stops){
+  return stops.map(s=>s.collapsible?`
+    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><details class="secondary-stop"><summary><span class="place-title">${s.name}</span></summary><div class="secondary-stop-body">${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${s.note}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></details></div></div>`:`
+    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><div class="place-title">${s.link?`<a href="${s.link}" target="_blank" rel="noopener">${s.name} ↗</a>`:s.name}${s.reservation?`<span class="reservation-note">${s.reservation}</span>`:""}</div>${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${shortText(s.note)}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></div>`).join("");
+}
+
+function areaMarkup(areas){
+  return areas.map(a=>{
+    const rawShops=a.shops||[];
+    const shopRows=rawShops.map(x=>x.row);
+    if(a.layout!=="route") a={...a,shops:shopRows};
+    if(a.layout==="compact-options") return `<section class="compact-options"><div class="compact-options-title">${a.title}</div>${a.groups.map(group=>`<div class="compact-option-row"><div class="compact-option-label">${group.label}</div><div class="compact-option-links">${group.places.map(place=>`<a href="${place[1]}" target="_blank" rel="noopener">${place[0]} ↗</a>`).join(`<span class="compact-option-separator">／</span>`)}</div></div>`).join("")}</section>`;
+    if(a.layout==="compact-place"){
+      const shop=a.shops[0]; return `<article class="compact-place-card"><div class="compact-place-head"><div><div class="compact-place-name">${shop[1]}</div><div class="compact-place-meta"><span>🕐 ${shop[2]}</span>${shop[5]?`<span class="compact-place-hours">${shop[5]}</span>`:""}</div></div><a class="place-guide-link" href="${shop[4]}" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟 ${shop[1]}" title="在 Google Maps 開啟">📍</a></div></article>`;
+    }
+    if(a.layout==="hierarchy") return `<details class="hierarchy-area"><summary>${a.title}</summary><div class="hierarchy-list">${a.shops.map(shop=>{ if(shop[0]==="__BURGER__") return `<section class="hierarchy-group"><div class="hierarchy-category">漢堡</div><div class="hierarchy-choice-title">${shop[1]}</div>${shop[2].map((option,index)=>`<article class="hierarchy-choice"><div class="hierarchy-badge">${index===0?"主選":"備選"}</div><div class="hierarchy-name-row"><a class="hierarchy-name" href="${option[3]}" target="_blank" rel="noopener">${option[0]} ↗</a></div><div class="hierarchy-summary">${option[1].replace(/^(主選|備選)：/,"")}</div><div class="hierarchy-hours">🕘 ${option[2]}</div></article>`).join("")}</section>`; return `<section class="hierarchy-group"><div class="hierarchy-category">${shop[0]}</div><article class="hierarchy-place"><div class="hierarchy-name-row"><a class="hierarchy-name" href="${shop[4]}" target="_blank" rel="noopener">${shop[1]} ↗</a></div>${shop[2]?`<div class="hierarchy-summary">${shortText(shop[2])}</div>`:""}${shop[3]?`<div class="hierarchy-hours">🕘 ${shop[3]}</div>`:""}</article></section>`; }).join("")}</div></details>`;
+    if(a.layout==="walking-guide") return `<details class="area-card walking-list"><summary>${a.title}</summary><section class="walk-guide">${a.note?`<div class="walk-guide-note">${a.note}</div>`:""}${a.shops.map(shop=>`<article class="walk-shop"><div class="walk-shop-name"><span class="walk-shop-marker">${shop[0]}</span><a class="walk-shop-title-link" href="${shop[4]}" target="_blank" rel="noopener">${shop[1]} ↗</a></div>${shop[5]?`<div class="walk-shop-tag">${shop[5]}</div>`:""}${shop[2]?`<div class="walk-shop-desc"><span class="walk-shop-desc-text">${shop[2]}</span></div>`:""}${(shop[3]||shop[6])?`<div class="walk-shop-meta">${shop[3]?`<span class="walk-shop-hours">🕘 ${shop[3]}</span>`:""}${shop[6]?`<a class="walk-shop-parking-text" href="${shop[6]}" target="_blank" rel="noopener">🅿️ 停車定位 ↗</a>`:""}</div>`:""}</article>`).join("")}</section></details>`;
+    if(a.layout==="route"){
+      const rd=a.routeDisplay; const outlet=a.shops.find(s=>s.placeId===rd.outletPlaceId)?.row; const map=a.shops.find(s=>s.refId===rd.mapReferenceId)?.row; const sports=a.shops.find(s=>s.placeId===rd.sportsPlaceId)?.row;
+      const guideMarkup=guide=>guide?`<details class="field-guide"><summary>${guide.title}</summary><div class="guide-body">${guide.note?`<p class="guide-note">${guide.note}</p>`:""}${guide.items?`<ul class="guide-list">${guide.items.map(item=>`<li>${item}</li>`).join("")}</ul>`:""}${guide.table?`<div style="overflow-x:auto"><table class="guide-table">${guide.table.map((row,i)=>`<tr>${row.map(cell=>i===0?`<th>${cell}</th>`:`<td>${cell}</td>`).join("")}</tr>`).join("")}</table></div>`:""}</div></details>`:"";
+      return `<section class="route-area"><div class="route-area-head">${a.title}</div><details class="route-stop-card primary"><summary class="route-stop-summary"><div class="route-stop-head"><span class="route-stop-number">1</span><div><div class="route-stop-title"><a href="${outlet[4]}" target="_blank" rel="noopener">${outlet[1]} <span aria-hidden="true">📍</span></a></div><div class="route-stop-time">🕐 ${rd.outletTime}</div></div></div></summary><div class="route-stop-body"><div class="route-quick-guide">${rd.quickGuide}</div><a class="route-map-link" href="${map[4]}" target="_blank" rel="noopener">${rd.mapLinkLabel}</a>${rd.purchaseTargets?.length?`<div class="inside-list"><div class="inside-title">👟 指定採買</div>${rd.purchaseTargets.map(x=>`<div class="inside-item">${x.brand}｜${x.productName}</div><div class="inside-item">${x.action}｜庫存：${x.inventoryStatus}</div>`).join("")}</div>`:""}<div class="inside-list"><div class="inside-title">${rd.iceTitle}</div>${rd.iceDisplay.map(x=>`<div class="inside-item">${x.text}</div>`).join("")}</div></div></details><div class="route-drive">${rd.driveText}</div><details class="route-stop-card shoes"><summary class="route-stop-summary"><div class="route-stop-head"><span class="route-stop-number">2</span><div><div class="route-stop-title"><a href="${sports[4]}" target="_blank" rel="noopener">${rd.sportsDisplayName} <span aria-hidden="true">📍</span></a></div><div class="route-stop-time">🕐 ${rd.sportsTime}</div></div></div></summary><div class="route-stop-body"><div class="route-stop-desc">${rd.sportsSummary}</div><div class="route-stop-meta">${rd.sportsMeta.map(x=>`<span>${x}</span>`).join("")}</div>${guideMarkup(sports[6])}</div></details></section>`;
+    }
+    const groupClass=/晚餐/.test(a.title)?"group-meal":/晚間採買/.test(a.title)?"group-essentials":/藥妝|藥局/.test(a.title)?"group-pharmacy":/便利商店/.test(a.title)?"group-convenience":/大型採買/.test(a.title)?"group-shopping":/冰品/.test(a.title)?"group-dessert":"";
+    const numberedClass=a.numbered?" numbered-area":"";
+    return `<details class="area-card ${groupClass}${numberedClass}"><summary>${a.title}</summary>${(()=>{let lastDistrict="";return a.shops.map(shop=>{if(shop[0]==="__SECTION__"){lastDistrict="";return `<div class="area-subhead">${shop[1]}</div>${shop[2]?`<div class="area-subnote">${shop[2]}</div>`:""}`;} if(shop[0]==="__BURGER__") return `<div class="shop"><div class="shop-type">漢堡</div><div class="shop-name-row"><strong style="font-size:17px">${shop[1]}</strong></div><div class="burger-options">${shop[2].map(option=>`<div class="burger-option"><a href="${option[3]}" target="_blank" rel="noopener">${option[0]} ↗</a><p>${option[1]}</p><div class="shop-hours">🕘 ${option[2]}</div></div>`).join("")}</div></div>`; const extended=shop.length>=6; const hours=extended?shop[3]:""; const link=extended?shop[4]:shop[3]; const district=extended?shop[5]:""; const location=extended?shop[7]:""; const header=district&&district!==lastDistrict?`<div class="district-label">${district}</div>`:""; if(district)lastDistrict=district; const ice=/冰品|霜淇淋|ソフト|Gelato|MIL PRESSO|Milk Kobo|LeTAO PLUS|札幌農学校|北一 Terrace|ポプラファーム|幸せの生ソフト/.test(shop.join(" ")); const name=(ice&&!shop[1].startsWith("🍦"))?`🍦 ${shop[1]}`:shop[1]; const description=shortText(shop[2]); const guide=extended?shop[6]:null; const guideMarkup=guide?`<details class="field-guide"><summary>${guide.title}</summary><div class="guide-body">${guide.note?`<p class="guide-note">${guide.note}</p>`:""}${guide.items?`<ul class="guide-list">${guide.items.map(item=>`<li>${item}</li>`).join("")}</ul>`:""}${guide.table?`<div style="overflow-x:auto"><table class="guide-table">${guide.table.map((row,i)=>`<tr>${row.map(cell=>i===0?`<th>${cell}</th>`:`<td>${cell}</td>`).join("")}</tr>`).join("")}</table></div>`:""}</div></details>`:""; return `${header}<div class="shop">${shop[0]?`<div class="shop-type">${shop[0]}</div>`:""}<div class="shop-name-row"><a href="${link}" target="_blank" rel="noopener">${name} ↗</a>${shop[8]?`<span class="reservation-note">${shop[8]}</span>`:""}${location?`<span class="shop-location">${location}</span>`:""}</div>${description?`<p>${description}</p>`:""}${hours?`<div class="shop-hours">🕘 ${hours}</div>`:""}${guideMarkup}</div>`;}).join("");})()}</details>`;
+  }).join("");
+}
+function dayBriefMarkup(d){
+  const date=Object.keys(mustDoByDate).find(x=>d.label.includes(x)); const items=mustDoByDate[date]||[]; const missions=items.map((x,i)=>`<label class="mission-item"><input type="checkbox" data-mission="${date}-${i}"><span>${x}</span></label>`).join(""); if(!missions)return ""; return `<div class="must-do"><div class="must-do-title">⭐ 今日必完成</div><div class="mission-list">${missions}</div></div>`;
+}
+function restoreMissions(root){ root.querySelectorAll("[data-mission]").forEach(box=>{const key="travelos-osaka-20261231-mission-"+box.dataset.mission;box.checked=safeStorage.get(key)==="1";box.addEventListener("change",()=>safeStorage.set(key,box.checked?"1":"0"));}); }
+function renderDay(dayKey){
+  const d=dayData[dayKey], detail=document.getElementById("dayDetail"); const orderedAreas=d.areaOrder?[...d.areas].sort((a,b)=>{const rank=title=>{const i=d.areaOrder.findIndex(key=>title.includes(key));return i<0?d.areaOrder.length:i;};return rank(a.title)-rank(b.title);}):d.areas;
+  detail.innerHTML=`<button class="back-btn" id="backHome">← 回每日總覽</button><article class="day-card"><div class="day-head"><div><div class="day-label">${d.label}</div><div class="route">${d.route}</div></div><div class="hotel-chip">${d.hotel}</div></div>${dayBriefMarkup(d)}${stopMarkup(d.stops)}${orderedAreas.length?`<div class="area-list"><h3 style="margin:14px 0 2px">今日會經過的區域</h3>${areaMarkup(orderedAreas)}</div>`:""}</article>`;
+  showPanel("dayDetail"); restoreMissions(detail); document.getElementById("backHome").addEventListener("click",()=>showPanel("home"));
+}
+const panels=document.querySelectorAll(".panel");
+function showPanel(id){panels.forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab,.footer button").forEach(b=>b.classList.toggle("active",b.dataset.target===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.target)));
+
+function updateCountdown(){const start=new Date(siteConfig.countdown.start),end=new Date(siteConfig.countdown.end),now=new Date(),box=document.getElementById("countdown"),strong=box.querySelector("strong"),label=box.querySelector("span");if(now<start){strong.textContent=Math.ceil((start-now)/86400000)+" 天";label.textContent="距離出發";}else if(now<=end){strong.textContent="旅行中";label.textContent="大阪旅程";}else{strong.textContent="已完成";label.textContent="大阪旅程";}}
+function weatherIcon(code){if(code===0)return"☀️";if([1,2].includes(code))return"🌤️";if(code===3)return"☁️";if([45,48].includes(code))return"🌫️";if([51,53,55,56,57].includes(code))return"🌦️";if([61,63,65,66,67,80,81,82].includes(code))return"🌧️";if([71,73,75,77,85,86].includes(code))return"🌨️";if([95,96,99].includes(code))return"⛈️";return"🌤️";}
+function weatherText(code){if(code===0)return"晴朗";if([1,2].includes(code))return"晴時多雲";if(code===3)return"多雲";if([45,48].includes(code))return"有霧";if([51,53,55,56,57].includes(code))return"毛毛雨";if([61,63,65,66,67,80,81,82].includes(code))return"有雨";if([71,73,75,77,85,86].includes(code))return"降雪";if([95,96,99].includes(code))return"雷雨";return"天氣";}
+async function loadWeather(){const temp=document.getElementById("weatherTemp"),text=document.getElementById("weatherText"),icon=document.getElementById("weatherIcon"),meta=document.getElementById("weatherMeta");try{const w=siteConfig.weather;const url=`https://api.open-meteo.com/v1/forecast?latitude=${w.latitude}&longitude=${w.longitude}&current=temperature_2m,apparent_temperature,weather_code,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(w.timezone)}&forecast_days=1`;const res=await fetch(url);if(!res.ok)throw new Error();const data=await res.json();temp.textContent=Math.round(data.current.temperature_2m)+"°";text.textContent=w.label+"今日・"+weatherText(data.current.weather_code);icon.textContent=weatherIcon(data.current.weather_code);meta.innerHTML=`體感 ${Math.round(data.current.apparent_temperature)}°<br>最高 ${Math.round(data.daily.temperature_2m_max[0])}°／最低 ${Math.round(data.daily.temperature_2m_min[0])}°<br>降雨機率 ${data.daily.precipitation_probability_max[0]??0}%`;}catch(e){temp.textContent="無法取得";text.textContent=(siteConfig.weather?.label||"")+"今日天氣";icon.textContent="☁️";meta.textContent="請確認網路連線";}}
+function initCurrencyTool(){const twd=document.getElementById("twdAmount"),jpy=document.getElementById("jpyAmount"),rate=document.getElementById("jpyRate"),refresh=document.getElementById("refreshRate"),status=document.getElementById("rateStatus");rate.value=Number(siteConfig.currency.defaultJpyToTwd).toFixed(4);const stored=Number(safeStorage.get("travelos-jpy-rate"));if(Number.isFinite(stored)&&stored>0)rate.value=stored.toFixed(4);const currentRate=()=>{const value=Number(rate.value);return Number.isFinite(value)&&value>0?value:Number(siteConfig.currency.defaultJpyToTwd)};const fromJpy=()=>{const value=Number(jpy.value);twd.value=Number.isFinite(value)&&jpy.value!==""?Math.round(value*currentRate()):"";};async function loadLiveRate(){status.textContent="";refresh.disabled=true;try{const res=await fetch(siteConfig.currency.liveRateUrl,{cache:"no-store"});if(!res.ok)throw new Error();const data=await res.json();const value=Number(data.rate);if(!Number.isFinite(value)||value<=0)throw new Error();rate.value=value.toFixed(4);safeStorage.set("travelos-jpy-rate",String(value));fromJpy();}catch(e){const cached=Number(safeStorage.get("travelos-jpy-rate"));if(Number.isFinite(cached)&&cached>0)rate.value=cached.toFixed(4);fromJpy();}finally{refresh.disabled=false;}}jpy.addEventListener("input",fromJpy);refresh.addEventListener("click",loadLiveRate);document.querySelectorAll("[data-jpy]").forEach(btn=>btn.addEventListener("click",()=>{jpy.value=btn.dataset.jpy;fromJpy();}));loadLiveRate();}
+
+async function boot(){
+  travelDB=JSON.parse(document.getElementById("travel-data").textContent); project=travelDB.projects["2026-osaka"]; places=project.places; siteConfig=project.siteConfig; mustDoByDate=siteConfig.mustDoByDate||{}; dayData=buildDayData();
+  document.title=`${siteConfig.heroTitle} Travel OS 3.12 Minimal`; document.querySelector(".eyebrow").textContent="TRAVEL OS 3.12・MINIMAL"; document.querySelector(".hero h1").textContent=siteConfig.heroTitle; document.querySelector(".hero .sub").textContent=siteConfig.heroSubtitle; document.querySelector(".version-meta").textContent=`版本 Database First v${travelDB.databaseVersion}｜網頁 3.12｜更新 ${travelDB.updatedAt.replace('T',' ').slice(0,16).replaceAll('-','/')}`;
+  renderHome(); renderFlights(); renderRental(); renderLodging(); updateCountdown(); loadWeather(); initCurrencyTool();
+}
+boot().catch(err=>{console.error(err);document.querySelector(".version-meta").textContent="Master Database 讀取失敗";});
+</script></body></html>
+<!-- Database First runtime | UI preserved | data: data/master-database.json -->

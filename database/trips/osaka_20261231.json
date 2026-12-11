@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "trip_id": "TRIP-20261231-OSAKA",
+  "title": "大阪跨年旅行",
+  "themes": [
+    "new_year",
+    "jazz",
+    "art",
+    "shopping"
+  ],
+  "days": [
+    {
+      "date": "2026-12-31",
+      "activities": [
+        {
+          "activity_id": "2026-12-31-A01",
+          "start": "10:25",
+          "end": null,
+          "title": "抵達關西機場",
+          "place_ids": [
+            "OSK-128"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A02",
+          "start": "11:30",
+          "end": "11:45",
+          "title": "搭計程車前往臨空城",
+          "place_ids": [
+            "OSK-078"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A03",
+          "start": "11:45",
+          "end": "15:45",
+          "title": "臨空城 Outlet 購物＋午餐",
+          "place_ids": [
+            "OSK-078"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A04",
+          "start": "15:45",
+          "end": "16:45",
+          "title": "搭計程車前往住宿",
+          "place_ids": [
+            "OSK-050"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A05",
+          "start": "16:45",
+          "end": "17:00",
+          "title": "Check-in",
+          "place_ids": [
+            "OSK-050"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A06",
+          "start": "17:00",
+          "end": "19:30",
+          "title": "lululemon 御堂筋旗艦店、美國村、心齋橋逛街",
+          "place_ids": [
+            "OSK-052",
+            "OSK-104"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A07",
+          "start": "19:30",
+          "end": "20:30",
+          "title": "晚餐",
+          "place_ids": []
+        },
+        {
+          "activity_id": "2026-12-31-A08",
+          "start": "20:30",
+          "end": "22:30",
+          "title": "返回住宿休息",
+          "place_ids": [
+            "OSK-050"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A09",
+          "start": "22:30",
+          "end": null,
+          "title": "出發前往爵士酒吧",
+          "place_ids": [
+            "OSK-012"
+          ]
+        },
+        {
+          "activity_id": "2026-12-31-A10",
+          "start": "23:00",
+          "end": null,
+          "title": "Jazz Live 爵士跨年 🎷(12/31唯一一場)",
+          "place_ids": [
+            "OSK-012"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "activities": [
+        {
+          "activity_id": "2027-01-01-A01",
+          "start": "09:30",
+          "end": "10:00",
+          "title": "住宿附近早餐",
+          "place_ids": [],
+          "candidate_place_ids": [
+            "OSK-033",
+            "OSK-036",
+            "OSK-034"
+          ],
+          "selection_mode": "choose_one",
+          "selected_place_id": null
+        },
+        {
+          "activity_id": "2027-01-01-A02",
+          "start": "10:00",
+          "end": "15:30",
+          "title": "勝尾寺新年初詣＋箕面瀑布（含午餐及交通）",
+          "place_ids": [
+            "OSK-003",
+            "OSK-146"
+          ]
+        },
+        {
+          "activity_id": "2027-01-01-A03",
+          "start": "15:30",
+          "end": "16:30",
+          "title": "搭計程車返回大阪市區",
+          "place_ids": [
+            "OSK-063"
+          ],
+          "trip_note": "建議下車點：唐吉訶德道頓堀店附近，實際下車點待確認"
+        },
+        {
+          "activity_id": "2027-01-01-A04",
+          "start": "16:30",
+          "end": "18:00",
+          "title": "唐吉訶德道頓堀店（有摩天輪）＋藥妝店購物",
+          "place_ids": [
+            "OSK-063"
+          ],
+          "candidate_place_ids": [
+            "OSK-071",
+            "OSK-072",
+            "OSK-070"
+          ],
+          "selection_mode": "choose_one",
+          "selected_place_id": null
+        },
+        {
+          "activity_id": "2027-01-01-A05",
+          "start": "18:00",
+          "end": "19:00",
+          "title": "晚餐",
+          "place_ids": []
+        },
+        {
+          "activity_id": "2027-01-01-A06",
+          "start": "19:00",
+          "end": "19:40",
+          "title": "前往長居植物園",
+          "place_ids": [
+            "OSK-077"
+          ]
+        },
+        {
+          "activity_id": "2027-01-01-A07",
+          "start": "19:40",
+          "end": "21:00",
+          "title": "teamLab Botanical Garden Osaka",
+          "place_ids": [
+            "OSK-077"
+          ]
+        },
+        {
+          "activity_id": "2027-01-01-A08",
+          "start": "21:00",
+          "end": "21:40",
+          "title": "返回住宿",
+          "place_ids": [
+            "OSK-050"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "activities": [
+        {
+          "activity_id": "2027-01-02-A01",
+          "start": "09:30",
+          "end": "10:00",
+          "title": "搭計程車前往美術館",
+          "place_ids": [
+            "OSK-106"
+          ]
+        },
+        {
+          "activity_id": "2027-01-02-A02",
+          "start": "10:00",
+          "end": "11:30",
+          "title": "大阪中之島美術館・大英博物館江戶繪畫展＋dot to dot today 藝術選物",
+          "place_ids": [
+            "OSK-106"
+          ],
+          "trip_note": "dot to dot today 位於美術館2樓；尚無獨立景點ID，官網 https://dottodot.today/；一般10:00–18:00，2027年1月2日待確認。"
+        },
+        {
+          "activity_id": "2027-01-02-A03",
+          "start": "11:30",
+          "end": "13:00",
+          "title": "中之島河岸散步＋北濱景觀咖啡、早午餐",
+          "place_ids": [
+            "OSK-056"
+          ],
+          "candidate_place_ids": [
+            "OSK-004",
+            "OSK-017",
+            "OSK-015",
+            "OSK-055"
+          ],
+          "selection_mode": "choose_one",
+          "selected_place_id": null
+        },
+        {
+          "activity_id": "2027-01-02-A04",
+          "start": "13:00",
+          "end": "13:30",
+          "title": "搭計程車前往中崎町",
+          "place_ids": [
+            "OSK-124"
+          ]
+        },
+        {
+          "activity_id": "2027-01-02-A05",
+          "start": "13:30",
+          "end": "17:00",
+          "title": "中崎町・昭和老屋、古物、藝術及設計選物",
+          "place_ids": [
+            "OSK-124"
+          ],
+          "candidate_place_ids": [
+            "OSK-114",
+            "OSK-117",
+            "OSK-101",
+            "OSK-110",
+            "OSK-002",
+            "OSK-109",
+            "OSK-116",
+            "OSK-111",
+            "OSK-112",
+            "OSK-113",
+            "OSK-121",
+            "OSK-123",
+            "OSK-107"
+          ],
+          "selection_mode": "choose_many",
+          "trip_note": "自由選訪，非全部必去；Cedarwood 定位待核；太陽之塔年末年始可能休息。"
+        },
+        {
+          "activity_id": "2027-01-02-A06",
+          "start": "17:00",
+          "end": "17:30",
+          "title": "搭計程車返回住宿",
+          "place_ids": [
+            "OSK-050"
+          ]
+        },
+        {
+          "activity_id": "2027-01-02-A07",
+          "start": "17:30",
+          "end": "18:00",
+          "title": "放置購物物品、休息",
+          "place_ids": [
+            "OSK-050"
+          ]
+        },
+        {
+          "activity_id": "2027-01-02-A08",
+          "start": "18:00",
+          "end": "19:00",
+          "title": "住宿附近晚餐",
+          "place_ids": []
+        },
+        {
+          "activity_id": "2027-01-02-A09",
+          "start": "19:00",
+          "end": "21:00",
+          "title": "美國村、心齋橋自由逛街",
+          "place_ids": [
+            "OSK-104"
+          ]
+        },
+        {
+          "activity_id": "2027-01-02-A10",
+          "start": "21:00",
+          "end": null,
+          "title": "返回住宿、整理行李",
+          "place_ids": [
+            "OSK-050"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "activities": [
+        {
+          "activity_id": "2027-01-03-A01",
+          "start": "07:45",
+          "end": null,
+          "title": "住宿集合｜KKday 預約專車前往關西機場 T1",
+          "place_ids": [
+            "OSK-050"
+          ],
+          "trip_note": "已預訂・1輛｜現場出示憑證｜株式会社大寅 +81 90-3979-5688",
+          "transport": {
+            "platform": "KKday",
+            "status": "booked",
+            "vehicle_count": 1,
+            "destination_place_id": "OSK-128",
+            "terminal": "T1",
+            "operator": "株式会社大寅",
+            "phone": "+81 90-3979-5688",
+            "redemption": "現場出示憑證"
+          }
+        },
+        {
+          "activity_id": "2027-01-03-A02",
+          "start": "09:00",
+          "end": null,
+          "title": "預計抵達關西機場 T1（時間暫估）",
+          "place_ids": [
+            "OSK-128"
+          ]
+        },
+        {
+          "activity_id": "2027-01-03-A03",
+          "start": "11:30",
+          "end": null,
+          "title": "台灣虎航 IT211 起飛",
+          "place_ids": [
+            "OSK-128"
+          ]
+        },
+        {
+          "activity_id": "2027-01-03-A04",
+          "start": "13:50",
+          "end": null,
+          "title": "抵達桃園國際機場（台灣時間）",
+          "place_ids": []
+        }
+      ]
+    }
+  ]
+}

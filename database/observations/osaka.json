@@ -1,0 +1,212 @@
+[
+  {
+    "place_id": "OSK-033",
+    "target_date": "2027-01-01",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得元旦公告",
+    "source_url": "https://tabelog.com/osaka/A2701/A270202/27029357/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-034",
+    "target_date": "2027-01-01",
+    "status": "likely_open",
+    "confirmed": false,
+    "reason": "一般10點開門；年末年始暫停優惠套餐",
+    "source_url": "https://www.junkissa-american.com/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-036",
+    "target_date": "2027-01-01",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "元旦為星期五；例行公休資訊待複核",
+    "source_url": "https://home.cafecabin.net/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-106",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方展期及休館表：1/2 10:00–17:00",
+    "source_url": "https://nakka-art.jp/exhibition-post/daiei-ten2026/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-114",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般週六12:00–19:00；正月待公告",
+    "source_url": "https://www.greenpepe3104.com/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-117",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般週六12:00–20:00；正月待公告",
+    "source_url": "https://www.yama-store.com/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-101",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般週六11:30–19:00；正月待公告",
+    "source_url": "https://www.navitime.co.jp/category/0404004001/27127029000/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-110",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般11:00–18:00，不定休；正月待公告",
+    "source_url": "https://odekake.hankyu.co.jp/spots/238",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-111",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般11:00–18:00，不定休；正月待公告",
+    "source_url": "https://yourmarks.co.jp/shop/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-112",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般11:00–17:00；正月待公告",
+    "source_url": "https://tabelog.com/osaka/A2701/A270101/27154002/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-113",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般週六09:30–23:00；正月待公告",
+    "source_url": "https://tabelog.com/osaka/A2701/A270101/27153442/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-121",
+    "target_date": "2027-01-02",
+    "status": "likely_open",
+    "confirmed": false,
+    "reason": "官網全年無休12:00–22:00；無當日專屬公告",
+    "source_url": "https://amanto.jp/groups/amanto/access/",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-004",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "官網有未標年份的1/2恢復營業公告，不能確認適用2027",
+    "source_url": "https://elmersgreen.com/pages/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E4%BA%88%E5%AE%9A",
+    "checked_at": "2026-12-11",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-055",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "先前查詢正月三天公休，本次未重新核實",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-123",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "先前查詢年末年始公休，本次未重新核實",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-002",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；營業待查",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-109",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；營業待查",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-116",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；地點待核",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-107",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；營業待查",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-017",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；營業待查",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-015",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "未取得當日營業公告；營業待查",
+    "source_url": null,
+    "checked_at": "2026-12-11",
+    "evidence_status": "pending"
+  }
+]

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f7fa8"><title>Travel OS</title><style>
+:root{
+  --bg:#f7f6f2;
+  --card:#ffffff;
+  --text:#243746;
+  --sub:#66717a;
+  --line:#e7e9e8;
+  --blue:#4f7fa8;
+  --blue-soft:#eaf2f8;
+  --green:#5b8b71;
+  --green-soft:#e9f2ec;
+  --amber:#a9783f;
+  --amber-soft:#f6eee2;
+  --gray-soft:#f1f3f5;
+  --shadow:0 10px 28px rgba(44,57,72,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+button,a{font:inherit}
+.app{max-width:820px;margin:0 auto;padding:16px 14px 118px}
+.hero{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--sub)}
+h1{margin:4px 0 4px;font-size:30px}
+.sub{font-size:15px;color:var(--sub)}
+.version-meta{margin-top:5px;font-size:12px;color:var(--sub)}
+.countdown{
+  min-width:106px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:16px;
+  padding:10px 13px;
+  text-align:right;
+}
+.countdown strong{display:block;font-size:24px}
+.countdown span{font-size:12px}
+.weather{
+  margin-top:14px;
+  border:1px solid var(--line);
+  background:#fafcff;
+  border-radius:16px;
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+}
+.weather-main{display:flex;align-items:center;gap:10px}
+.weather-icon{font-size:30px}
+.weather-temp{font-size:24px;font-weight:800}
+.weather-meta{text-align:right;font-size:13px;color:var(--sub)}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding:14px 0 8px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:linear-gradient(var(--bg) 78%,transparent);
+}
+.tab{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:999px;
+  padding:9px 14px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{display:none}
+.panel.active{display:block}
+.card,.day-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  margin:12px 0;
+  padding:17px;
+  box-shadow:var(--shadow);
+}
+.day-list{
+  display:grid;
+  gap:10px;
+}
+.day-preview{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:18px;
+  padding:15px;
+  cursor:pointer;
+}
+.day-preview:hover{border-color:#c8d7e4}
+.preview-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+}
+.preview-day{display:flex;align-items:baseline;gap:8px;line-height:1.2}
+.preview-day-label{font-size:14px;color:var(--blue);font-weight:800;letter-spacing:.02em}
+.preview-date{font-size:21px;color:var(--text);font-weight:900}
+.preview-route{font-size:21px;font-weight:850;margin-top:4px}
+.hotel-chip{
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.preview-points{
+  margin-top:10px;
+  color:#4f5760;
+  font-size:13px;
+}
+.day-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--line);
+}
+.day-label{font-size:12px;color:var(--sub)}
+.route{font-size:22px;font-weight:900;margin-top:2px}
+.stop{
+  display:grid;
+  grid-template-columns:108px minmax(0,1fr);
+  gap:16px;
+  padding:17px 0;
+  border-bottom:1px dashed var(--line);
+}
+.stop:last-child{border-bottom:none}
+.stop-top{
+  display:block;
+}
+.place-title{font-size:19px;font-weight:850}
+.place-title a{color:var(--text);text-decoration:none}
+.stop-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.stop-option{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:5px 8px;color:var(--text);background:var(--blue-soft);font-size:15px}
+.arrival{
+  grid-column:1;
+  grid-row:1;
+  font-size:15px;
+  color:#7c858f;
+  font-weight:750;
+  white-space:nowrap;
+  padding-top:1px;
+}
+.stop-content{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+}
+.secondary-stop{margin:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none}
+.secondary-stop::before{content:none}
+.secondary-stop summary{display:flex;align-items:center;gap:8px;min-height:24px;padding:0;cursor:pointer;list-style:none}
+.secondary-stop summary::-webkit-details-marker{display:none}
+.secondary-stop summary::after{content:"⌄";margin-left:auto;color:#8a949d;font-size:15px;font-weight:900}
+.secondary-stop[open] summary::after{content:"⌃"}
+.secondary-stop-label{display:inline-flex;flex:0 0 auto;padding:3px 7px;border-radius:999px;background:#e9eef2;color:#63737f;font-size:11px;font-weight:850}
+.secondary-stop .place-title{font-size:19px;color:var(--text)}
+.secondary-stop-body{margin-top:10px;padding:0;border-top:1px dashed var(--line)}
+.secondary-stop-body .place-note{margin-top:10px;line-height:1.65}
+.flow-list{display:grid;margin-top:10px;padding:2px 0}
+.flow-row{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:7px 0 7px 19px}
+.flow-row::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:#91a5b3;box-shadow:0 0 0 3px #f4f7f8}
+.flow-row::after{content:"";position:absolute;left:7px;top:24px;bottom:-7px;width:1px;background:#dce4e8}
+.flow-row:last-child::after{display:none}
+.flow-time{color:#788791;font-size:12px;font-weight:800;white-space:nowrap;text-align:left;line-height:1.65}
+.flow-text{color:#273640;font-size:16px;font-weight:750;line-height:1.5;min-width:0}
+.flow-number{display:inline-block;font-size:17px;font-weight:900;line-height:1;vertical-align:-.02em}
+.flow-text a{color:inherit;text-decoration:none}
+.flow-text a:hover{color:#1769aa}
+.flow-text a::after{content:" ↗";color:#8a9aa5;font-size:11px;font-weight:700}
+.flow-text a .external-arrow{display:none}
+.place-note{font-size:15px;color:var(--sub);margin-top:3px}
+.metrics{
+  display:flex;
+  gap:0;
+  flex-wrap:wrap;
+  margin-top:7px;
+  color:#8a929b;
+  font-size:12px;
+}
+.metric{
+  font-size:12px;
+  font-weight:500;
+  padding:0;
+  border-radius:0;
+  background:transparent!important;
+  color:#8a929b!important;
+}
+.metric + .metric::before{
+  content:"｜";
+  color:#c1c6cc;
+  margin:0 7px;
+}
+.area-list{margin-top:14px}
+.compact-options{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.compact-options-title{
+  margin-bottom:2px;
+  color:var(--text);
+  font-size:17px;
+  font-weight:850;
+}
+.compact-option-row{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:14px;
+  padding:11px 0;
+  border-bottom:1px dashed var(--line);
+}
+.compact-option-row:last-child{border-bottom:0}
+.compact-option-label{color:var(--sub);font-size:14px;font-weight:750}
+.compact-option-links{font-size:15px;line-height:1.65}
+.compact-option-links a{color:var(--text);font-weight:800;text-decoration:none}
+.compact-option-separator{margin:0 7px;color:#b0b6bb}
+.area-card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+  margin-top:9px;
+}
+.area-card.group-meal{border-left:5px solid #c78945;background:#fffaf3}
+.area-card.group-pharmacy{border-left:5px solid #5b82b2;background:#f7faff}
+.area-card.group-convenience{border-left:5px solid #5b8b71;background:#f7fbf8}
+.area-card.group-shopping{border-left:5px solid #8469aa;background:#faf8fd}
+.area-card.group-dessert{border-left:5px solid #c9798c;background:#fff8fa}
+.area-card.group-essentials{border-left:5px solid #567b9e;background:#f7fafc}
+.area-card.group-essentials .shop{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px;
+  margin-top:11px;
+}
+.shop-type{
+  display:inline-flex;
+  align-items:center;
+  color:#4f6273;
+  background:#edf2f6;
+  border-radius:999px;
+  padding:4px 9px;
+  margin-bottom:7px;
+  font-size:13px;
+  font-weight:850;
+}
+.area-card summary{
+  cursor:pointer;
+  font-weight:800;
+}
+.area-subhead{
+  margin:16px 0 3px;
+  padding-left:9px;
+  border-left:3px solid #7893a6;
+  color:#334b5d;
+  font-size:14px;
+  font-weight:900;
+}
+.area-subhead:first-child{margin-top:12px}
+.area-subnote{margin:0 0 6px 12px;color:var(--sub);font-size:12px}
+.area-note{font-size:12px;color:var(--sub);margin-top:3px}
+.place-guide{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.place-guide-title{margin-bottom:4px;color:#16232d;font-size:18px;font-weight:900}
+.place-guide-item{border:1px solid #dce4ea;border-left:5px solid #8469aa;border-radius:15px;background:#fff;overflow:hidden}
+.place-guide-item summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none}
+.place-guide-item summary::-webkit-details-marker{display:none}
+.place-guide-item summary::after{content:"⌄";color:#617b8d;font-size:15px;font-weight:900}
+.place-guide-item[open] summary::after{content:"⌃"}
+.place-guide-number{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#405f75;color:#fff;font-size:14px;font-weight:900}
+.place-guide-heading{min-width:0}
+.place-guide-name{display:block;color:#1769aa;font-size:17px;font-weight:900;line-height:1.35}
+.place-guide-name-row{display:flex;align-items:center;gap:7px;min-width:0}
+.place-guide-name-row .place-guide-name{min-width:0}
+.place-guide-direct{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:13px 14px}
+.place-guide-direct-note{margin-top:5px;color:#66717b;font-size:13px;font-weight:800}
+.place-guide-time{display:block;margin-top:3px;color:#4e5862;font-size:13px;font-weight:850;white-space:nowrap}
+.place-guide-body{padding:14px 14px 14px 18px;border-top:1px dashed #dce4ea;color:#596570;font-size:14px}
+.place-guide-info{padding:10px 12px;border-radius:12px;background:#f7fafc;color:#4f5963;line-height:1.65}
+.place-guide-info+.place-guide-info{margin-top:9px}
+.place-guide-map-row{display:flex;align-items:center;margin-top:9px}
+.place-guide-link{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #b9cad7;border-radius:10px;background:#f5f9fc;color:#1769aa;text-decoration:none;font-size:17px;line-height:1}
+.place-guide-link:hover{background:#eaf3f9;border-color:#8eafc5}
+.place-guide-drive{display:flex;align-items:center;justify-content:center;padding:9px;color:#75818b;font-size:14px;font-weight:850}
+.walk-guide{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.walk-guide-title{color:#16232d;font-size:18px;font-weight:900}
+.walk-guide-note{margin:4px 0 12px;color:var(--sub);font-size:13px}
+.walk-shop{margin-top:10px;padding:13px 14px;border:1px solid #dce4ea;border-radius:15px;background:#fff}
+.walk-shop:first-of-type{margin-top:0}
+.walk-shop-name{display:flex;align-items:center;gap:7px;color:#1769aa;font-size:17px;font-weight:900;line-height:1.4}
+.walk-shop-inline-link{color:#1769aa;text-decoration:none;font-size:17px;font-weight:900;line-height:1.4}
+.walk-shop-inline-link:hover{text-decoration:underline}
+.walk-shop-desc{display:flex;align-items:flex-start;gap:7px;margin-top:6px;color:#596570;font-size:14px;line-height:1.55}
+.walk-shop-desc-text{min-width:0}
+.walk-shop-meta{margin-top:7px}
+.walk-shop-tag{display:inline-flex;flex:0 0 auto;padding:2px 7px;border-radius:999px;background:#edf2f6;color:#5d6c78;font-size:11px;font-weight:850}
+.walk-shop-hours{color:#6d7780;font-size:13px;font-weight:700}
+.walk-shop-map{display:inline-grid;flex:0 0 auto;place-items:center;width:25px;height:25px;border:1px solid #b9cad7;border-radius:8px;background:#f5f9fc;text-decoration:none;font-size:14px;line-height:1}
+.walk-shop-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.walk-shop-parking{display:inline-grid;flex:0 0 auto;place-items:center;width:25px;height:25px;border:1px solid #c8b98c;border-radius:8px;background:#fffaf0;text-decoration:none;font-size:14px;line-height:1}
+.compact-place-card{margin-top:10px;padding:14px 15px;border:1px solid #dce4ea;border-left:4px solid #8469aa;border-radius:15px;background:#fff}
+.compact-place-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.compact-place-name{color:#1769aa;font-size:17px;font-weight:900;line-height:1.35}
+.compact-place-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;color:#5f6972;font-size:13px;font-weight:800}
+.compact-place-hours{color:#66717a;font-weight:700}
+.hierarchy-area{border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:9px}
+.hierarchy-area>summary{cursor:pointer;font-weight:800}
+.hierarchy-list{padding-top:6px}
+.hierarchy-group{padding:15px 0;border-bottom:1px solid #edf0f2}
+.hierarchy-group:last-child{border-bottom:0;padding-bottom:2px}
+.hierarchy-category{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#edf2f6;color:#677580;font-size:11px;font-weight:850}
+.hierarchy-place{margin-top:7px}
+.hierarchy-name-row{display:flex;align-items:center;gap:10px}
+.hierarchy-name{color:#1769aa;text-decoration:none;font-size:17px;font-weight:900;line-height:1.35}
+.hierarchy-map{display:inline-grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border:1px solid #b9cad7;border-radius:8px;background:#f5f9fc;text-decoration:none;font-size:14px}
+.hierarchy-summary{margin-top:4px;color:#68737d;font-size:14px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hierarchy-hours{margin-top:6px;color:#505a65;font-size:13px;font-weight:750}
+.hierarchy-choice-title{margin-top:7px;color:#334b5d;font-size:16px;font-weight:900}
+.hierarchy-choice{padding:11px 0;border-top:1px dashed #e1e5e8}
+.hierarchy-choice:first-of-type{border-top:0;padding-top:8px}
+.hierarchy-badge{display:inline-flex;padding:3px 8px;border-radius:999px;background:#f0edf7;color:#705791;font-size:11px;font-weight:850;margin-bottom:5px}
+.numbered-area{counter-reset:area-place}
+.numbered-area .shop{position:relative;padding-left:38px}
+.numbered-area .shop::before{counter-increment:area-place;content:counter(area-place);position:absolute;left:0;top:11px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900}
+.coffee-guide{margin-top:11px;padding:11px 12px;border-radius:12px;background:#fff8fa}
+.coffee-guide-title{color:#66737d;font-size:14px;font-weight:900}
+.coffee-list{padding-top:4px}
+.coffee-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #dfe5e9}
+.coffee-item:first-child{border-top:0}
+.coffee-item a{color:#1769aa;text-decoration:none;font-size:15px;font-weight:850}
+.coffee-hours{color:#7b858d;font-size:13px;text-align:right}
+.shop{
+  padding:11px 0;
+  border-bottom:1px dashed var(--line);
+}
+.shop:last-child{border-bottom:0}
+.shop a{color:#1769aa;text-decoration:none;font-weight:850;font-size:17px}
+.shop-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.shop-location{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#edf2f6;color:#5d6c78;font-size:12px;font-weight:850;line-height:1.35}
+.reservation-note{display:inline-flex;align-items:center;margin-left:7px;color:#8a929b;font-size:12px;font-weight:700;vertical-align:2px}
+.shop p{margin:4px 0;color:var(--sub);font-size:15px}
+.shop-hours{font-size:14px;color:#505a65;margin-top:4px;font-weight:700}
+.burger-options{display:grid;gap:9px;margin-top:7px}
+.burger-option{padding:9px 0;border-top:1px dashed var(--line)}
+.burger-option:first-child{border-top:0;padding-top:0}
+.burger-option a{display:inline-block}
+.burger-option p{margin:3px 0 0}
+.shop-alert{font-size:12px;color:#955f45;background:#f8eee9;border-radius:9px;padding:7px 9px;margin-top:7px}
+.field-guide{
+  margin-top:10px;
+  border:1px solid #dce6ee;
+  border-radius:12px;
+  background:#f7fafc;
+  overflow:hidden;
+}
+.field-guide summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  color:#46677f;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+  list-style:none;
+}
+.field-guide summary::-webkit-details-marker{display:none}
+.field-guide summary::after{content:"⌄";font-size:16px;transition:transform .2s ease}
+.field-guide[open] summary::after{transform:rotate(180deg)}
+.guide-body{padding:0 12px 11px;border-top:1px dashed #dce6ee}
+.guide-note{margin:9px 0 0;color:var(--sub);font-size:12px}
+.guide-list{margin:8px 0 0;padding-left:19px;color:#4f5963;font-size:13px}
+.guide-list li{margin:6px 0}
+.guide-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}
+.guide-table th,.guide-table td{padding:7px 5px;border-bottom:1px solid #e5ebf0;text-align:left;vertical-align:top}
+.guide-table th{color:#526574;background:#eef4f7}
+.route-area{margin-top:9px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcfd}
+.route-area-head{font-size:18px;font-weight:900}
+.route-area-note{font-size:12px;color:var(--sub);margin-top:3px}
+.route-strip{display:flex;align-items:center;gap:8px;margin:13px 0;padding:10px 12px;border-radius:12px;background:#edf4f8;color:#45677e;font-size:13px;font-weight:850}
+.route-strip .arrow{color:#8ca1b0}
+.route-stop-card{border:1px solid #dce4ea;border-radius:15px;background:#fff;overflow:hidden}
+.route-stop-card.primary{border-left:5px solid #8469aa}
+.route-stop-card.shoes{border-left:5px solid #567b9e}
+.route-stop-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;list-style:none}
+.route-stop-summary::-webkit-details-marker{display:none}
+.route-stop-summary::after{content:"⌄";flex:0 0 auto;color:#617b8d;font-size:15px;font-weight:900}
+.route-stop-card[open]>.route-stop-summary::after{content:"⌃"}
+.route-stop-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.route-stop-number{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:#405f75;color:#fff;font-weight:900}
+.route-stop-title{font-size:17px;font-weight:900;line-height:1.35}
+.route-stop-title a{color:#1769aa;text-decoration:none}
+.route-stop-badge{display:inline-block;margin-top:4px;padding:3px 7px;border-radius:999px;background:#f0edf7;color:#705791;font-size:11px;font-weight:850}
+.route-stop-time{margin-top:3px;font-size:13px;font-weight:850;color:#4e5862}
+.route-stop-body{padding:0 14px 14px;border-top:1px dashed #dce4ea}
+.route-stop-desc{margin-top:4px;color:var(--sub);font-size:15px}
+.route-stop-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;color:#66717b;font-size:13px}
+.route-quick-guide{margin-top:11px;padding:10px 11px;border-radius:12px;background:#f7fafc;color:#4f5963;font-size:15px}
+.route-map-link{display:block;margin-top:10px;padding:10px 11px;border:1px solid #dce6ee;border-radius:12px;background:#f7fafc;color:#46677f;text-decoration:none;font-size:15px;font-weight:900}
+.route-quick-guide b{display:block;color:#46677f;margin-bottom:5px}
+.route-quick-guide ul{margin:0;padding-left:19px}
+.route-quick-guide li{margin:5px 0}
+.inside-list{margin-top:11px;padding:10px 11px;border-radius:12px;background:#fff8fa}
+.inside-title{font-size:14px;font-weight:900;color:#9a6170;margin-bottom:7px}
+.inside-item{font-size:15px;color:#555f68;padding:4px 0}
+.route-drive{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;color:#75818b;font-size:14px;font-weight:800}
+.district-label{margin-top:12px;padding:6px 9px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900}
+.tag{
+  display:inline-block;
+  border-radius:999px;
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:800;
+  margin-right:6px;
+}
+.tag.must{background:var(--green-soft);color:var(--green)}
+.tag.rec{background:var(--amber-soft);color:var(--amber)}
+.tag.opt{background:var(--gray-soft);color:#69717a}
+.tag.time{background:#f5e5df;color:#9b654f}
+.back-btn{
+  border:0;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:800;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+.flight{
+  padding:0;
+  overflow:hidden;
+}
+.flight-head{
+  background:var(--blue);
+  color:#fff;
+  padding:11px 15px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+}
+.flight-body{padding:17px}
+.airports{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:center;
+}
+.code{font-size:38px;font-weight:900;line-height:1}
+.clock{font-size:20px;font-weight:800;margin-top:6px}
+.plane{color:var(--sub)}
+.meta{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+.meta div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}
+.meta span{color:var(--sub)}
+.hotel-row{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin-top:12px;
+  color:var(--text);
+  text-decoration:none;
+  background:#fff;
+}
+.hotel-row:active{background:#f8fbfd}
+.hotel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hotel-date{font-size:18px;color:var(--blue);font-weight:900}
+.hotel-map{font-size:14px;color:#1769aa;font-weight:800}
+.hotel-city{font-size:22px;font-weight:900;margin-top:8px}
+.hotel-city a{color:#1769aa;text-decoration:none;font-weight:900}
+.hotel-platform{
+  display:inline-block;
+  margin-left:9px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--gray-soft);
+  color:var(--sub);
+  font-size:12px;
+  font-weight:700;
+  vertical-align:3px;
+}
+.hotel-parking{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px;font-weight:750;color:#505862}
+.hotel-parking.pending{color:#9a6b3f}
+.note-row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.note-row:last-child{border-bottom:0}
+.note-row b{display:block}
+.note-row span{font-size:13px;color:var(--sub)}
+.footer{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:20;
+  width:min(780px,calc(100vw - 20px));
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(44,57,72,.15);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:3px;
+  padding:7px;
+  backdrop-filter:blur(12px);
+}
+.footer button{
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:var(--sub);
+  padding:7px 3px;
+  cursor:pointer;
+}
+.footer button.active{color:var(--blue);font-weight:900;background:var(--blue-soft)}
+.footer span{display:block;font-size:22px;line-height:1.1}
+.footer small{display:block;font-size:12px;margin-top:4px;white-space:nowrap}
+@media(max-width:560px){
+  .hero-top{align-items:flex-start}
+  .stop{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .arrival{font-size:14px}
+  .route-strip{align-items:flex-start;flex-wrap:wrap}
+  .route-strip .arrow{width:100%;padding-left:3px}
+  .route-stop-summary{align-items:flex-start}
+  .route-stop-summary::after{content:"⌄"}
+  .route-stop-card[open]>.route-stop-summary::after{content:"⌃"}
+  .place-guide-item summary{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .place-guide-time{font-size:12px}
+  .place-guide-item summary::after{grid-column:auto;grid-row:auto}
+  .place-guide-body{padding:12px}
+  .coffee-item{align-items:flex-start}
+  .flow-row{grid-template-columns:88px minmax(0,1fr);gap:9px}
+  .flow-time{font-size:12px}
+}
+
+.rental-card{padding:0;overflow:hidden}
+.rental-head{background:var(--blue);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px}
+.rental-body{padding:17px}
+.rental-title{font-size:21px;font-weight:900}
+.rental-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rental-links a{color:#1769aa;text-decoration:none;font-weight:800;background:var(--blue-soft);padding:7px 10px;border-radius:10px}
+.rental-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rental-box{border:1px solid var(--line);border-radius:14px;padding:12px}
+.rental-box span{display:block;color:var(--sub);font-size:12px}
+.rental-box b{display:block;font-size:16px;margin-top:2px}
+.rental-more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.rental-more summary{cursor:pointer;font-weight:800}
+@media(max-width:560px){.rental-grid{grid-template-columns:1fr}}
+
+
+.must-do{margin:14px 0 4px;padding:13px;border-radius:15px;background:var(--green-soft)}
+.must-do-title{font-size:15px;font-weight:900;color:var(--green);margin-bottom:8px}
+.must-do .mission-list{display:grid;gap:8px}
+.must-do .mission-item{font-size:15px;font-weight:750}
+.quick-rates{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick-rates button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;cursor:pointer}
+.plan-label{
+  display:inline-block;
+  margin:16px 0 0;
+  padding:5px 9px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-size:12px;
+  font-weight:900;
+}
+@media(max-width:560px){.plan-btn{padding:10px 6px;font-size:13px}}
+
+
+.audit-box{
+  margin:12px 0;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid #ead9bd;
+  background:#fff9ef;
+  color:#795b31;
+  font-size:13px;
+}
+.audit-status{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  vertical-align:2px;
+}
+.audit-status.confirmed{background:#e9f2ec;color:#4e7e64}
+.audit-status.estimate{background:#f6eee2;color:#96703c}
+.audit-status.pending{background:#f1f3f5;color:#6f7782}
+.fixed-event{
+  border-left:4px solid var(--blue);
+  padding-left:12px;
+}
+
+
+.day-brief{
+  margin:14px 0 2px;
+  display:grid;
+  gap:9px;
+}
+.brief-block{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px 13px;
+  background:#fbfcfd;
+}
+.brief-title{
+  font-size:12px;
+  color:var(--sub);
+  font-weight:900;
+  margin-bottom:7px;
+}
+.brief-tags{display:flex;gap:6px;flex-wrap:wrap}
+.brief-tag{
+  display:inline-block;
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:11px;
+  background:var(--gray-soft);
+  color:#59616a;
+}
+.mission-list{display:grid;gap:5px}
+.mission-item{display:flex;gap:8px;align-items:center;font-size:13px}
+.mission-item input{width:17px;height:17px;accent-color:var(--green)}
+.mission-item input:checked + span{text-decoration:line-through;color:#9ca3aa}
+.area-guide-link{
+  display:inline-block;
+  margin-top:8px;
+  padding:8px 11px;
+  border-radius:10px;
+  background:var(--blue);
+  color:#fff!important;
+  font-size:12px;
+  font-weight:900;
+}
+.plan-card-note{
+  margin:8px 0 0;
+  padding:8px 10px;
+  border-radius:10px;
+  background:var(--amber-soft);
+  color:#805a31;
+  font-size:12px;
+}
+
+
+.currency-grid{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:12px;
+  align-items:end;
+  margin-top:14px;
+}
+.currency-field label{display:block;font-size:12px;color:var(--sub);font-weight:800;margin-bottom:6px}
+.currency-field input{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 13px;
+  background:#fff;
+  color:var(--text);
+  font-size:18px;
+  font-weight:800;
+}
+.currency-swap{
+  border:0;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:999px;
+  width:42px;
+  height:42px;
+  cursor:pointer;
+  font-weight:900;
+}
+.rate-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.rate-row input{
+  width:120px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  font-weight:800;
+}
+.rate-btn{
+  border:0;
+  background:var(--blue);
+  color:#fff;
+  border-radius:10px;
+  padding:9px 12px;
+  cursor:pointer;
+  font-weight:800;
+}
+.rate-status{font-size:12px;color:var(--sub);margin-top:8px}
+@media(max-width:560px){
+  .currency-grid{grid-template-columns:1fr}
+  .currency-swap{transform:rotate(90deg);justify-self:center}
+  .compact-option-row{grid-template-columns:1fr;gap:4px}
+  .compact-option-links{display:flex;flex-direction:column;gap:4px}
+  .compact-option-separator{display:none}
+}
+
+
+/* ===== Travel OS 3.2 presentation-only overrides =====
+   店家保留明確區隔，但避免回到多層厚重框線。 */
+.area-card{
+  padding:12px 13px;
+  background:#fff;
+}
+.area-card>summary{
+  padding:2px 1px 7px;
+}
+.district-label{
+  margin:15px 0 7px;
+  padding:4px 0;
+  border-radius:0;
+  background:transparent;
+  color:#56758d;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+
+/* 一般店家：每店一個輕量區塊 */
+.shop{
+  margin:8px 0;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.shop:last-child{border-bottom:1px solid #e8edf0}
+.shop-type{
+  margin-bottom:6px;
+  padding:2px 7px;
+  font-size:11px;
+  background:#eef3f6;
+}
+.shop-name-row{gap:6px}
+.shop p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.shop-hours{margin-top:6px;font-size:13px}
+.shop-location{padding:2px 7px;font-size:11px}
+
+/* Walking guide：保留外層，店家各自獨立 */
+.walk-guide{
+  margin-top:7px;
+  padding:8px 0 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.walk-guide-note{margin:0 0 8px}
+.walk-shop{
+  margin:8px 0 0;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.walk-shop:first-of-type{margin-top:0}
+.walk-shop-desc{margin-top:4px}
+.walk-shop-meta{margin-top:6px}
+
+/* 小樽 hierarchy：分類做標題，店家仍各自成塊 */
+.hierarchy-area{
+  padding:12px 13px;
+  background:#fff;
+}
+.hierarchy-area>summary{padding:2px 1px 7px}
+.hierarchy-list{padding-top:0}
+.hierarchy-group{
+  padding:13px 0 4px;
+  border-bottom:0;
+}
+.hierarchy-group + .hierarchy-group{
+  margin-top:7px;
+  padding-top:15px;
+  border-top:1px solid #eef1f3;
+}
+.hierarchy-category{
+  padding:2px 0;
+  border-radius:0;
+  background:transparent;
+  color:#637886;
+  font-size:12px;
+  letter-spacing:.02em;
+}
+.hierarchy-place{
+  margin-top:7px;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.hierarchy-choice-title{margin-top:4px;font-size:16px}
+.hierarchy-choice{
+  margin-top:8px;
+  padding:12px 13px;
+  border:1px solid #e8edf0;
+  border-radius:13px;
+  background:#fbfcfd;
+}
+.hierarchy-choice:first-of-type{
+  margin-top:8px;
+  padding-top:12px;
+  border-top:1px solid #e8edf0;
+}
+.hierarchy-badge{
+  margin-bottom:5px;
+  padding:2px 7px;
+  font-size:11px;
+}
+
+/* 洞爺湖編號維持，但編號與店家卡片綁在一起 */
+.numbered-area .shop{padding-left:45px}
+.numbered-area .shop::before{left:12px;top:12px}
+
+/* 單點卡片也改為同一種輕量視覺 */
+.compact-place-card{
+  border:1px solid #e8edf0;
+  border-left:3px solid #8469aa;
+  background:#fbfcfd;
+  box-shadow:none;
+}
+
+@media(max-width:560px){
+  .area-card,.hierarchy-area{padding:11px}
+  .shop,.walk-shop,.hierarchy-place,.hierarchy-choice{padding:11px 12px}
+  .numbered-area .shop{padding-left:43px}
+  .numbered-area .shop::before{left:11px;top:11px}
+}
+
+
+/* ===== Travel OS 3.3 walking-list refinement =====
+   每家店有清楚區隔，但不回到一店一大卡片。 */
+.walking-list .walk-guide{
+  margin-top:6px;
+  padding:4px 2px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.walking-list .walk-guide-note{
+  margin:0 0 7px;
+  padding:0 2px 7px;
+  color:#7b858d;
+  font-size:12px;
+}
+.walking-list .walk-shop{
+  margin:0;
+  padding:13px 2px 12px;
+  border:0;
+  border-bottom:1px solid #e8edf0;
+  border-radius:0;
+  background:transparent;
+}
+.walking-list .walk-shop:last-child{
+  border-bottom:0;
+  padding-bottom:5px;
+}
+.walking-list .walk-shop-name{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  line-height:1.45;
+}
+.walking-list .walk-shop-marker{
+  flex:0 0 auto;
+  min-width:15px;
+  color:#1769aa;
+  font-size:15px;
+  font-weight:900;
+  padding-top:2px;
+}
+.walking-list .walk-shop-title-link{
+  color:#1769aa;
+  text-decoration:none;
+  font-size:17px;
+  font-weight:900;
+}
+.walking-list .walk-shop-tag{
+  display:inline-block;
+  margin:5px 0 0 23px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#7b858d;
+  font-size:11px;
+  font-weight:800;
+}
+.walking-list .walk-shop-desc{
+  margin:4px 0 0 23px;
+  color:#66717a;
+  font-size:14px;
+  line-height:1.5;
+}
+.walking-list .walk-shop-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:6px 0 0 23px;
+}
+.walking-list .walk-shop-hours{
+  color:#68727b;
+  font-size:13px;
+  font-weight:750;
+}
+.walking-list .walk-shop-parking-text{
+  color:#8a6b2f;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:850;
+}
+
+</style><script type="application/json" id="travel-data">__TRAVEL_DATA__</script></head><body><main class="app">
+  <section class="hero"><div class="hero-top"><div><div class="eyebrow">TRAVEL OS</div><h1></h1><div class="sub"></div><div class="version-meta">讀取 Master Database…</div></div><div class="countdown" id="countdown"><strong>計算中</strong><span>距離出發</span></div></div><div class="weather" id="weather"><div class="weather-main"><div class="weather-icon" id="weatherIcon">⌛</div><div><div class="weather-temp" id="weatherTemp">讀取中</div><div class="sub" id="weatherText">今日天氣</div></div></div><div class="weather-meta" id="weatherMeta"></div></div></section>
+  <nav class="tabs"><button class="tab active" data-target="home">首頁</button><button class="tab" data-target="flights">航班</button><button class="tab" data-target="lodging">住宿</button><button class="tab" data-target="currency">匯率</button></nav>
+  <section id="home" class="panel active"></section><section id="dayDetail" class="panel"></section><section id="flights" class="panel"></section><section id="lodging" class="panel"></section>
+  <section id="currency" class="panel"><article class="card"><h2 style="margin:0">💴 日圓匯率工具</h2><div class="currency-grid"><div class="currency-field"><label for="jpyAmount">日圓 JPY</label><input id="jpyAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="例如 5000"></div><div class="currency-field"><label for="twdAmount">結果 TWD</label><input id="twdAmount" type="number" inputmode="decimal" readonly></div></div><div class="rate-row"><span>1 JPY =</span><input id="jpyRate" type="number" inputmode="decimal" min="0.001" step="0.0001" readonly><span>TWD</span><button class="rate-btn" id="refreshRate" type="button">更新</button></div><div class="quick-rates"><button type="button" data-jpy="1000">¥1,000</button><button type="button" data-jpy="3000">¥3,000</button><button type="button" data-jpy="5000">¥5,000</button><button type="button" data-jpy="10000">¥10,000</button></div><div class="rate-status" id="rateStatus" aria-live="polite"></div></article></section>
+</main>
+<nav class="footer" aria-label="主要導覽"><button class="active" data-target="home"><span>🗓️</span><small>行程總表</small></button><button data-target="flights"><span>✈️</span><small>航班</small></button><button data-target="lodging"><span>🏨</span><small>住宿</small></button><button data-target="currency"><span>¥</span><small>匯率</small></button></nav><script>
+let travelDB=null;
+let project=null;
+let places=null;
+let siteConfig=null;
+let dayData={};
+let mustDoByDate={};
+const safeStorage={
+  get(key){try{return localStorage.getItem(key)}catch(e){return null}},
+  set(key,value){try{localStorage.setItem(key,value)}catch(e){} }
+};
+
+const shortText=text=>(text||"").split(/[；。]/)[0].replace(/^(建議|主要|安排)/,"");
+function formatFlowText(text){ return String(text||"").replace(/^([①-⑳])/,`<span class="flow-number">$1</span>`); }
+function getPlace(id){ return places?.[id] || null; }
+function displayName(p){ return p?.displayName || p?.name || ""; }
+
+function itemToRow(item){
+  if(item.kind==="uiReference"){
+    const r=siteConfig.uiReferences?.[item.refId];
+    return {refId:item.refId,row:[r.label||"",r.name||"",r.description||"",r.usage||"",r.url||"",r.displayGroup||""]};
+  }
+  if(item.kind==="choiceGroup"){
+    const opts=item.choices.map(c=>{
+      const p=getPlace(c.placeId);
+      return [displayName(p),p?.description||"",p?.hours||"",p?.mapUrl||""];
+    });
+    return {row:["__BURGER__",item.title,opts]};
+  }
+  const p=getPlace(item.placeId);
+  const d=item.display||{};
+  const parking=p?.parkingId ? getPlace(p.parkingId) : null;
+  const label=d.label ?? (d.useRecommendation ? (p?.recommendation?.label||"") : "");
+  const description=d.description ?? (d.showShortFeature ? (p?.shortFeature||"") : (p?.description||""));
+  const guide=d.guide ?? (d.showParking ? (parking?.mapUrl||null) : null);
+  const name=d.nameOverride || displayName(p);
+  const row=[label,name,description,d.hoursOverride??p?.hours??"",p?.mapUrl||"",d.displayGroup||"",guide,d.locationLabel||""];
+  if(d.reservation) row.push(d.reservation);
+  return {placeId:item.placeId,row};
+}
+function placeDisplayName(place,item={}){
+  const style=item.display?.nameStyle;
+  if(style && place.displayNames?.[style]) return place.displayNames[style];
+  return place.displayName||place.name||place.id;
+}
+function roleLabel(item){
+  if(item.visitRole==="must") return "必去";
+  if(item.visitRole==="optional") return item.display?.optionalLabel||"可省略";
+  if(item.visitRole==="backup") return "備用";
+  return "";
+}
+function timelineItemText(item){
+  if(item.type==="action") return item.text||"";
+  if(item.type==="flight") return item.display?.text||"";
+  if(item.type==="lodging"){
+    const lodging=siteConfig.lodging.find(x=>x.date===item.lodgingDate);
+    const base=(lodging?.name||"住宿").replace(/^🏨\s*/,"");
+    return `${base}${item.display?.suffix||""}`;
+  }
+  if(item.type==="multiPlace"){
+    const names=(item.placeIds||[]).map(id=>placeDisplayName(places[id]||{id},{display:{}})).join("、");
+    return `${item.display?.prefix||""}${names}${item.display?.suffix||""}`;
+  }
+  if(item.type==="place"){
+    const p=places[item.placeId]||{id:item.placeId,name:item.placeId};
+    let text=`${item.display?.prefix||""}${placeDisplayName(p,item)}`;
+    if(item.display?.showHours && p.hours) text+=`｜${item.display?.hoursPrefix||""}${p.hours}`;
+    if(item.display?.showFeature && p.shortFeature) text+=`｜${p.shortFeature}`;
+    if(item.display?.suffix) text+=item.display.suffix;
+    const role=roleLabel(item);
+    if(role && item.display?.roleParenthetical) text+=`（${role}）`;
+    if(role && item.display?.roleSuffix) text+=`｜${role}`;
+    return text;
+  }
+  return "";
+}
+function timelineToStops(entries){
+  return (entries||[]).map(entry=>{
+    const stop={time:entry.time?.display||"",name:entry.type==="group"?(entry.title||""):timelineItemText(entry)};
+    if(entry.collapsible) stop.collapsible=true;
+    if(entry.note!==undefined) stop.note=entry.note;
+    if(entry.link) stop.link=entry.link;
+    if(entry.stay!==undefined) stop.stay=entry.stay;
+    if(entry.next!==undefined) stop.next=entry.next;
+    if(entry.reservation!==undefined) stop.reservation=entry.reservation;
+    if(entry.items) stop.steps=entry.items.map(item=>[item.time?.display||"",timelineItemText(item)]);
+    return stop;
+  });
+}
+function buildDayData(){
+  const result={};
+  Object.keys(project.itineraries).forEach(dayKey=>{
+    const meta=project.dayMeta?.[dayKey]||{};
+    const it=project.itineraries[dayKey];
+    const areas=(project.displayGroups?.[dayKey]||[]).map(a=>{
+      const out={...a}; delete out.items; delete out.id;
+      out.shops=(a.items||[]).map(itemToRow);
+      return out;
+    });
+    result[dayKey]={...meta,route:it.route||"",stops:timelineToStops(it.timeline||[]),areas};
+  });
+  return result;
+}
+
+function renderHome(){
+  const el=document.getElementById("home");
+  el.innerHTML=`<article class="card"><h2 style="margin:0 0 12px">大阪跨年旅行 ${siteConfig.homePreviews.length} 日</h2><div class="day-list">${siteConfig.homePreviews.map(x=>`<div class="day-preview" data-day="${x.dayKey}"><div class="preview-top"><div><div class="preview-day"><span class="preview-date">${x.date}</span><span class="preview-day-label">${x.dayLabel}</span></div><div class="preview-route">${x.route}</div></div></div></div>`).join("")}</div></article>`;
+  el.querySelectorAll(".day-preview").forEach(node=>node.addEventListener("click",()=>{ if(dayData[node.dataset.day]) renderDay(node.dataset.day); }));
+}
+function renderFlights(){
+  if(!siteConfig.flights.length){document.getElementById("flights").innerHTML=`<article class="card">航班詳細資料待補；12/31 10:25 抵達關西機場。</article>`;return;}
+  document.getElementById("flights").innerHTML=siteConfig.flights.map(f=>`<article class="card flight"><div class="flight-head"><span>${f.header}</span><span>${f.date}</span></div><div class="flight-body"><div class="airports"><div><div class="code">${f.fromCode}</div><div class="clock">${f.fromTime}</div></div><div class="plane">✈</div><div><div class="code">${f.toCode}</div><div class="clock">${f.toTime}</div></div></div><div class="meta">${f.meta.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div></div></article>`).join("");
+}
+function renderRental(){
+  if(!document.getElementById("rental"))return;
+  if(!siteConfig.rental){document.getElementById("rental").innerHTML=`<article class="card">${siteConfig.rentalStatus || "租車資料未提供"}</article>`;return;}
+  const r=siteConfig.rental;
+  document.getElementById("rental").innerHTML=`<article class="card rental-card"><div class="rental-head"><span>${r.company}</span><span>${r.status}</span></div><div class="rental-body"><div class="rental-title">${r.storeName}</div><div class="sub">${r.reservationLabel}</div><div class="rental-links"><a href="${r.mapUrl}" target="_blank">${r.storeName} ↗</a><a href="${r.phoneUrl}">${r.phoneLabel}</a></div><div class="rental-grid">${r.boxes.map(b=>`<div class="rental-box"><span>${b.label}</span><b>${b.value||""}</b><span>${b.sub||""}</span></div>`).join("")}</div><div class="meta">${r.meta.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div><details class="rental-more"><summary>更多預約與費用資訊</summary><div class="meta">${r.more.map(m=>`<div><span>${m.label}</span><b>${m.value||""}</b></div>`).join("")}</div></details></div></article>`;
+}
+function renderLodging(){
+  document.getElementById("lodging").innerHTML=`<article class="card"><h2 style="margin:0">住宿</h2>${siteConfig.lodging.map(h=>`<div class="hotel-row"><div class="hotel-top"><span class="hotel-date">${h.date}</span></div><div class="hotel-city"><a href="${h.mapUrl}" target="_blank" rel="noopener">${h.name} ↗</a><span class="hotel-platform">${h.platform}</span></div>${h.parking?`<div class="hotel-parking">🅿️ ${h.parking}</div>`:""}</div>`).join("")}</article>`;
+}
+
+function stopMarkup(stops){
+  return stops.map(s=>s.collapsible?`
+    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><details class="secondary-stop"><summary><span class="place-title">${s.name}</span></summary><div class="secondary-stop-body">${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${s.note}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></details></div></div>`:`
+    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><div class="place-title">${s.link?`<a href="${s.link}" target="_blank" rel="noopener">${s.name} ↗</a>`:s.name}${s.reservation?`<span class="reservation-note">${s.reservation}</span>`:""}</div>${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${shortText(s.note)}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></div>`).join("");
+}
+
+function areaMarkup(areas){
+  return areas.map(a=>{
+    const rawShops=a.shops||[];
+    const shopRows=rawShops.map(x=>x.row);
+    if(a.layout!=="route") a={...a,shops:shopRows};
+    if(a.layout==="compact-options") return `<section class="compact-options"><div class="compact-options-title">${a.title}</div>${a.groups.map(group=>`<div class="compact-option-row"><div class="compact-option-label">${group.label}</div><div class="compact-option-links">${group.places.map(place=>`<a href="${place[1]}" target="_blank" rel="noopener">${place[0]} ↗</a>`).join(`<span class="compact-option-separator">／</span>`)}</div></div>`).join("")}</section>`;
+    if(a.layout==="compact-place"){
+      const shop=a.shops[0]; return `<article class="compact-place-card"><div class="compact-place-head"><div><div class="compact-place-name">${shop[1]}</div><div class="compact-place-meta"><span>🕐 ${shop[2]}</span>${shop[5]?`<span class="compact-place-hours">${shop[5]}</span>`:""}</div></div><a class="place-guide-link" href="${shop[4]}" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟 ${shop[1]}" title="在 Google Maps 開啟">📍</a></div></article>`;
+    }
+    if(a.layout==="hierarchy") return `<details class="hierarchy-area"><summary>${a.title}</summary><div class="hierarchy-list">${a.shops.map(shop=>{ if(shop[0]==="__BURGER__") return `<section class="hierarchy-group"><div class="hierarchy-category">漢堡</div><div class="hierarchy-choice-title">${shop[1]}</div>${shop[2].map((option,index)=>`<article class="hierarchy-choice"><div class="hierarchy-badge">${index===0?"主選":"備選"}</div><div class="hierarchy-name-row"><a class="hierarchy-name" href="${option[3]}" target="_blank" rel="noopener">${option[0]} ↗</a></div><div class="hierarchy-summary">${option[1].replace(/^(主選|備選)：/,"")}</div><div class="hierarchy-hours">🕘 ${option[2]}</div></article>`).join("")}</section>`; return `<section class="hierarchy-group"><div class="hierarchy-category">${shop[0]}</div><article class="hierarchy-place"><div class="hierarchy-name-row"><a class="hierarchy-name" href="${shop[4]}" target="_blank" rel="noopener">${shop[1]} ↗</a></div>${shop[2]?`<div class="hierarchy-summary">${shortText(shop[2])}</div>`:""}${shop[3]?`<div class="hierarchy-hours">🕘 ${shop[3]}</div>`:""}</article></section>`; }).join("")}</div></details>`;
+    if(a.layout==="walking-guide") return `<details class="area-card walking-list"><summary>${a.title}</summary><section class="walk-guide">${a.note?`<div class="walk-guide-note">${a.note}</div>`:""}${a.shops.map(shop=>`<article class="walk-shop"><div class="walk-shop-name"><span class="walk-shop-marker">${shop[0]}</span><a class="walk-shop-title-link" href="${shop[4]}" target="_blank" rel="noopener">${shop[1]} ↗</a></div>${shop[5]?`<div class="walk-shop-tag">${shop[5]}</div>`:""}${shop[2]?`<div class="walk-shop-desc"><span class="walk-shop-desc-text">${shop[2]}</span></div>`:""}${(shop[3]||shop[6])?`<div class="walk-shop-meta">${shop[3]?`<span class="walk-shop-hours">🕘 ${shop[3]}</span>`:""}${shop[6]?`<a class="walk-shop-parking-text" href="${shop[6]}" target="_blank" rel="noopener">🅿️ 停車定位 ↗</a>`:""}</div>`:""}</article>`).join("")}</section></details>`;
+    if(a.layout==="route"){
+      const rd=a.routeDisplay; const outlet=a.shops.find(s=>s.placeId===rd.outletPlaceId)?.row; const map=a.shops.find(s=>s.refId===rd.mapReferenceId)?.row; const sports=a.shops.find(s=>s.placeId===rd.sportsPlaceId)?.row;
+      const guideMarkup=guide=>guide?`<details class="field-guide"><summary>${guide.title}</summary><div class="guide-body">${guide.note?`<p class="guide-note">${guide.note}</p>`:""}${guide.items?`<ul class="guide-list">${guide.items.map(item=>`<li>${item}</li>`).join("")}</ul>`:""}${guide.table?`<div style="overflow-x:auto"><table class="guide-table">${guide.table.map((row,i)=>`<tr>${row.map(cell=>i===0?`<th>${cell}</th>`:`<td>${cell}</td>`).join("")}</tr>`).join("")}</table></div>`:""}</div></details>`:"";
+      return `<section class="route-area"><div class="route-area-head">${a.title}</div><details class="route-stop-card primary"><summary class="route-stop-summary"><div class="route-stop-head"><span class="route-stop-number">1</span><div><div class="route-stop-title"><a href="${outlet[4]}" target="_blank" rel="noopener">${outlet[1]} <span aria-hidden="true">📍</span></a></div><div class="route-stop-time">🕐 ${rd.outletTime}</div></div></div></summary><div class="route-stop-body"><div class="route-quick-guide">${rd.quickGuide}</div><a class="route-map-link" href="${map[4]}" target="_blank" rel="noopener">${rd.mapLinkLabel}</a>${rd.purchaseTargets?.length?`<div class="inside-list"><div class="inside-title">👟 指定採買</div>${rd.purchaseTargets.map(x=>`<div class="inside-item">${x.brand}｜${x.productName}</div><div class="inside-item">${x.action}｜庫存：${x.inventoryStatus}</div>`).join("")}</div>`:""}<div class="inside-list"><div class="inside-title">${rd.iceTitle}</div>${rd.iceDisplay.map(x=>`<div class="inside-item">${x.text}</div>`).join("")}</div></div></details><div class="route-drive">${rd.driveText}</div><details class="route-stop-card shoes"><summary class="route-stop-summary"><div class="route-stop-head"><span class="route-stop-number">2</span><div><div class="route-stop-title"><a href="${sports[4]}" target="_blank" rel="noopener">${rd.sportsDisplayName} <span aria-hidden="true">📍</span></a></div><div class="route-stop-time">🕐 ${rd.sportsTime}</div></div></div></summary><div class="route-stop-body"><div class="route-stop-desc">${rd.sportsSummary}</div><div class="route-stop-meta">${rd.sportsMeta.map(x=>`<span>${x}</span>`).join("")}</div>${guideMarkup(sports[6])}</div></details></section>`;
+    }
+    const groupClass=/晚餐/.test(a.title)?"group-meal":/晚間採買/.test(a.title)?"group-essentials":/藥妝|藥局/.test(a.title)?"group-pharmacy":/便利商店/.test(a.title)?"group-convenience":/大型採買/.test(a.title)?"group-shopping":/冰品/.test(a.title)?"group-dessert":"";
+    const numberedClass=a.numbered?" numbered-area":"";
+    return `<details class="area-card ${groupClass}${numberedClass}"><summary>${a.title}</summary>${(()=>{let lastDistrict="";return a.shops.map(shop=>{if(shop[0]==="__SECTION__"){lastDistrict="";return `<div class="area-subhead">${shop[1]}</div>${shop[2]?`<div class="area-subnote">${shop[2]}</div>`:""}`;} if(shop[0]==="__BURGER__") return `<div class="shop"><div class="shop-type">漢堡</div><div class="shop-name-row"><strong style="font-size:17px">${shop[1]}</strong></div><div class="burger-options">${shop[2].map(option=>`<div class="burger-option"><a href="${option[3]}" target="_blank" rel="noopener">${option[0]} ↗</a><p>${option[1]}</p><div class="shop-hours">🕘 ${option[2]}</div></div>`).join("")}</div></div>`; const extended=shop.length>=6; const hours=extended?shop[3]:""; const link=extended?shop[4]:shop[3]; const district=extended?shop[5]:""; const location=extended?shop[7]:""; const header=district&&district!==lastDistrict?`<div class="district-label">${district}</div>`:""; if(district)lastDistrict=district; const ice=/冰品|霜淇淋|ソフト|Gelato|MIL PRESSO|Milk Kobo|LeTAO PLUS|札幌農学校|北一 Terrace|ポプラファーム|幸せの生ソフト/.test(shop.join(" ")); const name=(ice&&!shop[1].startsWith("🍦"))?`🍦 ${shop[1]}`:shop[1]; const description=shortText(shop[2]); const guide=extended?shop[6]:null; const guideMarkup=guide?`<details class="field-guide"><summary>${guide.title}</summary><div class="guide-body">${guide.note?`<p class="guide-note">${guide.note}</p>`:""}${guide.items?`<ul class="guide-list">${guide.items.map(item=>`<li>${item}</li>`).join("")}</ul>`:""}${guide.table?`<div style="overflow-x:auto"><table class="guide-table">${guide.table.map((row,i)=>`<tr>${row.map(cell=>i===0?`<th>${cell}</th>`:`<td>${cell}</td>`).join("")}</tr>`).join("")}</table></div>`:""}</div></details>`:""; return `${header}<div class="shop">${shop[0]?`<div class="shop-type">${shop[0]}</div>`:""}<div class="shop-name-row"><a href="${link}" target="_blank" rel="noopener">${name} ↗</a>${shop[8]?`<span class="reservation-note">${shop[8]}</span>`:""}${location?`<span class="shop-location">${location}</span>`:""}</div>${description?`<p>${description}</p>`:""}${hours?`<div class="shop-hours">🕘 ${hours}</div>`:""}${guideMarkup}</div>`;}).join("");})()}</details>`;
+  }).join("");
+}
+function dayBriefMarkup(d){
+  const date=Object.keys(mustDoByDate).find(x=>d.label.includes(x)); const items=mustDoByDate[date]||[]; const missions=items.map((x,i)=>`<label class="mission-item"><input type="checkbox" data-mission="${date}-${i}"><span>${x}</span></label>`).join(""); if(!missions)return ""; return `<div class="must-do"><div class="must-do-title">⭐ 今日必完成</div><div class="mission-list">${missions}</div></div>`;
+}
+function restoreMissions(root){ root.querySelectorAll("[data-mission]").forEach(box=>{const key="travelos-osaka-20261231-mission-"+box.dataset.mission;box.checked=safeStorage.get(key)==="1";box.addEventListener("change",()=>safeStorage.set(key,box.checked?"1":"0"));}); }
+function renderDay(dayKey){
+  const d=dayData[dayKey], detail=document.getElementById("dayDetail"); const orderedAreas=d.areaOrder?[...d.areas].sort((a,b)=>{const rank=title=>{const i=d.areaOrder.findIndex(key=>title.includes(key));return i<0?d.areaOrder.length:i;};return rank(a.title)-rank(b.title);}):d.areas;
+  detail.innerHTML=`<button class="back-btn" id="backHome">← 回每日總覽</button><article class="day-card"><div class="day-head"><div><div class="day-label">${d.label}</div><div class="route">${d.route}</div></div><div class="hotel-chip">${d.hotel}</div></div>${dayBriefMarkup(d)}${stopMarkup(d.stops)}${orderedAreas.length?`<div class="area-list"><h3 style="margin:14px 0 2px">今日會經過的區域</h3>${areaMarkup(orderedAreas)}</div>`:""}</article>`;
+  showPanel("dayDetail"); restoreMissions(detail); document.getElementById("backHome").addEventListener("click",()=>showPanel("home"));
+}
+const panels=document.querySelectorAll(".panel");
+function showPanel(id){panels.forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab,.footer button").forEach(b=>b.classList.toggle("active",b.dataset.target===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.target)));
+
+function updateCountdown(){const start=new Date(siteConfig.countdown.start),end=new Date(siteConfig.countdown.end),now=new Date(),box=document.getElementById("countdown"),strong=box.querySelector("strong"),label=box.querySelector("span");if(now<start){strong.textContent=Math.ceil((start-now)/86400000)+" 天";label.textContent="距離出發";}else if(now<=end){strong.textContent="旅行中";label.textContent="大阪旅程";}else{strong.textContent="已完成";label.textContent="大阪旅程";}}
+function weatherIcon(code){if(code===0)return"☀️";if([1,2].includes(code))return"🌤️";if(code===3)return"☁️";if([45,48].includes(code))return"🌫️";if([51,53,55,56,57].includes(code))return"🌦️";if([61,63,65,66,67,80,81,82].includes(code))return"🌧️";if([71,73,75,77,85,86].includes(code))return"🌨️";if([95,96,99].includes(code))return"⛈️";return"🌤️";}
+function weatherText(code){if(code===0)return"晴朗";if([1,2].includes(code))return"晴時多雲";if(code===3)return"多雲";if([45,48].includes(code))return"有霧";if([51,53,55,56,57].includes(code))return"毛毛雨";if([61,63,65,66,67,80,81,82].includes(code))return"有雨";if([71,73,75,77,85,86].includes(code))return"降雪";if([95,96,99].includes(code))return"雷雨";return"天氣";}
+async function loadWeather(){const temp=document.getElementById("weatherTemp"),text=document.getElementById("weatherText"),icon=document.getElementById("weatherIcon"),meta=document.getElementById("weatherMeta");try{const w=siteConfig.weather;const url=`https://api.open-meteo.com/v1/forecast?latitude=${w.latitude}&longitude=${w.longitude}&current=temperature_2m,apparent_temperature,weather_code,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(w.timezone)}&forecast_days=1`;const res=await fetch(url);if(!res.ok)throw new Error();const data=await res.json();temp.textContent=Math.round(data.current.temperature_2m)+"°";text.textContent=w.label+"今日・"+weatherText(data.current.weather_code);icon.textContent=weatherIcon(data.current.weather_code);meta.innerHTML=`體感 ${Math.round(data.current.apparent_temperature)}°<br>最高 ${Math.round(data.daily.temperature_2m_max[0])}°／最低 ${Math.round(data.daily.temperature_2m_min[0])}°<br>降雨機率 ${data.daily.precipitation_probability_max[0]??0}%`;}catch(e){temp.textContent="無法取得";text.textContent=(siteConfig.weather?.label||"")+"今日天氣";icon.textContent="☁️";meta.textContent="請確認網路連線";}}
+function initCurrencyTool(){const twd=document.getElementById("twdAmount"),jpy=document.getElementById("jpyAmount"),rate=document.getElementById("jpyRate"),refresh=document.getElementById("refreshRate"),status=document.getElementById("rateStatus");rate.value=Number(siteConfig.currency.defaultJpyToTwd).toFixed(4);const stored=Number(safeStorage.get("travelos-jpy-rate"));if(Number.isFinite(stored)&&stored>0)rate.value=stored.toFixed(4);const currentRate=()=>{const value=Number(rate.value);return Number.isFinite(value)&&value>0?value:Number(siteConfig.currency.defaultJpyToTwd)};const fromJpy=()=>{const value=Number(jpy.value);twd.value=Number.isFinite(value)&&jpy.value!==""?Math.round(value*currentRate()):"";};async function loadLiveRate(){status.textContent="";refresh.disabled=true;try{const res=await fetch(siteConfig.currency.liveRateUrl,{cache:"no-store"});if(!res.ok)throw new Error();const data=await res.json();const value=Number(data.rate);if(!Number.isFinite(value)||value<=0)throw new Error();rate.value=value.toFixed(4);safeStorage.set("travelos-jpy-rate",String(value));fromJpy();}catch(e){const cached=Number(safeStorage.get("travelos-jpy-rate"));if(Number.isFinite(cached)&&cached>0)rate.value=cached.toFixed(4);fromJpy();}finally{refresh.disabled=false;}}jpy.addEventListener("input",fromJpy);refresh.addEventListener("click",loadLiveRate);document.querySelectorAll("[data-jpy]").forEach(btn=>btn.addEventListener("click",()=>{jpy.value=btn.dataset.jpy;fromJpy();}));loadLiveRate();}
+
+async function boot(){
+  travelDB=JSON.parse(document.getElementById("travel-data").textContent); project=travelDB.projects["2026-osaka"]; places=project.places; siteConfig=project.siteConfig; mustDoByDate=siteConfig.mustDoByDate||{}; dayData=buildDayData();
+  document.title=`${siteConfig.heroTitle} Travel OS 3.12 Minimal`; document.querySelector(".eyebrow").textContent="TRAVEL OS 3.12・MINIMAL"; document.querySelector(".hero h1").textContent=siteConfig.heroTitle; document.querySelector(".hero .sub").textContent=siteConfig.heroSubtitle; document.querySelector(".version-meta").textContent=`版本 Database First v${travelDB.databaseVersion}｜網頁 3.12｜更新 ${travelDB.updatedAt.replace('T',' ').slice(0,16).replaceAll('-','/')}`;
+  renderHome(); renderFlights(); renderRental(); renderLodging(); updateCountdown(); loadWeather(); initCurrencyTool();
+}
+boot().catch(err=>{console.error(err);document.querySelector(".version-meta").textContent="Master Database 讀取失敗";});
+</script></body></html>
+<!-- Database First runtime | UI preserved | data: data/master-database.json -->
