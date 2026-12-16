@@ -19,69 +19,74 @@
           "title": "抵達關西機場",
           "place_ids": [
             "OSK-128"
-          ]
+          ],
+          "trip_note": "入境、領行李"
         },
         {
           "activity_id": "2026-12-31-A02",
           "start": "11:30",
-          "end": "11:45",
-          "title": "搭計程車前往臨空城",
-          "place_ids": [
-            "OSK-078"
-          ]
-        },
-        {
-          "activity_id": "2026-12-31-A03",
-          "start": "11:45",
-          "end": "15:45",
-          "title": "臨空城 Outlet 購物＋午餐",
-          "place_ids": [
-            "OSK-078"
-          ]
-        },
-        {
-          "activity_id": "2026-12-31-A04",
-          "start": "15:45",
-          "end": "16:45",
-          "title": "搭計程車前往住宿",
+          "end": "12:45",
+          "title": "搭乘南海電鐵前往住宿",
           "place_ids": [
             "OSK-050"
-          ]
+          ],
+          "trip_note": "寄放行李"
         },
         {
-          "activity_id": "2026-12-31-A05",
-          "start": "16:45",
-          "end": "17:00",
-          "title": "Check-in",
+          "activity_id": "2026-12-31-A12",
+          "start": "13:00",
+          "end": "13:40",
+          "title": "搭計程車前往難波八阪神社",
           "place_ids": [
-            "OSK-050"
-          ]
+            "OSK-152"
+          ],
+          "trip_note": "參拜、獅子殿拍照"
         },
         {
           "activity_id": "2026-12-31-A06",
-          "start": "17:00",
-          "end": "19:30",
-          "title": "lululemon 御堂筋旗艦店、美國村、心齋橋逛街",
+          "start": "13:40",
+          "end": "18:00",
+          "title": "逛昭和老街及採買",
           "place_ids": [
-            "OSK-052",
-            "OSK-104"
-          ]
+            "OSK-153",
+            "OSK-005",
+            "OSK-154",
+            "OSK-155",
+            "OSK-156",
+            "OSK-157",
+            "OSK-158",
+            "OSK-159",
+            "OSK-160"
+          ],
+          "trip_note": "TULLY'S COFFEE（咖啡、輕食） → ASICS WALKING（試穿鞋款） → 法善寺橫丁（老大阪巷弄） → 浮世小路（昭和風情） → 極樂小路（巷弄探索） → 一蘭道頓堀店別館（先確認店家位置，非正式用餐） → 道頓堀、心齋橋筋商店街（沿途逛街） → HOKA 心齋橋旗艦店（試穿、購物）"
         },
         {
           "activity_id": "2026-12-31-A07",
-          "start": "19:30",
-          "end": "20:30",
+          "start": "18:00",
+          "end": "19:00",
           "title": "晚餐",
-          "place_ids": []
+          "place_ids": [],
+          "trip_note": "提早用餐，餐廳待定"
+        },
+        {
+          "activity_id": "2026-12-31-A11",
+          "start": "19:00",
+          "end": "19:40",
+          "title": "松本清西心齋橋店",
+          "place_ids": [
+            "OSK-161"
+          ],
+          "trip_note": "藥妝採買"
         },
         {
           "activity_id": "2026-12-31-A08",
-          "start": "20:30",
+          "start": "19:45",
           "end": "22:30",
-          "title": "返回住宿休息",
+          "title": "返回住宿",
           "place_ids": [
             "OSK-050"
-          ]
+          ],
+          "trip_note": "休息、洗澡、換衣服"
         },
         {
           "activity_id": "2026-12-31-A09",
@@ -95,7 +100,7 @@
         {
           "activity_id": "2026-12-31-A10",
           "start": "23:00",
-          "end": null,
+          "end": "00:30",
           "title": "Jazz Live 爵士跨年 🎷(12/31唯一一場)",
           "place_ids": [
             "OSK-012"

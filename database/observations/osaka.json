@@ -208,5 +208,65 @@
     "source_url": null,
     "checked_at": "2026-12-11",
     "evidence_status": "pending"
+  },
+  {
+    "place_id": "OSK-152",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：通常至17:00；12/31 特別營業時間待確認",
+    "source_url": "https://osaka-info.jp/experience/ja/osaka/spot/246",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-153",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：10:00–22:00；12/31 特別營業時間待確認",
+    "source_url": "https://shop.tullys.co.jp/detail/1003277",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-005",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：10:00–21:00；12/31 特別營業時間待確認",
+    "source_url": "https://walking.asics.com/stores/60031",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-157",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：吧台24小時／桌席08:00–23:00；12/31 特別營業時間待確認",
+    "source_url": "https://ichiran.com/shop/kinki/dotonbori-south/",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-160",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：11:00–20:00（非官方資訊）；12/31 特別營業時間待確認",
+    "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-161",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般營業資訊：10:00–23:00；12/31 特別營業時間待確認",
+    "source_url": "https://www.matsukiyococokara-online.com/map?kid=10001779",
+    "checked_at": "2026-12-16",
+    "evidence_status": "prior_conversation_not_rechecked"
   }
 ]
