@@ -10,6 +10,8 @@ for i,d in enumerate(trip['days']):
   ids=a.get('place_ids',[]); candidates=a.get('candidate_place_ids',[]); allids=list(dict.fromkeys(ids+candidates)); time=a['start']+('–'+a['end'] if a.get('end') else ''); entry=dict(type='action',text=esc(a['title']),time={'display':time});
   if len(ids)==1 and not candidates:entry['link']=esc(lookup[ids[0]]['map_url'])
   if a.get('trip_note'):entry['note']=esc(a['trip_note'])
+  if a.get('collapsible'):entry['collapsible']=True
+  if a.get('steps'):entry['items']=[dict(type='action',text=esc(step)) for step in a['steps']]
   timeline.append(entry); items=[]
   for pid in allids:
    p=lookup[pid]; places[pid]=dict(id=pid,name=esc(p['name']),mapUrl=esc(p['map_url']),description=esc(p.get('note')),hours=esc(p.get('regular_hours') if isinstance(p.get('regular_hours'),str) else ''),address=esc(p.get('address')))

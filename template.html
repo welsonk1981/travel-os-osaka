@@ -188,6 +188,8 @@ h1{margin:4px 0 4px;font-size:30px}
 .flow-row::after{content:"";position:absolute;left:7px;top:24px;bottom:-7px;width:1px;background:#dce4e8}
 .flow-row:last-child::after{display:none}
 .flow-time{color:#788791;font-size:12px;font-weight:800;white-space:nowrap;text-align:left;line-height:1.65}
+.secondary-stop .flow-row:has(.flow-time:empty){grid-template-columns:minmax(0,1fr)}
+.secondary-stop .flow-time:empty{display:none}
 .flow-text{color:#273640;font-size:16px;font-weight:750;line-height:1.5;min-width:0}
 .flow-number{display:inline-block;font-size:17px;font-weight:900;line-height:1;vertical-align:-.02em}
 .flow-text a{color:inherit;text-decoration:none}
