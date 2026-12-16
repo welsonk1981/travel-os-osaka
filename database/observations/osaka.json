@@ -268,5 +268,45 @@
     "source_url": "https://www.matsukiyococokara-online.com/map?kid=10001779",
     "checked_at": "2026-12-16",
     "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-163",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
+    "source_url": "https://walk.osaka-chikagai.jp/service",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-164",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
+    "source_url": "https://walk.osaka-chikagai.jp/service",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-165",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
+    "source_url": "https://walk.osaka-chikagai.jp/service",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-166",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
+    "source_url": "https://walk.osaka-chikagai.jp/service",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
   }
 ]

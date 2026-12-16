@@ -7,16 +7,18 @@ places={}; itineraries={}; meta={}; groups={}; previews=[]
 for i,d in enumerate(trip['days']):
  key=f'day{i+1}'; date=datetime.date.fromisoformat(d['date']); label=f'{date.month}/{date.day}（{"一二三四五六日"[date.weekday()]}）'; route=cfg['routes'][i]; previews.append(dict(dayKey=key,date=label,dayLabel=f'Day {i+1}',route=route)); meta[key]=dict(label=f'Day {i+1}｜{label}',hotel='大阪住宿' if i<3 else '返程'); timeline=[]; areas=[]
  for a in d['activities']:
-  ids=a.get('place_ids',[]); candidates=a.get('candidate_place_ids',[]); allids=list(dict.fromkeys(ids+candidates)); time=a['start']+('–'+a['end'] if a.get('end') else ''); entry=dict(type='action',text=esc(a['title']),time={'display':time});
-  if len(ids)==1 and not candidates:entry['link']=esc(lookup[ids[0]]['map_url'])
+  ids=a.get('place_ids',[]); candidates=a.get('candidate_place_ids',[]); area_groups=a.get('place_groups',[a]); time=a['start']+('–'+a['end'] if a.get('end') else ''); entry=dict(type='action',text=esc(a['title']),time={'display':time});
+  if 'place_groups' not in a and len(ids)==1 and not candidates:entry['link']=esc(lookup[ids[0]]['map_url'])
   if a.get('trip_note'):entry['note']=esc(a['trip_note'])
   if a.get('collapsible'):entry['collapsible']=True
   if a.get('steps'):entry['items']=[dict(type='action',text=esc(step)) for step in a['steps']]
-  timeline.append(entry); items=[]
-  for pid in allids:
-   p=lookup[pid]; places[pid]=dict(id=pid,name=esc(p['name']),mapUrl=esc(p['map_url']),description=esc(p.get('note')),hours=esc(p.get('regular_hours') if isinstance(p.get('regular_hours'),str) else ''),address=esc(p.get('address')))
-   o=next((o for o in obs if o['place_id']==pid and o['target_date']==d['date']),None); desc='｜'.join(filter(None,[p.get('address'),p.get('note'),o.get('reason') if o else None])); items.append(dict(kind='place',placeId=pid,display=dict(label='候選' if pid in candidates else '',description=esc(desc))))
-  if items:areas.append(dict(title=esc(a['title'])+('｜擇一' if a.get('selection_mode')=='choose_one' else '｜自由選訪' if a.get('selection_mode')=='choose_many' else ''),items=items))
+  timeline.append(entry)
+  for g in area_groups:
+   candidates=g.get('candidate_place_ids',[]); allids=list(dict.fromkeys(g.get('place_ids',[])+candidates)); items=[]
+   for pid in allids:
+    p=lookup[pid]; places[pid]=dict(id=pid,name=esc(p['name']),mapUrl=esc(p['map_url']),description=esc(p.get('note')),hours=esc(p.get('regular_hours') if isinstance(p.get('regular_hours'),str) else ''),address=esc(p.get('address')))
+    o=next((o for o in obs if o['place_id']==pid and o['target_date']==d['date']),None); desc='｜'.join(filter(None,[p.get('address'),p.get('note'),o.get('reason') if o else None])); items.append(dict(kind='place',placeId=pid,display=dict(label=esc(g.get('candidate_label','候選')) if pid in candidates else '',description=esc(desc))))
+   if items:areas.append(dict(title=esc(g['title'])+('｜擇一' if g.get('selection_mode')=='choose_one' else '｜自由選訪' if g.get('selection_mode')=='choose_many' else ''),items=items))
  if not timeline:timeline=[dict(type='action',text='行程待補',time={'display':''})]
  itineraries[key]=dict(route=route,timeline=timeline);groups[key]=areas
 p=lookup['OSK-050']; cfg.update(homePreviews=previews,flights=cfg.get("flights",[]),rental=None,lodging=[dict(date='12/31–1/3',name='大阪住宿｜'+esc(p['address'] or p['name']),mapUrl=esc(p['map_url']),platform='',parking='')],mustDoByDate={}); db=dict(databaseVersion='2.0',updatedAt='2026-12-11T15:00:00+08:00',projects={'2026-osaka':dict(places=places,itineraries=itineraries,dayMeta=meta,displayGroups=groups,siteConfig=cfg)})
