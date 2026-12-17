@@ -221,13 +221,11 @@
           "place_ids": [],
           "candidate_place_ids": [
             "OSK-033",
-            "OSK-157",
-            "OSK-036",
-            "OSK-034"
+            "OSK-157"
           ],
           "selection_mode": "choose_one",
           "selected_place_id": null,
-          "trip_note": "元旦早餐須配合08:00出發；Cafe Martis一般07:00開門但元旦待確認，一蘭道頓堀店別館為早晨備選（個人吧台通常24小時，特殊時段待確認）。Coffee Boat CABIN一般09:00、American一般10:00開門，不適用此時段。",
+          "trip_note": "元旦早餐須配合08:00出發；Cafe Martis一般07:00開門但元旦待確認，一蘭道頓堀店別館為早晨備選（個人吧台通常24小時，特殊時段待確認）。",
           "place_groups": [
             {
               "title": "07:30 早餐・早晨候選",
@@ -236,14 +234,6 @@
                 "OSK-157"
               ],
               "selection_mode": "choose_one"
-            },
-            {
-              "title": "原早餐候選（通常開門較晚）",
-              "candidate_place_ids": [
-                "OSK-036",
-                "OSK-034"
-              ],
-              "candidate_label": "不符07:30時段"
             }
           ]
         },
@@ -279,17 +269,10 @@
           "activity_id": "2027-01-01-A04",
           "start": "14:30",
           "end": "17:00",
-          "title": "唐吉訶德道頓堀店（有摩天輪）＋藥妝店購物",
+          "title": "唐吉訶德道頓堀店（有摩天輪）",
           "place_ids": [
             "OSK-063"
-          ],
-          "candidate_place_ids": [
-            "OSK-071",
-            "OSK-072",
-            "OSK-070"
-          ],
-          "selection_mode": "choose_one",
-          "selected_place_id": null
+          ]
         },
         {
           "activity_id": "2027-01-01-A05",
