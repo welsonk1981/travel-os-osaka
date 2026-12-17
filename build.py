@@ -9,7 +9,7 @@ for i,d in enumerate(trip['days']):
  for a in d['activities']:
   area_start=len(areas)
   ids=a.get('place_ids',[]); candidates=a.get('candidate_place_ids',[]); area_groups=a.get('place_groups',[a]); time=a['start']+('–'+a['end'] if a.get('end') else ''); entry=dict(type='action',text=esc(a['title']),time={'display':time});
-  if 'place_groups' not in a and len(ids)==1 and not candidates:entry['link']=esc(lookup[ids[0]]['map_url'])
+  if not a.get('place_groups') and len(ids)==1 and not candidates:entry['link']=esc(lookup[ids[0]]['map_url'])
   if a.get('timeline_link'):
    ref=a['timeline_link'];entry['link']=esc(lookup[ref['place_id']]['map_url']);entry['linkLabel']=esc(ref['label'])
   if a.get('trip_note'):entry['note']=esc(a['trip_note'])
@@ -28,13 +28,14 @@ for i,d in enumerate(trip['days']):
   children=timeline[start:start+len(ids)]; assert len(children)==len(ids) and all(x['type']=='action' for x in children)
   if g.get('details_position')=='area':
    for aid,child in zip(ids,children):
-    dest=area_by_activity[aid];assert len(dest)==1
+    dest=area_by_activity[aid]
     detail={}
     if 'note' in child:detail['note']=child.pop('note')
     if 'items' in child:detail['steps']=[item['text'] for item in child.pop('items')]
     if 'linkLabel' in child:detail['linkLabel']=child.pop('linkLabel');detail['link']=child['link']
     child.pop('collapsible',None)
-    if detail:dest[0]['tripDetail']=detail
+    if detail:
+     assert len(dest)==1;dest[0]['tripDetail']=detail
   time=d['activities'][start]['start']+'–'+d['activities'][start+len(ids)-1]['end'];timeline[start:start+len(ids)]=[dict(type='group',title=esc(g['title']),time={'display':time},collapsible=True,items=children)]
  if not timeline:timeline=[dict(type='action',text='行程待補',time={'display':''})]
  itineraries[key]=dict(route=route,timeline=timeline);groups[key]=areas
