@@ -307,24 +307,26 @@
       "date": "2027-01-02",
       "activities": [
         {
-          "activity_id": "2027-01-02-A01",
-          "start": "09:30",
-          "end": "10:00",
-          "title": "搭計程車前往美術館",
-          "place_ids": [
-            "OSK-106"
-          ],
-          "place_groups": []
-        },
-        {
           "activity_id": "2027-01-02-A02",
-          "start": "10:00",
+          "start": "09:30",
           "end": "11:30",
-          "title": "大阪中之島美術館・大英博物館江戶繪畫展＋dot to dot today 藝術選物",
+          "title": "大阪中之島美術館（含交通）",
           "place_ids": [
             "OSK-106"
           ],
-          "trip_note": "dot to dot today 位於美術館2樓；尚無獨立景點ID，官網 https://dottodot.today/；一般10:00–18:00，2027年1月2日待確認。"
+          "trip_note": "09:30搭計程車，10:00–11:30參觀。dot to dot today 位於美術館2樓；尚無獨立景點ID，官網 https://dottodot.today/；一般10:00–18:00，2027年1月2日待確認。",
+          "place_groups": [
+            {
+              "title": "大阪中之島美術館・大英博物館江戶繪畫展＋dot to dot today 藝術選物",
+              "place_ids": [
+                "OSK-106"
+              ]
+            }
+          ],
+          "timeline_link": {
+            "place_id": "OSK-106",
+            "label": ""
+          }
         },
         {
           "activity_id": "2027-01-02-A03",
@@ -412,7 +414,20 @@
           "place_ids": [
             "OSK-103"
           ],
-          "trip_note": "優先逛獨立店家；各店新年營業時間待確認。"
+          "trip_note": "優先逛獨立店家；各店新年營業時間待確認。 自由穿梭三角公園周邊；各店新年營業時間依公告。",
+          "place_groups": [
+            {
+              "title": "橘街・美國村",
+              "place_ids": [
+                "OSK-103",
+                "OSK-104"
+              ]
+            }
+          ],
+          "timeline_link": {
+            "place_id": "OSK-103",
+            "label": ""
+          }
         },
         {
           "activity_id": "2027-01-02-A12",
@@ -422,7 +437,7 @@
           "place_ids": [
             "OSK-104"
           ],
-          "trip_note": "自由穿梭三角公園周邊；各店新年營業時間依公告。"
+          "place_groups": []
         },
         {
           "activity_id": "2027-01-02-A08",
@@ -479,6 +494,7 @@
         {
           "title": "中崎町・橘街・美國村漫遊",
           "activity_ids": [
+            "2027-01-02-A04",
             "2027-01-02-A05",
             "2027-01-02-A06",
             "2027-01-02-A11",
