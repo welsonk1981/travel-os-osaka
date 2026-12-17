@@ -1032,10 +1032,12 @@ function timelineToStops(entries){
     if(entry.collapsible) stop.collapsible=true;
     if(entry.note!==undefined) stop.note=entry.note;
     if(entry.link) stop.link=entry.link;
+    if(entry.linkLabel) stop.linkLabel=entry.linkLabel;
     if(entry.stay!==undefined) stop.stay=entry.stay;
     if(entry.next!==undefined) stop.next=entry.next;
     if(entry.reservation!==undefined) stop.reservation=entry.reservation;
-    if(entry.items) stop.steps=entry.items.map(item=>[item.time?.display||"",timelineItemText(item)]);
+    if(entry.items && entry.type==="group") stop.children=timelineToStops(entry.items);
+    else if(entry.items) stop.steps=entry.items.map(item=>[item.time?.display||"",timelineItemText(item)]);
     return stop;
   });
 }
@@ -1073,9 +1075,12 @@ function renderLodging(){
   document.getElementById("lodging").innerHTML=`<article class="card"><h2 style="margin:0">住宿</h2>${siteConfig.lodging.map(h=>`<div class="hotel-row"><div class="hotel-top"><span class="hotel-date">${h.date}</span></div><div class="hotel-city"><a href="${h.mapUrl}" target="_blank" rel="noopener">${h.name} ↗</a><span class="hotel-platform">${h.platform}</span></div>${h.parking?`<div class="hotel-parking">🅿️ ${h.parking}</div>`:""}</div>`).join("")}</article>`;
 }
 
+function groupedStopsMarkup(children){
+  return `<div class="flow-list">${children.map(c=>`<div class="flow-row"><div class="flow-time">${c.time}</div><div class="flow-text"><div class="place-title">${c.link && !c.linkLabel?`<a href="${c.link}" target="_blank" rel="noopener">${c.name}</a>`:c.name}${c.link && c.linkLabel?` <a href="${c.link}" target="_blank" rel="noopener">${c.linkLabel}</a>`:""}</div>${c.note?`<div class="place-note">${c.note}</div>`:""}${c.steps?`<div class="place-note">${c.steps.map(step=>`<div>${formatFlowText(step[1])}</div>`).join("")}</div>`:""}</div></div>`).join("")}</div>`;
+}
 function stopMarkup(stops){
   return stops.map(s=>s.collapsible?`
-    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><details class="secondary-stop"><summary><span class="place-title">${s.name}</span></summary><div class="secondary-stop-body">${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${s.note}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></details></div></div>`:`
+    <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><details class="secondary-stop"><summary><span class="place-title">${s.name}</span></summary><div class="secondary-stop-body">${s.children?groupedStopsMarkup(s.children):""}${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${s.note}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></details></div></div>`:`
     <div class="stop"><div class="arrival">${s.time}</div><div class="stop-content"><div class="place-title">${s.link?`<a href="${s.link}" target="_blank" rel="noopener">${s.name} ↗</a>`:s.name}${s.reservation?`<span class="reservation-note">${s.reservation}</span>`:""}</div>${s.options?`<div class="stop-options">${s.options.map(o=>`<span class="stop-option">${o.label}｜${o.name}</span>`).join("")}</div>`:""}${s.steps?`<div class="flow-list">${s.steps.map(step=>`<div class="flow-row"><div class="flow-time">${step[0]}</div><div class="flow-text">${formatFlowText(step[1])}</div></div>`).join("")}</div>`:""}${s.note?`<div class="place-note">${shortText(s.note)}</div>`:""}<div class="metrics">${s.stay?`<span class="metric stay">⏱ ${s.stay}</span>`:""}${s.next?`<span class="metric drive">🚗 ${s.next}</span>`:""}</div></div></div>`).join("");
 }
 

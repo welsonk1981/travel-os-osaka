@@ -7,7 +7,8 @@
     "reason": "未取得元旦公告",
     "source_url": "https://tabelog.com/osaka/A2701/A270202/27029357/",
     "checked_at": "2026-12-11",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般07:00–18:00；元旦營業待確認"
   },
   {
     "place_id": "OSK-034",
@@ -17,7 +18,8 @@
     "reason": "一般10點開門；年末年始暫停優惠套餐",
     "source_url": "https://www.junkissa-american.com/",
     "checked_at": "2026-12-11",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般10:00–22:00；年末年始暫停優惠套餐"
   },
   {
     "place_id": "OSK-036",
@@ -27,7 +29,8 @@
     "reason": "元旦為星期五；例行公休資訊待複核",
     "source_url": "https://home.cafecabin.net/",
     "checked_at": "2026-12-11",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般09:00–18:00；元旦及例行公休待確認"
   },
   {
     "place_id": "OSK-106",
@@ -37,7 +40,8 @@
     "reason": "官方展期及休館表：1/2 10:00–17:00",
     "source_url": "https://nakka-art.jp/exhibition-post/daiei-ten2026/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "1/2 10:00–17:00（官方）"
   },
   {
     "place_id": "OSK-114",
@@ -47,7 +51,8 @@
     "reason": "一般週六12:00–19:00；正月待公告",
     "source_url": "https://www.greenpepe3104.com/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般週六12:00–19:00；正月營業待確認"
   },
   {
     "place_id": "OSK-117",
@@ -57,7 +62,8 @@
     "reason": "一般週六12:00–20:00；正月待公告",
     "source_url": "https://www.yama-store.com/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般週六12:00–20:00；正月營業待確認"
   },
   {
     "place_id": "OSK-101",
@@ -67,7 +73,8 @@
     "reason": "一般週六11:30–19:00；正月待公告",
     "source_url": "https://www.navitime.co.jp/category/0404004001/27127029000/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般週六11:30–19:00；正月營業待確認"
   },
   {
     "place_id": "OSK-110",
@@ -77,7 +84,8 @@
     "reason": "一般11:00–18:00，不定休；正月待公告",
     "source_url": "https://odekake.hankyu.co.jp/spots/238",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–18:00，不定休；正月營業待確認"
   },
   {
     "place_id": "OSK-111",
@@ -87,7 +95,8 @@
     "reason": "一般11:00–18:00，不定休；正月待公告",
     "source_url": "https://yourmarks.co.jp/shop/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–18:00，不定休；正月營業待確認"
   },
   {
     "place_id": "OSK-112",
@@ -97,7 +106,8 @@
     "reason": "一般11:00–17:00；正月待公告",
     "source_url": "https://tabelog.com/osaka/A2701/A270101/27154002/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–17:00；正月營業待確認"
   },
   {
     "place_id": "OSK-113",
@@ -107,7 +117,8 @@
     "reason": "一般週六09:30–23:00；正月待公告",
     "source_url": "https://tabelog.com/osaka/A2701/A270101/27153442/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般週六09:30–23:00；正月營業待確認"
   },
   {
     "place_id": "OSK-121",
@@ -117,7 +128,8 @@
     "reason": "官網全年無休12:00–22:00；無當日專屬公告",
     "source_url": "https://amanto.jp/groups/amanto/access/",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般12:00–22:00，全年無休；1/2特殊時段待確認"
   },
   {
     "place_id": "OSK-004",
@@ -127,7 +139,8 @@
     "reason": "官網有未標年份的1/2恢復營業公告，不能確認適用2027",
     "source_url": "https://elmersgreen.com/pages/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E4%BA%88%E5%AE%9A",
     "checked_at": "2026-12-11",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-055",
@@ -137,7 +150,8 @@
     "reason": "先前查詢正月三天公休，本次未重新核實",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "正月前三日可能公休，尚未確認"
   },
   {
     "place_id": "OSK-123",
@@ -147,7 +161,8 @@
     "reason": "先前查詢年末年始公休，本次未重新核實",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "年末年始可能公休，尚未確認"
   },
   {
     "place_id": "OSK-002",
@@ -157,7 +172,8 @@
     "reason": "未取得當日營業公告；營業待查",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-109",
@@ -167,7 +183,8 @@
     "reason": "未取得當日營業公告；營業待查",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-116",
@@ -177,7 +194,8 @@
     "reason": "未取得當日營業公告；地點待核",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-107",
@@ -187,7 +205,8 @@
     "reason": "未取得當日營業公告；營業待查",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-017",
@@ -197,7 +216,8 @@
     "reason": "未取得當日營業公告；營業待查",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-015",
@@ -207,7 +227,8 @@
     "reason": "未取得當日營業公告；營業待查",
     "source_url": null,
     "checked_at": "2026-12-11",
-    "evidence_status": "pending"
+    "evidence_status": "pending",
+    "visitor_hours": "1/2營業待確認"
   },
   {
     "place_id": "OSK-152",
@@ -217,7 +238,8 @@
     "reason": "一般營業資訊：通常至17:00；12/31 特別營業時間待確認",
     "source_url": "https://osaka-info.jp/experience/ja/osaka/spot/246",
     "checked_at": "2026-12-16",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "通常至17:00；12/31特殊時間待確認"
   },
   {
     "place_id": "OSK-153",
@@ -227,7 +249,8 @@
     "reason": "一般營業資訊：10:00–22:00；12/31 特別營業時間待確認",
     "source_url": "https://shop.tullys.co.jp/detail/1003277",
     "checked_at": "2026-12-16",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般10:00–22:00；12/31特殊時間待確認"
   },
   {
     "place_id": "OSK-005",
@@ -237,7 +260,8 @@
     "reason": "一般營業資訊：10:00–21:00；12/31 特別營業時間待確認",
     "source_url": "https://walking.asics.com/stores/60031",
     "checked_at": "2026-12-16",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般10:00–21:00；12/31特殊時間待確認"
   },
   {
     "place_id": "OSK-157",
@@ -247,7 +271,8 @@
     "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
     "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般個人吧台24小時／一般桌席08:00–23:00；22:00–翌日06:00深夜加價；跨年特殊時段待確認"
   },
   {
     "place_id": "OSK-160",
@@ -257,7 +282,8 @@
     "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
     "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般11:00–20:00（非官方資訊）；除夕可能提早打烊，特殊時段待確認"
   },
   {
     "place_id": "OSK-161",
@@ -267,7 +293,8 @@
     "reason": "一般營業資訊：10:00–23:00；12/31 特別營業時間待確認",
     "source_url": "https://www.matsukiyococokara-online.com/map?kid=10001779",
     "checked_at": "2026-12-16",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般10:00–23:00；12/31特殊時間待確認"
   },
   {
     "place_id": "OSK-163",
@@ -277,7 +304,8 @@
     "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
     "source_url": "https://walk.osaka-chikagai.jp/service",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般10:00–21:00；12/31官方公告提早打烊，實際收店時間待確認"
   },
   {
     "place_id": "OSK-164",
@@ -287,7 +315,8 @@
     "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
     "source_url": "https://walk.osaka-chikagai.jp/service",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般10:00–21:00；12/31官方公告提早打烊，實際收店時間待確認"
   },
   {
     "place_id": "OSK-165",
@@ -297,7 +326,8 @@
     "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
     "source_url": "https://walk.osaka-chikagai.jp/service",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般10:00–21:00；12/31官方公告提早打烊，實際收店時間待確認"
   },
   {
     "place_id": "OSK-166",
@@ -307,7 +337,8 @@
     "reason": "12/31 官方公告提早結束營業，該分店實際收店時間待確認",
     "source_url": "https://walk.osaka-chikagai.jp/service",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般10:00–21:00；12/31官方公告提早打烊，實際收店時間待確認"
   },
   {
     "place_id": "OSK-167",
@@ -327,7 +358,8 @@
     "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
     "source_url": "https://nambacity.com/new/494",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–21:00；1/2商場購物區10:00–21:00，分店特殊時間待確認"
   },
   {
     "place_id": "OSK-169",
@@ -337,7 +369,8 @@
     "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
     "source_url": "https://nambacity.com/new/494",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–21:00；1/2商場購物區10:00–21:00，分店特殊時間待確認"
   },
   {
     "place_id": "OSK-067",
@@ -347,7 +380,8 @@
     "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
     "source_url": "https://nambaparks.com/new/493",
     "checked_at": "2026-12-16",
-    "evidence_status": "web_checked"
+    "evidence_status": "web_checked",
+    "visitor_hours": "一般11:00–21:00；1/2商場購物區10:00–21:00，分店特殊時間待確認"
   },
   {
     "place_id": "OSK-157",
@@ -357,7 +391,8 @@
     "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
     "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般個人吧台24小時／一般桌席08:00–23:00；22:00–翌日06:00深夜加價；跨年特殊時段待確認"
   },
   {
     "place_id": "OSK-157",
@@ -367,7 +402,8 @@
     "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
     "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般個人吧台24小時／一般桌席08:00–23:00；22:00–翌日06:00深夜加價；跨年特殊時段待確認"
   },
   {
     "place_id": "OSK-160",
@@ -377,7 +413,8 @@
     "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
     "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般11:00–20:00（非官方資訊）；新年特殊時段待確認"
   },
   {
     "place_id": "OSK-160",
@@ -387,7 +424,8 @@
     "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
     "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "一般11:00–20:00（非官方資訊）；新年特殊時段待確認"
   },
   {
     "place_id": "OSK-154",
@@ -397,6 +435,7 @@
     "reason": "街道可通行，部分餐飲店跨年休息，點燈狀況依當日店家；水かけ茶屋先前查詢12/31及1/1休息，其他店家各自公告。",
     "source_url": null,
     "checked_at": "2026-12-17",
-    "evidence_status": "prior_conversation_not_rechecked"
+    "evidence_status": "prior_conversation_not_rechecked",
+    "visitor_hours": "街道可通行；跨年部分店休，燈籠點燈依當日店家"
   }
 ]
