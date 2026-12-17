@@ -308,5 +308,45 @@
     "source_url": "https://walk.osaka-chikagai.jp/service",
     "checked_at": "2026-12-16",
     "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-167",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "1/2 商場公告購物區 10:00–21:00",
+    "source_url": "https://nambacity.com/new/494",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-168",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
+    "source_url": "https://nambacity.com/new/494",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-169",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
+    "source_url": "https://nambacity.com/new/494",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-067",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "1/2 商場公告購物區 10:00–21:00；該分店特殊營業時間未單獨確認",
+    "source_url": "https://nambaparks.com/new/493",
+    "checked_at": "2026-12-16",
+    "evidence_status": "web_checked"
   }
 ]

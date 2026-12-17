@@ -331,9 +331,45 @@
           "activity_id": "2027-01-02-A09",
           "start": "19:00",
           "end": "21:00",
-          "title": "美國村、心齋橋自由逛街",
+          "title": "橘街・美國村・心齋橋・難波 CITY／Parks 採買",
           "place_ids": [
-            "OSK-104"
+            "OSK-103",
+            "OSK-104",
+            "OSK-159",
+            "OSK-167",
+            "OSK-168",
+            "OSK-169",
+            "OSK-067"
+          ],
+          "collapsible": true,
+          "steps": [
+            "橘街・美國村・心齋橋（街頭服飾、設計選物）",
+            "難波 CITY 南館：無印良品 2F、mont-bell B1F",
+            "難波 Parks：中川政七商店 5F"
+          ],
+          "place_groups": [
+            {
+              "title": "橘街・美國村・心齋橋",
+              "place_ids": [
+                "OSK-103",
+                "OSK-104",
+                "OSK-159"
+              ]
+            },
+            {
+              "title": "難波 CITY 南館",
+              "place_ids": [
+                "OSK-167",
+                "OSK-168",
+                "OSK-169"
+              ]
+            },
+            {
+              "title": "難波 Parks 採買",
+              "place_ids": [
+                "OSK-067"
+              ]
+            }
           ]
         },
         {

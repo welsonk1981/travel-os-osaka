@@ -17,7 +17,7 @@ for i,d in enumerate(trip['days']):
    candidates=g.get('candidate_place_ids',[]); allids=list(dict.fromkeys(g.get('place_ids',[])+candidates)); items=[]
    for pid in allids:
     p=lookup[pid]; places[pid]=dict(id=pid,name=esc(p['name']),mapUrl=esc(p['map_url']),description=esc(p.get('note')),hours=esc(p.get('regular_hours') if isinstance(p.get('regular_hours'),str) else ''),address=esc(p.get('address')))
-    o=next((o for o in obs if o['place_id']==pid and o['target_date']==d['date']),None); desc='｜'.join(filter(None,[p.get('address'),p.get('note'),o.get('reason') if o else None])); items.append(dict(kind='place',placeId=pid,display=dict(label=esc(g.get('candidate_label','候選')) if pid in candidates else '',description=esc(desc))))
+    o=next((o for o in obs if o['place_id']==pid and o['target_date']==d['date']),None); desc='｜'.join(filter(None,[p.get('note'),o.get('reason') if o else None])); items.append(dict(kind='place',placeId=pid,display=dict(label=esc(g.get('candidate_label','候選')) if pid in candidates else '',description=esc(desc))))
    if items:areas.append(dict(title=esc(g['title'])+('｜擇一' if g.get('selection_mode')=='choose_one' else '｜自由選訪' if g.get('selection_mode')=='choose_many' else ''),items=items))
  if not timeline:timeline=[dict(type='action',text='行程待補',time={'display':''})]
  itineraries[key]=dict(route=route,timeline=timeline);groups[key]=areas
