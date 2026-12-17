@@ -279,8 +279,8 @@
         {
           "activity_id": "2027-01-02-A05",
           "start": "13:30",
-          "end": "17:00",
-          "title": "中崎町・昭和老屋、古物、藝術及設計選物",
+          "end": "16:00",
+          "title": "中崎町・昭和老屋、古物、藝術、設計選物及咖啡",
           "place_ids": [
             "OSK-124"
           ],
@@ -300,42 +300,51 @@
             "OSK-107"
           ],
           "selection_mode": "choose_many",
-          "trip_note": "自由選訪，非全部必去；Cedarwood 定位待核；太陽之塔年末年始可能休息。"
+          "trip_note": "自由選訪，非全部必去；可安排咖啡休息；Cedarwood 定位待核；太陽之塔年末年始可能休息。"
         },
         {
           "activity_id": "2027-01-02-A06",
-          "start": "17:00",
-          "end": "17:30",
-          "title": "搭計程車返回住宿",
+          "start": "16:00",
+          "end": "16:30",
+          "title": "搭計程車前往橘街",
           "place_ids": [
-            "OSK-050"
+            "OSK-103"
           ]
         },
         {
-          "activity_id": "2027-01-02-A07",
-          "start": "17:30",
-          "end": "18:00",
-          "title": "放置購物物品、休息",
+          "activity_id": "2027-01-02-A11",
+          "start": "16:30",
+          "end": "17:45",
+          "title": "橘街（Orange Street）・設計品牌及生活選物",
           "place_ids": [
-            "OSK-050"
-          ]
+            "OSK-103"
+          ],
+          "trip_note": "優先逛獨立店家；各店新年營業時間待確認。"
+        },
+        {
+          "activity_id": "2027-01-02-A12",
+          "start": "17:45",
+          "end": "19:00",
+          "title": "美國村・古著、二手品牌及街頭服飾",
+          "place_ids": [
+            "OSK-104"
+          ],
+          "trip_note": "自由穿梭三角公園周邊；各店新年營業時間依公告。"
         },
         {
           "activity_id": "2027-01-02-A08",
-          "start": "18:00",
-          "end": "19:00",
-          "title": "住宿附近晚餐",
-          "place_ids": []
+          "start": "19:00",
+          "end": "19:30",
+          "title": "晚餐",
+          "place_ids": [],
+          "trip_note": "美國村往難波方向沿途用餐；餐廳待定。"
         },
         {
           "activity_id": "2027-01-02-A09",
-          "start": "19:00",
+          "start": "19:30",
           "end": "21:00",
-          "title": "橘街・美國村・心齋橋・難波 CITY／Parks 採買",
+          "title": "難波 CITY／PARKS 採買",
           "place_ids": [
-            "OSK-103",
-            "OSK-104",
-            "OSK-159",
             "OSK-167",
             "OSK-168",
             "OSK-169",
@@ -343,19 +352,10 @@
           ],
           "collapsible": true,
           "steps": [
-            "橘街・美國村・心齋橋（街頭服飾、設計選物）",
             "難波 CITY 南館：無印良品 2F、mont-bell B1F",
             "難波 Parks：中川政七商店 5F"
           ],
           "place_groups": [
-            {
-              "title": "橘街・美國村・心齋橋",
-              "place_ids": [
-                "OSK-103",
-                "OSK-104",
-                "OSK-159"
-              ]
-            },
             {
               "title": "難波 CITY 南館",
               "place_ids": [
@@ -370,7 +370,8 @@
                 "OSK-067"
               ]
             }
-          ]
+          ],
+          "trip_note": "1/2 商場購物區公告營業至21:00；各分店特殊營業時間待確認。"
         },
         {
           "activity_id": "2027-01-02-A10",
