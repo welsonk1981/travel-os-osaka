@@ -244,9 +244,9 @@
     "target_date": "2026-12-31",
     "status": "unknown",
     "confirmed": false,
-    "reason": "一般營業資訊：吧台24小時／桌席08:00–23:00；12/31 特別營業時間待確認",
-    "source_url": "https://ichiran.com/shop/kinki/dotonbori-south/",
-    "checked_at": "2026-12-16",
+    "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
+    "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
+    "checked_at": "2026-12-17",
     "evidence_status": "prior_conversation_not_rechecked"
   },
   {
@@ -254,9 +254,9 @@
     "target_date": "2026-12-31",
     "status": "unknown",
     "confirmed": false,
-    "reason": "一般營業資訊：11:00–20:00（非官方資訊）；12/31 特別營業時間待確認",
+    "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
     "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-17",
     "evidence_status": "prior_conversation_not_rechecked"
   },
   {
@@ -348,5 +348,55 @@
     "source_url": "https://nambaparks.com/new/493",
     "checked_at": "2026-12-16",
     "evidence_status": "web_checked"
+  },
+  {
+    "place_id": "OSK-157",
+    "target_date": "2027-01-01",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
+    "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
+    "checked_at": "2026-12-17",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-157",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "先前查詢：一般吧台24小時／桌席08:00–23:00；尚未看到本分店當日特殊營業公告，不保證跨年正常營業。",
+    "source_url": "https://en.ichiran.com/shop/hourstable.html?lang=zh-tw",
+    "checked_at": "2026-12-17",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-160",
+    "target_date": "2027-01-01",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
+    "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
+    "checked_at": "2026-12-17",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-160",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "一般11:00–20:00（先前查詢，非官方資訊）；跨年特殊時間未確認，除夕可能提前打烊。",
+    "source_url": "https://kaiten-heiten.com/hoka-osaka-shinsaibashi/",
+    "checked_at": "2026-12-17",
+    "evidence_status": "prior_conversation_not_rechecked"
+  },
+  {
+    "place_id": "OSK-154",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "街道可通行，部分餐飲店跨年休息，點燈狀況依當日店家；水かけ茶屋先前查詢12/31及1/1休息，其他店家各自公告。",
+    "source_url": null,
+    "checked_at": "2026-12-17",
+    "evidence_status": "prior_conversation_not_rechecked"
   }
 ]
