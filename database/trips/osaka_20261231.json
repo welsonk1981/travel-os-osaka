@@ -293,24 +293,47 @@
           "place_ids": []
         },
         {
-          "activity_id": "2027-01-01-A07",
-          "start": "18:00",
-          "end": "20:00",
-          "title": "teamLab Botanical Garden Osaka（含交通）",
+          "activity_id": "2027-01-01-A10",
+          "start": "18:40",
+          "end": "19:30",
+          "title": "前往 teamLab（含入場緩衝時間）",
           "place_ids": [
             "OSK-077"
           ],
-          "trip_note": "18:00從市區出發前往長居植物園，預計18:40入園、20:00結束。實際元旦入場時段及交通時間待確認；交通與參觀合併顯示於同一列。"
+          "place_groups": [],
+          "trip_note": "18:40從市區出發前往長居植物園，預留入場緩衝時間；交通時間暫估。"
+        },
+        {
+          "activity_id": "2027-01-01-A07",
+          "start": "19:30",
+          "end": "20:30",
+          "title": "teamLab Botanical Garden Osaka（已購票）",
+          "place_ids": [
+            "OSK-077"
+          ],
+          "trip_note": "已購票，19:30入場，預計20:30結束。",
+          "place_groups": [
+            {
+              "title": "teamLab Botanical Garden Osaka（19:30 已購票）",
+              "place_ids": [
+                "OSK-077"
+              ]
+            }
+          ],
+          "timeline_link": {
+            "place_id": "OSK-077",
+            "label": ""
+          }
         },
         {
           "activity_id": "2027-01-01-A08",
-          "start": "20:00",
-          "end": "20:40",
+          "start": "20:30",
+          "end": "21:10",
           "title": "返回住宿",
           "place_ids": [
             "OSK-050"
           ],
-          "trip_note": "依原40分鐘返程時間前移，實際抵達時間暫估。"
+          "trip_note": "返程預估40分鐘，實際抵達時間暫估。"
         }
       ]
     },
