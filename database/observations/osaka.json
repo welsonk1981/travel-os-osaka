@@ -437,5 +437,181 @@
     "checked_at": "2026-12-17",
     "evidence_status": "prior_conversation_not_rechecked",
     "visitor_hours": "街道可通行；跨年部分店休，燈籠點燈依當日店家"
+  },
+  {
+    "place_id": "OSK-182",
+    "target_date": "2026-12-31",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026/11/29年末年始公告：南森町交差點全日8:00–20:00（L.O.19:00）",
+    "source_url": "https://bread-espresso.jp/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "8:00–20:00（L.O.19:00，官方年末年始公告）"
+  },
+  {
+    "place_id": "OSK-182",
+    "target_date": "2027-01-01",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026/11/29年末年始公告：南森町交差點全日8:00–20:00（L.O.19:00）",
+    "source_url": "https://bread-espresso.jp/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "8:00–20:00（L.O.19:00，官方年末年始公告）"
+  },
+  {
+    "place_id": "OSK-182",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026/11/29年末年始公告：南森町交差點全日8:00–20:00（L.O.19:00）",
+    "source_url": "https://bread-espresso.jp/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "8:00–20:00（L.O.19:00，官方年末年始公告）"
+  },
+  {
+    "place_id": "OSK-182",
+    "target_date": "2027-01-03",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026/11/29年末年始公告：南森町交差點全日8:00–20:00（L.O.19:00）",
+    "source_url": "https://bread-espresso.jp/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "8:00–20:00（L.O.19:00，官方年末年始公告）"
+  },
+  {
+    "place_id": "OSK-193",
+    "target_date": "2026-12-31",
+    "status": "confirmed_closed",
+    "confirmed": true,
+    "reason": "官方2026年12月及2027年1月開館月曆（塔內）",
+    "source_url": "https://taiyounotou-expo70.jp/guide/hours/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "塔內休館"
+  },
+  {
+    "place_id": "OSK-193",
+    "target_date": "2027-01-01",
+    "status": "confirmed_closed",
+    "confirmed": true,
+    "reason": "官方2026年12月及2027年1月開館月曆（塔內）",
+    "source_url": "https://taiyounotou-expo70.jp/guide/hours/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "塔內休館"
+  },
+  {
+    "place_id": "OSK-193",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026年12月及2027年1月開館月曆（塔內）",
+    "source_url": "https://taiyounotou-expo70.jp/guide/hours/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "塔內10:00–17:00（官方月曆；預約情形另查）"
+  },
+  {
+    "place_id": "OSK-193",
+    "target_date": "2027-01-03",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "官方2026年12月及2027年1月開館月曆（塔內）",
+    "source_url": "https://taiyounotou-expo70.jp/guide/hours/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "塔內10:00–17:00（官方月曆；預約情形另查）"
+  },
+  {
+    "place_id": "OSK-180",
+    "target_date": "2027-01-01",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "官方一般營業日說明元日、1月2日休館；本年度個別公告未核得",
+    "source_url": "https://www.daimaru.co.jp/shinsaibashi/hours.html",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "依一般店休日可能休業；本年度公告待確認"
+  },
+  {
+    "place_id": "OSK-180",
+    "target_date": "2027-01-02",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "官方一般營業日說明元日、1月2日休館；本年度個別公告未核得",
+    "source_url": "https://www.daimaru.co.jp/shinsaibashi/hours.html",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "依一般店休日可能休業；本年度公告待確認"
+  },
+  {
+    "place_id": "OSK-186",
+    "target_date": "2026-12-31",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "官網一般店休日列12/31及1/1；本年度個別時段未核得",
+    "source_url": "https://hokkyokusei.biz/shoplist.php",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "依一般店休日可能休業；本年度公告待確認"
+  },
+  {
+    "place_id": "OSK-186",
+    "target_date": "2027-01-01",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "官網一般店休日列12/31及1/1；本年度個別時段未核得",
+    "source_url": "https://hokkyokusei.biz/shoplist.php",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "依一般店休日可能休業；本年度公告待確認"
+  },
+  {
+    "place_id": "OSK-189",
+    "target_date": "2026-12-31",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "使用者收藏備註稱可吃；官方一般無休，未核得相應日期特殊營業公告",
+    "source_url": "https://botejyu.co.jp/shop_detail/osaka_main/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "年末年始特殊營業時間待確認"
+  },
+  {
+    "place_id": "OSK-189",
+    "target_date": "2027-01-01",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "使用者收藏備註稱可吃；官方一般無休，未核得相應日期特殊營業公告",
+    "source_url": "https://botejyu.co.jp/shop_detail/osaka_main/",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "年末年始特殊營業時間待確認"
+  },
+  {
+    "place_id": "OSK-190",
+    "target_date": "2027-01-01",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "使用者收藏備註稱可吃；一般營業資料非官方，未核得相應日期特殊營業公告",
+    "source_url": "https://rurubu.jp/andmore/spot/80028667",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "年末年始特殊營業時間待確認"
+  },
+  {
+    "place_id": "OSK-190",
+    "target_date": "2027-01-02",
+    "status": "unknown",
+    "confirmed": false,
+    "reason": "使用者收藏備註稱可吃；一般營業資料非官方，未核得相應日期特殊營業公告",
+    "source_url": "https://rurubu.jp/andmore/spot/80028667",
+    "checked_at": "2026-12-18",
+    "evidence_status": "web_checked",
+    "visitor_hours": "年末年始特殊營業時間待確認"
   }
 ]
