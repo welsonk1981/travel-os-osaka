@@ -136,7 +136,7 @@
     },
     {
       "id": "OSK-005",
-      "name": "アシックスウォーキング なんばウォーク",
+      "name": "ASICS WALKING なんばウォーク",
       "address": "日本〒542-0076 Osaka, Chuo Ward, Namba, 1 Chome−3−8 なんばウォーク 2番街南通り",
       "map_url": "https://www.google.com/maps/place/%E3%82%A2%E3%82%B7%E3%83%83%E3%82%AF%E3%82%B9%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF/@34.6670624,135.4995742,17z/data=!3m2!4b1!5s0x6000e71354c0fb87:0xa230d50a1d78f6a8!4m6!3m5!1s0x6000e76ad96edf35:0xd17e6a124a4e6367!8m2!3d34.6670624!4d135.5021545!16s%2Fg%2F1yfjmy_cj",
       "link_type": "原始地點連結",
@@ -1124,7 +1124,8 @@
       "regular_hours": null,
       "closed_weekdays": null,
       "place_status": "unverified",
-      "source_date": "2026-12-11"
+      "source_date": "2026-12-11",
+      "visitor_feature": "昭和喫茶、咖啡。"
     },
     {
       "id": "OSK-036",
@@ -5777,7 +5778,8 @@
       "regular_hours": "購物11:00–21:00；餐飲依店鋪公告（官方不同頁面列22:00／23:00）；庭園10:00–24:00",
       "closed_weekdays": null,
       "place_status": "verified",
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-18",
+      "visitor_feature": "なんば光旅：2F光之瀑布（全長18公尺）、8F光影投影與金白草原、8–9F光之花牆、9F星光草坪。"
     },
     {
       "id": "OSK-182",
@@ -5948,7 +5950,8 @@
       "regular_hours": "一般11:30–21:00（L.O.20:30）；官方一般店休日12/31、1/1；特殊時段另查",
       "closed_weekdays": null,
       "place_status": "verified",
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-18",
+      "visitor_feature": "蛋包飯。"
     },
     {
       "id": "OSK-187",
@@ -6184,6 +6187,40 @@
       "closed_weekdays": null,
       "place_status": "verified",
       "source_date": "2026-12-18"
+    },
+    {
+      "id": "OSK-194",
+      "name": "燒肉 Kurumi 心斎橋本店",
+      "address": "日本〒542-0085 大阪府大阪市中央区心斎橋筋1-3-15 心斎橋NSDビル B1F",
+      "map_url": "https://www.google.com/maps/place/%E7%87%92%E8%82%89+Kurumi+%E5%BF%83%E6%96%8E%E6%A9%8B%E6%9C%AC%E5%BA%97/@34.6736183,135.5014848,17z/data=!3m1!4b1!4m6!3m5!1s0x6000e743275aa407:0xa7ff63b8ef0f08e7!8m2!3d34.6736183!4d135.5014848!16s%2Fg%2F11yc8441yw",
+      "link_type": "已核對 Google Maps 專屬地點連結",
+      "region": "大阪及周邊",
+      "note": "",
+      "latitude": 34.6736183,
+      "longitude": 135.5014848,
+      "feature_id": "0x6000e743275aa407:0xa7ff63b8ef0f08e7",
+      "image_url": null,
+      "original_text": null,
+      "rating": 4.9,
+      "review_count": 5510,
+      "category_original": "日式燒肉餐廳",
+      "price_original": null,
+      "theme_ids": [
+        "food"
+      ],
+      "theme_status": "provisional",
+      "country": "JP",
+      "district": null,
+      "aliases": [
+        "焼肉くるみ 心斎橋本店"
+      ],
+      "official_url": "https://yakiniku-kurumi-shinsaibashi.com/",
+      "phone": "06-6755-8919",
+      "regular_hours": "11:30–翌日01:00；年末年始不定休",
+      "closed_weekdays": null,
+      "place_status": "verified",
+      "source_date": "2026-12-22",
+      "visitor_feature": "神戶牛、精選和牛燒肉。"
     }
   ]
 }

@@ -613,5 +613,60 @@
     "checked_at": "2026-12-18",
     "evidence_status": "web_checked",
     "visitor_hours": "年末年始特殊營業時間待確認"
+  },
+  {
+    "place_id": "OSK-194",
+    "target_date": "2026-12-31",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "Google Maps 業主公告：12/26–12/31 11:30–翌日01:00；12/26–1/3 年末年始期間通常料金加10%。",
+    "source_url": "https://www.google.com/maps/place/%E7%87%92%E8%82%89+Kurumi+%E5%BF%83%E6%96%8E%E6%A9%8B%E6%9C%AC%E5%BA%97/@34.6736183,135.5014848,17z/data=!3m1!4b1!4m6!3m5!1s0x6000e743275aa407:0xa7ff63b8ef0f08e7!8m2!3d34.6736183!4d135.5014848!16s%2Fg%2F11yc8441yw",
+    "checked_at": "2026-12-22",
+    "evidence_status": "web_checked",
+    "visitor_hours": "12/31 11:30–翌日01:00（店家公告）；年末加收10%"
+  },
+  {
+    "place_id": "OSK-181",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "南海電鐵2026/10/30官方公告：なんば光旅2026/11/13–2027/2/14，每日17:00–24:00點燈，免費；一部設施除外。此紀錄為點燈活動，非各商舖營業時間。",
+    "source_url": "https://www.nankai.co.jp/lib/company/news/pdf/261030.pdf",
+    "checked_at": "2026-12-22",
+    "evidence_status": "web_checked",
+    "visitor_hours": "なんば光旅 17:00–24:00（官方；免費，部分設施除外）"
+  },
+  {
+    "place_id": "OSK-035",
+    "target_date": "2026-12-31",
+    "status": "likely_open",
+    "confirmed": false,
+    "reason": "使用者提供：12/31 08:00開店；尚未獨立核對公告。",
+    "source_url": null,
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided",
+    "visitor_hours": "12/31 08:00開店（使用者提供；閉店時間未確認）"
+  },
+  {
+    "place_id": "OSK-035",
+    "target_date": "2027-01-01",
+    "status": "likely_closed",
+    "confirmed": false,
+    "reason": "使用者提供：1/1休業；尚未獨立核對公告。",
+    "source_url": null,
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided",
+    "visitor_hours": "1/1休業（使用者提供）"
+  },
+  {
+    "place_id": "OSK-035",
+    "target_date": "2027-01-02",
+    "status": "likely_open",
+    "confirmed": false,
+    "reason": "使用者提供：1/2 08:00開店；尚未獨立核對公告。",
+    "source_url": null,
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided",
+    "visitor_hours": "1/2 08:00開店（使用者提供；閉店時間未確認）"
   }
 ]

@@ -34,27 +34,48 @@
         },
         {
           "activity_id": "2026-12-31-A19",
-          "start": "12:45",
-          "end": "13:45",
-          "title": "午餐",
-          "place_ids": [],
-          "trip_note": "餐廳待定。"
+          "start": "13:00",
+          "end": "14:00",
+          "title": "午餐・燒肉 Kurumi 心斎橋本店（已預約）",
+          "place_ids": [
+            "OSK-194"
+          ],
+          "trip_note": "13:00 已預約，2人。"
         },
         {
           "activity_id": "2026-12-31-A12",
           "start": "14:00",
           "end": "14:40",
-          "title": "搭計程車前往難波八阪神社",
+          "title": "Cafe Martis・難波八阪神社（含交通）",
           "place_ids": [
+            "OSK-033",
             "OSK-152"
           ],
-          "trip_note": "參拜、獅子殿拍照"
+          "trip_note": "搭計程車前往 Cafe Martis，詢問1/1早上是否營業及開門時間，再步行前往難波八阪神社參拜、獅子殿拍照。",
+          "place_groups": [
+            {
+              "title": "Cafe Martis（喫茶マーチス）・詢問元旦營業",
+              "place_ids": [
+                "OSK-033"
+              ]
+            },
+            {
+              "title": "難波八阪神社",
+              "place_ids": [
+                "OSK-152"
+              ]
+            }
+          ],
+          "timeline_link": {
+            "place_id": "OSK-033",
+            "label": ""
+          }
         },
         {
           "activity_id": "2026-12-31-A06",
           "start": "14:40",
           "end": "15:20",
-          "title": "難波地下街・優先鞋履及輕食",
+          "title": "難波地下街・TULLY’S 輕食＋ASICS WALKING",
           "collapsible": true,
           "steps": [
             "八阪神社 → 沿四つ橋筋西側北行約6–7分鐘 → 32號入口 → B1 → 朝なんばウォーク／27號出口方向。",
@@ -341,6 +362,15 @@
       "date": "2027-01-02",
       "activities": [
         {
+          "activity_id": "2027-01-02-A13",
+          "start": "08:00",
+          "end": "09:00",
+          "title": "早餐・丸福珈琲店 千日前本店",
+          "place_ids": [
+            "OSK-035"
+          ]
+        },
+        {
           "activity_id": "2027-01-02-A02",
           "start": "09:30",
           "end": "11:30",
@@ -477,9 +507,11 @@
           "activity_id": "2027-01-02-A08",
           "start": "19:00",
           "end": "19:30",
-          "title": "晚餐",
-          "place_ids": [],
-          "trip_note": "美國村往難波方向沿途用餐；餐廳待定。"
+          "title": "晚餐・推薦北極星 心齋橋本店（蛋包飯）",
+          "place_ids": [
+            "OSK-186"
+          ],
+          "trip_note": "1/2特殊營業時間待確認。"
         },
         {
           "activity_id": "2027-01-02-A09",
@@ -489,13 +521,15 @@
           "place_ids": [
             "OSK-169",
             "OSK-168",
-            "OSK-067"
+            "OSK-067",
+            "OSK-181"
           ],
           "collapsible": true,
           "steps": [
             "難波 CITY 南館 B1F｜mont-bell",
             "難波 CITY 南館 2F｜無印良品",
-            "難波 PARKS 5F｜中川政七商店"
+            "難波 PARKS 5F｜中川政七商店",
+            "難波公園｜なんば光旅・點燈夜景"
           ],
           "place_groups": [
             {
@@ -509,6 +543,12 @@
               "title": "難波 Parks 採買",
               "place_ids": [
                 "OSK-067"
+              ]
+            },
+            {
+              "title": "難波公園・點燈夜景",
+              "place_ids": [
+                "OSK-181"
               ]
             }
           ],
