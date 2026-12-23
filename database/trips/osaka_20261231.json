@@ -382,36 +382,30 @@
           }
         },
         {
-          "activity_id": "2027-01-02-A03",
+          "activity_id": "2027-01-02-A14",
           "start": "11:30",
+          "end": "12:00",
+          "title": "ULT. Coffee（Ult Coffee Roasters）",
+          "place_ids": [
+            "OSK-195"
+          ],
+          "trip_note": "外帶為主，內用視情況。"
+        },
+        {
+          "activity_id": "2027-01-02-A03",
+          "start": "12:00",
           "end": "13:00",
-          "title": "中之島河岸散步＋北濱景觀咖啡、早午餐",
+          "title": "午餐",
           "place_ids": [
             "OSK-056"
           ],
-          "candidate_place_ids": [
-            "OSK-004",
-            "OSK-017",
-            "OSK-015",
-            "OSK-055",
-            "OSK-195"
-          ],
-          "selection_mode": "choose_one",
-          "selected_place_id": null,
+          "trip_note": "餐廳待定。",
           "place_groups": [
             {
-              "title": "中之島河岸散步＋北濱景觀咖啡、早午餐",
+              "title": "中之島河岸散步・大阪市中央公會堂",
               "place_ids": [
                 "OSK-056"
-              ],
-              "candidate_place_ids": [
-                "OSK-004",
-                "OSK-017",
-                "OSK-015",
-                "OSK-055",
-                "OSK-195"
-              ],
-              "selection_mode": "choose_one"
+              ]
             }
           ]
         },
