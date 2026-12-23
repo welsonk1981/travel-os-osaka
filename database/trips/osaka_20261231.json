@@ -74,14 +74,14 @@
         {
           "activity_id": "2026-12-31-A06",
           "start": "14:40",
-          "end": "15:20",
-          "title": "難波地下街・TULLY’S 輕食＋ASICS WALKING",
+          "end": "15:30",
+          "title": "難波地下街・ASICS WALKING",
           "collapsible": true,
           "steps": [
             "八阪神社 → 沿四つ橋筋西側北行約6–7分鐘 → 32號入口 → B1 → 朝なんばウォーク／27號出口方向。",
-            "一番街・Art Park附近：TULLY'S COFFEE（咖啡、輕食）",
+            "一番街・Art Park附近：TULLY'S COFFEE（咖啡、輕食，依時間選逛）",
             "沿地下街往東，穿過御堂筋連絡通道進入二番街：ASICS WALKING（試穿鞋款）",
-            "選逛店家見下方景點；由二番街 B20 出入口回地面，先買鞋再逛昭和夜景。"
+            "選逛店家見下方景點；由二番街 B20 出入口回地面，前往 Barista Map。"
           ],
           "place_groups": [
             {
@@ -107,29 +107,30 @@
           }
         },
         {
+          "activity_id": "2026-12-31-A17",
+          "start": "15:30",
+          "end": "15:50",
+          "title": "Barista Map 手沖咖啡／美國村沿途散步",
+          "place_ids": [
+            "OSK-196",
+            "OSK-104",
+            "OSK-173"
+          ],
+          "trip_note": "由難波地下街前往 Barista Map 手沖咖啡，沿途經美國村散步；12/31 16:00閉店（使用者提供），再前往 HOKA。",
+          "timeline_link": {
+            "place_id": "OSK-196",
+            "label": ""
+          }
+        },
+        {
           "activity_id": "2026-12-31-A15",
-          "start": "15:20",
-          "end": "16:20",
+          "start": "15:50",
+          "end": "16:50",
           "title": "HOKA 大阪心齋橋店",
           "place_ids": [
             "OSK-160"
           ],
-          "trip_note": "由難波地下街返回地面後前往 HOKA；時間含步行及試穿買鞋。除夕特殊營業時間待確認。"
-        },
-        {
-          "activity_id": "2026-12-31-A17",
-          "start": "16:35",
-          "end": "17:00",
-          "title": "美國村散步",
-          "place_ids": [
-            "OSK-104",
-            "OSK-173"
-          ],
-          "trip_note": "由 HOKA 前往美國村，以御津公園（三角公園）為中心自由散步，再前往一蘭。時間含步行。",
-          "timeline_link": {
-            "place_id": "OSK-104",
-            "label": "御津公園（三角公園）"
-          }
+          "trip_note": "由 Barista Map／美國村前往 HOKA；時間含步行及試穿買鞋。除夕特殊營業時間待確認。"
         },
         {
           "activity_id": "2026-12-31-A13",
@@ -139,7 +140,7 @@
           "place_ids": [
             "OSK-157"
           ],
-          "trip_note": "由美國村前往一蘭吃拉麵；時間含步行及用餐，實際視排隊狀況調整。"
+          "trip_note": "由 HOKA 前往一蘭吃拉麵；時間含步行及用餐，實際視排隊狀況調整。"
         },
         {
           "activity_id": "2026-12-31-A18",
@@ -216,8 +217,8 @@
           "title": "難波・心齋橋街區漫遊",
           "activity_ids": [
             "2026-12-31-A06",
-            "2026-12-31-A15",
             "2026-12-31-A17",
+            "2026-12-31-A15",
             "2026-12-31-A13"
           ],
           "details_position": "area"

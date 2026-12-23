@@ -701,5 +701,16 @@
     "checked_at": "2026-12-22",
     "evidence_status": "user_provided_official_screenshot",
     "visitor_hours": "1/3 08:00–18:00（店家官方公告）"
+  },
+  {
+    "place_id": "OSK-196",
+    "target_date": "2026-12-31",
+    "status": "likely_open",
+    "confirmed": false,
+    "reason": "使用者提供12/31於16:00閉店；當日開店時間尚未獨立確認。",
+    "source_url": null,
+    "checked_at": "2026-12-23",
+    "evidence_status": "user_provided",
+    "visitor_hours": "12/31 16:00閉店（使用者提供）"
   }
 ]

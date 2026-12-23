@@ -5045,7 +5045,7 @@
       "map_url": "https://www.google.com/maps/place/HOKA+%E5%A4%A7%E9%98%AA%E5%BF%83%E9%BD%8B%E6%A9%8B%E5%BA%97/@34.6754425,135.5018327,17z/data=!3m1!4b1!4m6!3m5!1s0x6000e7003b6d3717:0x6e80bdfaa1795fbe!8m2!3d34.6754425!4d135.5018327!16s%2Fg%2F11xss6ww9s",
       "link_type": "原始地點連結",
       "region": "大阪及周邊",
-      "note": "HOKA 心齋橋直營店，試穿鞋款。｜除夕於難波地下街後前往試穿及買鞋；12/31、1/1、1/2 特殊營業時間待確認。",
+      "note": "HOKA 心齋橋直營店，試穿鞋款。｜除夕於 Barista Map／美國村後前往試穿及買鞋；12/31、1/1、1/2 特殊營業時間待確認。",
       "latitude": 34.6754425,
       "longitude": 135.5018327,
       "feature_id": "0x6000e7003b6d3717:0x6e80bdfaa1795fbe",
@@ -6257,6 +6257,42 @@
       "place_status": "verified",
       "source_date": "2026-12-22",
       "visitor_feature": "世界咖啡師冠軍 Boram Um 創立的精品咖啡店；手沖咖啡、競賽級咖啡豆與微批次咖啡，自家烘焙。"
+    },
+    {
+      "id": "OSK-196",
+      "name": "Barista Map Coffee Roasters",
+      "address": "日本〒542-0086 大阪府大阪市中央区西心斎橋2-18-12",
+      "map_url": "https://www.google.com/maps/place/Barista+Map+Coffee+Roasters/@34.6715806,135.4975383,17z/data=!3m1!4b1!4m6!3m5!1s0x6000e7592b2991d1:0x2ec0ff577e461426!8m2!3d34.6715806!4d135.4975383!16s%2Fg%2F11mx3mwfgj",
+      "link_type": "已核對 Google Maps 專屬地點連結",
+      "region": "大阪及周邊",
+      "note": "官方聯絡信箱 hello@baristamap.coffee；Instagram @baristamap.coffee_shinsaibashi。",
+      "latitude": 34.6715806,
+      "longitude": 135.4975383,
+      "feature_id": "0x6000e7592b2991d1:0x2ec0ff577e461426",
+      "image_url": null,
+      "original_text": null,
+      "rating": 4.7,
+      "review_count": 588,
+      "category_original": "咖啡店",
+      "price_original": null,
+      "theme_ids": [
+        "coffee"
+      ],
+      "theme_status": "provisional",
+      "country": "JP",
+      "district": null,
+      "aliases": [
+        "BARISTA MAP",
+        "BARISTAMAP 心斎橋店",
+        "Barista Map Coffee Roasters"
+      ],
+      "official_url": "https://baristamap.coffee/pages/baristamap-shinsaibashi",
+      "phone": null,
+      "regular_hours": "11:00–18:00（週一休；特殊日期依公告）",
+      "closed_weekdays": null,
+      "place_status": "verified",
+      "source_date": "2026-12-23",
+      "visitor_feature": "精品手沖咖啡、自家烘焙；舊料亭吧檯、五葉松盆栽。"
     }
   ]
 }
