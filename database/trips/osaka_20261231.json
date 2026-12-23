@@ -393,7 +393,8 @@
             "OSK-004",
             "OSK-017",
             "OSK-015",
-            "OSK-055"
+            "OSK-055",
+            "OSK-195"
           ],
           "selection_mode": "choose_one",
           "selected_place_id": null,
@@ -407,7 +408,8 @@
                 "OSK-004",
                 "OSK-017",
                 "OSK-015",
-                "OSK-055"
+                "OSK-055",
+                "OSK-195"
               ],
               "selection_mode": "choose_one"
             }

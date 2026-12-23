@@ -2,7 +2,7 @@
 
 更新日期：2026-12-22  
 基準：Travel-OS-OSAKA-DAY1-4-SYNC-PATCH-20261217.zip  
-狀態：OSA-1217-01～29 均已修改並完成資料及生成結果驗證；手機實機操作尚未驗證；尚未發布。最新版本：Travel-OS-OSAKA-DAY1-DAIMARU-CANCEL-PATCH-20261222.zip（承接 12/22 DAY1-DAY3-MEALS-MARTIS 版；OSA-1222-01～07 已驗證，其中大丸拍畫報行程已取消，未發布）。
+狀態：OSA-1217-01～29 均已修改並完成資料及生成結果驗證；手機實機操作尚未驗證；尚未發布。最新版本：Travel-OS-OSAKA-DAY3-ULT-COFFEE-PATCH-20261222.zip（承接12/22 DAY1-DAIMARU-CANCEL版；OSA-1222-01～08 已驗證，其中大丸拍畫報行程已取消，未發布）。
 
 ## 已確認的跨對話需求
 
@@ -315,3 +315,18 @@ Day 1：14:00–14:40八阪神社；14:40–15:20難波地下街；15:20–15:55
 驗證：精確原始與生成資料差異比對通過，全194筆原始景點ID唯一（僅OSK-160上述備註變更），61筆觀察原樣保留，37項活動、53筆前端景點（僅移除OSK-180），有效景點引用、其他日程、網站設定、Builder、模板均不變。HTML嵌入資料與生成檔一致；Node渲染驗證拍畫報時間軸及卡片均移除、其餘原時間及行程說明正確。未做手機實機測試，未更新GitHub或發布。
 
 增量包僅含 database/trips/osaka_20261231.json、database/places/osaka.json、data/master-database.json、index.html、DEVELOPMENT_LOG.md（5個實際變更檔案），在12/22 DAY1-DAY3-MEALS-MARTIS版基礎上覆蓋。
+
+
+## OSA-1222-08｜Day 3 ULT. Coffee 咖啡候選（2026-12-22）
+
+狀態：使用者明確指定僅新增ULT. Coffee景點並列入1/2上午咖啡候選，提供店家官方Instagram年末年始公告截圖；已修改、已驗證，未發布。基準OSA-1222-07（DAY1-DAIMARU-CANCEL）。不新增aoma、LiLo或其他店家。
+
+比對完整194筆主庫名稱、別名、地址及feature_id，無重複；新增唯一OSK-195，Ult Coffee Roasters（ULT. Coffee），〒550-0003大阪市西区京町堀1-11-6。實際開啟Google Maps專屬地點卡 https://www.google.com/maps?cid=10228480886102879035 核對名稱、地址、電話、評價4.6/270則及官方Instagram；Google商家路線連結確認地點ID 0x6000e75d00ca353f:0x8df2dd2c5008eb3b 及標記34.6877502,135.4950316。官網 https://www.ultcoffee.jp/en 核對Email hello@ultcoffee.jp；Google商家資訊核對電話06-6485-7033及手沖咖啡；創辦人及精品咖啡特色來源 https://theworlds100bestcoffeeshops.com/locales/ult-coffee/ 。
+
+官方Instagram截圖（使用者提供，2026-12-22，帳號@ultcoffee.exp，Holiday Hours）：1/1休業、1/2及1/3 08:00–18:00營業，三筆日期觀察分開記錄；12/31未明示，不推定營業。未獨立開啟Instagram原貼文；證據來源明確標記為user_provided_official_screenshot。
+
+Day3現有11:30–13:00「中之島河岸散步＋北濱景觀咖啡、早午餐」A03及對應place_groups候選末尾追加OSK-195；維持擇一、其他候選及排序不變，未指定必去。位於肥後橋京町堀，可在美術館結束後彈性選擇；原08:00–09:00丸福早餐、09:30–11:30美術館及其他時段不變。未重新估算交通時間或安排獨立時段。
+
+驗證：195個原始景點ID唯一且原194個逐項一致，64筆觀察（舊61筆原樣保留），37活動及54筆前端景點（原53筆不變），所有引用有效。生成資料精確比對僅增加指定景點及Day3咖啡候選卡；其他日期、行程時間、版型、模板、Builder、網站設定完全不變。HTML內嵌JSON一致，Node渲染驗證咖啡卡、手沖特色、1/2營業時間、正確地圖及原有早餐美術館時段。未做手機實機操作，未發布。
+
+增量包僅含 database/places/osaka.json、database/observations/osaka.json、database/trips/osaka_20261231.json、data/master-database.json、index.html、DEVELOPMENT_LOG.md（6個變更檔案），於12/22 DAY1-DAIMARU-CANCEL基礎上覆蓋。

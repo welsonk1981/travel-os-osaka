@@ -668,5 +668,38 @@
     "checked_at": "2026-12-22",
     "evidence_status": "user_provided",
     "visitor_hours": "1/2 08:00開店（使用者提供；閉店時間未確認）"
+  },
+  {
+    "place_id": "OSK-195",
+    "target_date": "2027-01-01",
+    "status": "confirmed_closed",
+    "confirmed": true,
+    "reason": "使用者提供店家官方Instagram @ultcoffee.exp 年末年始營業公告截圖：1/1 休業；12/31未明示。",
+    "source_url": "https://www.instagram.com/ultcoffee.exp/",
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided_official_screenshot",
+    "visitor_hours": "1/1 休業（店家官方公告）"
+  },
+  {
+    "place_id": "OSK-195",
+    "target_date": "2027-01-02",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "使用者提供店家官方Instagram @ultcoffee.exp 年末年始營業公告截圖：1/2 08:00–18:00；12/31未明示。",
+    "source_url": "https://www.instagram.com/ultcoffee.exp/",
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided_official_screenshot",
+    "visitor_hours": "1/2 08:00–18:00（店家官方公告）"
+  },
+  {
+    "place_id": "OSK-195",
+    "target_date": "2027-01-03",
+    "status": "confirmed_open",
+    "confirmed": true,
+    "reason": "使用者提供店家官方Instagram @ultcoffee.exp 年末年始營業公告截圖：1/3 08:00–18:00；12/31未明示。",
+    "source_url": "https://www.instagram.com/ultcoffee.exp/",
+    "checked_at": "2026-12-22",
+    "evidence_status": "user_provided_official_screenshot",
+    "visitor_hours": "1/3 08:00–18:00（店家官方公告）"
   }
 ]

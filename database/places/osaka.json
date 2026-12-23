@@ -6221,6 +6221,42 @@
       "place_status": "verified",
       "source_date": "2026-12-22",
       "visitor_feature": "神戶牛、精選和牛燒肉。"
+    },
+    {
+      "id": "OSK-195",
+      "name": "ULT. Coffee（Ult Coffee Roasters）",
+      "address": "日本〒550-0003 大阪府大阪市西区京町堀1-11-6",
+      "map_url": "https://www.google.com/maps?cid=10228480886102879035",
+      "link_type": "已核對 Google Maps 專屬地點連結",
+      "region": "大阪及周邊",
+      "note": "官方聯絡信箱 hello@ultcoffee.jp；Instagram @ultcoffee.exp。",
+      "latitude": 34.6877502,
+      "longitude": 135.4950316,
+      "feature_id": "0x6000e75d00ca353f:0x8df2dd2c5008eb3b",
+      "image_url": null,
+      "original_text": null,
+      "rating": 4.6,
+      "review_count": 270,
+      "category_original": "咖啡店",
+      "price_original": null,
+      "theme_ids": [
+        "coffee"
+      ],
+      "theme_status": "provisional",
+      "country": "JP",
+      "district": null,
+      "aliases": [
+        "ULT.",
+        "Ult Coffee Roasters",
+        "ULT COFFEE"
+      ],
+      "official_url": "https://www.ultcoffee.jp/en",
+      "phone": "06-6485-7033",
+      "regular_hours": "08:00–18:00（其他日期依公告）",
+      "closed_weekdays": null,
+      "place_status": "verified",
+      "source_date": "2026-12-22",
+      "visitor_feature": "世界咖啡師冠軍 Boram Um 創立的精品咖啡店；手沖咖啡、競賽級咖啡豆與微批次咖啡，自家烘焙。"
     }
   ]
 }
